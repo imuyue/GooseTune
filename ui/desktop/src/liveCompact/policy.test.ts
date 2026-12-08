@@ -160,6 +160,68 @@ describe('compactAnthropicMessages', () => {
   });
 });
 
+describe('recall cards', () => {
+  it('records the original text for every compacted tool result', () => {
+    const result = compactOpenAiMessages(openAiConversation(5), options);
+
+    expect(result.cards).toHaveLength(3);
+    expect(result.cards.map((card) => card.key)).toEqual(['call_0', 'call_1', 'call_2']);
+    expect(result.cards[0].text).toBe(big('result_0'));
+    expect(result.cards[0].tool).toBe('tool_0');
+
+    const carded = (result.messages[2] as { content: string }).content;
+    expect(carded).toContain(`live_compact_recall(card="${result.cards[0].key}")`);
+  });
+
+  it('records elided large blocks under a hashed key', () => {
+    const result = compactOpenAiMessages(
+      [
+        { role: 'user', content: big('old question') },
+        { role: 'user', content: 'newest' },
+      ],
+      options
+    );
+
+    expect(result.cards).toHaveLength(1);
+    expect(result.cards[0].key).toMatch(/^lc[0-9a-f]{8}$/);
+    expect(result.cards[0].text).toBe(big('old question'));
+    expect((result.messages[0] as { content: string }).content).toContain(
+      `live_compact_recall(card="${result.cards[0].key}")`
+    );
+  });
+
+  it('records cards for anthropic tool results', () => {
+    const messages: Record<string, unknown>[] = [];
+    for (let index = 0; index < 4; index += 1) {
+      messages.push({
+        role: 'assistant',
+        content: [{ type: 'tool_use', id: `tu_${index}`, name: `tool_${index}`, input: { a: 1 } }],
+      });
+      messages.push({
+        role: 'user',
+        content: [
+          { type: 'tool_result', tool_use_id: `tu_${index}`, content: big(`out_${index}`) },
+        ],
+      });
+    }
+    messages.push({ role: 'user', content: [{ type: 'text', text: 'next?' }] });
+
+    const result = compactAnthropicMessages(messages, options);
+    expect(result.cards.map((card) => card.key)).toEqual(['tu_0', 'tu_1']);
+    expect(result.cards[0].text).toBe(big('out_0'));
+  });
+
+  it('surfaces the cards through compactRequestBody', () => {
+    const result = compactRequestBody(
+      { model: 'x', input: responsesConversation(4) },
+      'openai',
+      options
+    );
+    expect(result.cards?.map((card) => card.key)).toEqual(['call_0', 'call_1']);
+    expect(result.cards?.[1].text).toBe(big('result_1'));
+  });
+});
+
 describe('compactRequestBody', () => {
   it('detects formats from the request path', () => {
     expect(detectFormat('/v1/chat/completions')).toBe('openai');

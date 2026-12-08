@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "每个上游是一个真实服务商的基础地址。在 Goose 里把服务商的基础地址填成代理地址。"
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "召回原文"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "每张压缩卡片都会提示模型带上卡片 ID 调用 {tool}，以便按需读回完整的原始结果。"
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "已注册为 Goose 扩展"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "尚未注册 — 启动代理后即可启用召回"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "无法注册召回扩展：{error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "已在本地保存 {count} 条工具结果"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "清除已保存的文本"
   }
 }

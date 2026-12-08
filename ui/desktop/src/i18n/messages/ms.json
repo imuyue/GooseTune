@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Setiap upstream ialah URL asas pembekal sebenar. Dalam Goose, gunakan alamat proksi sebagai URL asas pembekal."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Dapatkan semula teks asal"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Setiap kad padat memberitahu model untuk memanggil {tool} dengan id kad, supaya hasil asal penuh boleh dibaca semula apabila perlu."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Didaftarkan dalam Goose sebagai sambungan"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Belum didaftarkan — mulakan proksi untuk mengaktifkan pengambilan semula"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Tidak dapat mendaftarkan sambungan pengambilan semula: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} hasil alat disimpan secara setempat"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Padam teks tersimpan"
   }
 }

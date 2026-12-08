@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Her upstream gerçek bir sağlayıcı temel URL’sidir. Goose’ta sağlayıcı temel URL’si olarak proxy adresini kullanın."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Özgün metni geri getir"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Her kompakt kart, modelin kart kimliğiyle {tool} aracını çağırmasını söyler; böylece tam özgün sonuç gerektiğinde yeniden okunabilir."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Goose'a uzantı olarak kaydedildi"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Henüz kaydedilmedi — geri getirmeyi etkinleştirmek için proxy'yi başlatın"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Geri getirme uzantısı kaydedilemedi: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} araç sonucu yerel olarak saklandı"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Saklanan metni temizle"
   }
 }

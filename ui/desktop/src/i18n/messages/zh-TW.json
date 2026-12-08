@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "每個上游是一個真實服務商的基礎位址。在 Goose 裡把服務商的基礎位址填成代理位址。"
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "召回原文"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "每張壓縮卡片都會提示模型帶上卡片 ID 呼叫 {tool}，以便按需讀回完整的原始結果。"
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "已註冊為 Goose 擴充功能"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "尚未註冊 — 啟動代理後即可啟用召回"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "無法註冊召回擴充功能：{error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "已在本地儲存 {count} 筆工具結果"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "清除已儲存的文字"
   }
 }

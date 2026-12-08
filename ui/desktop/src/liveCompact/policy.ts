@@ -1,3 +1,5 @@
+import { cardKeyFor, type CardRecord } from './store';
+
 export interface LiveCompactOptions {
   keepRecentToolRounds: number;
   minTokensBeforeCompact: number;
@@ -12,6 +14,7 @@ export interface LiveCompactStats {
 }
 
 export const CARD_MARKER = '[live-compact]';
+export const RECALL_TOOL_NAME = 'live_compact_recall';
 
 const CHARS_PER_TOKEN = 4;
 
@@ -48,9 +51,10 @@ function totalChars(messages: unknown[]): number {
   return messages.reduce<number>((sum, message) => sum + messageChars(message), 0);
 }
 
-function cardText(header: string, body: string, elidedChars: number): string {
+function cardText(header: string, body: string, elidedChars: number, recallKey: string): string {
   const suffix = elidedChars > 0 ? `\n… ${elidedChars} chars elided to fit the context window` : '';
-  return `${CARD_MARKER} ${header}\n${body}${suffix}`;
+  const hint = `\nFull original: call ${RECALL_TOOL_NAME}(card="${recallKey}")`;
+  return `${CARD_MARKER} ${header}\n${body}${suffix}${hint}`;
 }
 
 function preview(text: string, limit: number): string {
@@ -129,15 +133,16 @@ function findOpenAiRounds(messages: unknown[]): ToolRound[] {
 export function compactOpenAiMessages(
   messages: unknown[],
   options: LiveCompactOptions
-): { messages: unknown[]; stats: LiveCompactStats } {
+): { messages: unknown[]; stats: LiveCompactStats; cards: CardRecord[] } {
   const before = totalChars(messages);
+  const cards: CardRecord[] = [];
   const stats: LiveCompactStats = {
     beforeChars: before,
     afterChars: before,
     compactedCards: 0,
     elidedBlobs: 0,
   };
-  if (!shouldCompact(messages, options)) return { messages, stats };
+  if (!shouldCompact(messages, options)) return { messages, stats, cards };
 
   const rounds = findOpenAiRounds(messages);
   const protectedRounds = rounds.slice(Math.max(0, rounds.length - options.keepRecentToolRounds));
@@ -158,17 +163,30 @@ export function compactOpenAiMessages(
       const round = rounds.find((candidate) => index > candidate.start && index <= candidate.end);
       const toolIndex = round ? index - round.start - 1 : 0;
       const tool = round?.tools[toolIndex] ?? round?.tools[0];
+      const name = tool?.name ?? 'tool';
+      const argText = preview(stringifyArgs(tool?.args), ARG_PREVIEW_CHARS);
+      const header = headerFor(name, tool?.callId);
       const body = [
-        `args: ${preview(stringifyArgs(tool?.args), ARG_PREVIEW_CHARS)}`,
+        `args: ${argText}`,
         `result: ${preview(message.content, RESULT_PREVIEW_CHARS)}`,
       ].join('\n');
+      const recallKey = cardKeyFor(tool?.callId, `${header}\n${body}`);
+      cards.push({
+        key: recallKey,
+        tool: name,
+        callId: tool?.callId,
+        args: argText,
+        text: message.content,
+        createdAt: Date.now(),
+      });
       stats.compactedCards += 1;
       return {
         ...message,
         content: cardText(
-          headerFor(tool?.name ?? 'tool', tool?.callId),
+          header,
           body,
-          message.content.length - Math.min(message.content.length, RESULT_PREVIEW_CHARS)
+          message.content.length - Math.min(message.content.length, RESULT_PREVIEW_CHARS),
+          recallKey
         ),
       };
     }
@@ -183,18 +201,26 @@ export function compactOpenAiMessages(
     if (typeof message.content !== 'string' || isAlreadyCard(message.content)) return message;
     const limit = options.pointerTokens * CHARS_PER_TOKEN;
     if (options.pointerTokens <= 0 || message.content.length <= limit) return message;
+    const recallKey = cardKeyFor(undefined, message.content);
+    cards.push({
+      key: recallKey,
+      tool: 'large-block',
+      text: message.content,
+      createdAt: Date.now(),
+    });
     stats.elidedBlobs += 1;
     return {
       ...message,
       content: cardText(
         'large-block',
         preview(message.content, TEXT_PREVIEW_CHARS),
-        message.content.length - TEXT_PREVIEW_CHARS
+        message.content.length - TEXT_PREVIEW_CHARS,
+        recallKey
       ),
     };
   });
 
-  return { messages: elapsed, stats: { ...stats, afterChars: totalChars(elapsed) } };
+  return { messages: elapsed, stats: { ...stats, afterChars: totalChars(elapsed) }, cards };
 }
 
 function isResponsesItemList(items: unknown[]): boolean {
@@ -233,15 +259,16 @@ function responsesContentText(content: unknown): string {
 export function compactResponsesItems(
   items: unknown[],
   options: LiveCompactOptions
-): { items: unknown[]; stats: LiveCompactStats } {
+): { items: unknown[]; stats: LiveCompactStats; cards: CardRecord[] } {
   const before = totalChars(items);
+  const cards: CardRecord[] = [];
   const stats: LiveCompactStats = {
     beforeChars: before,
     afterChars: before,
     compactedCards: 0,
     elidedBlobs: 0,
   };
-  if (!shouldCompact(items, options)) return { items, stats };
+  if (!shouldCompact(items, options)) return { items, stats, cards };
 
   const toolNames = new Map<string, string>();
   items.forEach((item) => {
@@ -264,14 +291,15 @@ export function compactResponsesItems(
     const output = responsesOutputText(item.output);
     if (isAlreadyCard(output)) return item;
     const callId = typeof item.call_id === 'string' ? item.call_id : undefined;
+    const name = toolNames.get(callId ?? '') ?? 'tool';
+    const header = headerFor(name, callId);
+    const body = `result: ${preview(output, RESULT_PREVIEW_CHARS)}`;
+    const recallKey = cardKeyFor(callId, `${header}\n${body}`);
+    cards.push({ key: recallKey, tool: name, callId, text: output, createdAt: Date.now() });
     stats.compactedCards += 1;
     return {
       ...item,
-      output: cardText(
-        headerFor(toolNames.get(callId ?? '') ?? 'tool', callId),
-        `result: ${preview(output, RESULT_PREVIEW_CHARS)}`,
-        Math.max(0, output.length - RESULT_PREVIEW_CHARS)
-      ),
+      output: cardText(header, body, Math.max(0, output.length - RESULT_PREVIEW_CHARS), recallKey),
     };
   });
 
@@ -282,6 +310,8 @@ export function compactResponsesItems(
     const limit = options.pointerTokens * CHARS_PER_TOKEN;
     if (options.pointerTokens <= 0 || text.length <= limit) return item;
     if (isAlreadyCard(text)) return item;
+    const recallKey = cardKeyFor(undefined, text);
+    cards.push({ key: recallKey, tool: 'large-block', text, createdAt: Date.now() });
     stats.elidedBlobs += 1;
     const partType = item.role === 'assistant' ? 'output_text' : 'input_text';
     return {
@@ -292,14 +322,15 @@ export function compactResponsesItems(
           text: cardText(
             'large-block',
             preview(text, TEXT_PREVIEW_CHARS),
-            text.length - TEXT_PREVIEW_CHARS
+            text.length - TEXT_PREVIEW_CHARS,
+            recallKey
           ),
         },
       ],
     };
   });
 
-  return { items: next, stats: { ...stats, afterChars: totalChars(next) } };
+  return { items: next, stats: { ...stats, afterChars: totalChars(next) }, cards };
 }
 
 function anthropicRoundTools(message: AnyRecord): ToolRound['tools'] {
@@ -332,15 +363,16 @@ function toolResultText(block: AnyRecord): string {
 export function compactAnthropicMessages(
   messages: unknown[],
   options: LiveCompactOptions
-): { messages: unknown[]; stats: LiveCompactStats } {
+): { messages: unknown[]; stats: LiveCompactStats; cards: CardRecord[] } {
   const before = totalChars(messages);
+  const cards: CardRecord[] = [];
   const stats: LiveCompactStats = {
     beforeChars: before,
     afterChars: before,
     compactedCards: 0,
     elidedBlobs: 0,
   };
-  if (!shouldCompact(messages, options)) return { messages, stats };
+  if (!shouldCompact(messages, options)) return { messages, stats, cards };
 
   const rounds: Array<ToolRound & { resultIndex: number }> = [];
   messages.forEach((message, index) => {
@@ -373,10 +405,21 @@ export function compactAnthropicMessages(
       if (original.length === 0 || isAlreadyCard(original)) return block;
       const toolId = typeof block.tool_use_id === 'string' ? block.tool_use_id : undefined;
       const tool = round?.tools.find((candidate) => candidate.callId === toolId) ?? round?.tools[0];
-      const body = [
-        `args: ${preview(stringifyArgs(tool?.args), ARG_PREVIEW_CHARS)}`,
-        `result: ${preview(original, RESULT_PREVIEW_CHARS)}`,
-      ].join('\n');
+      const name = tool?.name ?? 'tool';
+      const argText = preview(stringifyArgs(tool?.args), ARG_PREVIEW_CHARS);
+      const header = headerFor(name, toolId);
+      const body = [`args: ${argText}`, `result: ${preview(original, RESULT_PREVIEW_CHARS)}`].join(
+        '\n'
+      );
+      const recallKey = cardKeyFor(toolId, `${header}\n${body}`);
+      cards.push({
+        key: recallKey,
+        tool: name,
+        callId: toolId,
+        args: argText,
+        text: original,
+        createdAt: Date.now(),
+      });
       compactedHere += 1;
       return {
         ...block,
@@ -384,9 +427,10 @@ export function compactAnthropicMessages(
           {
             type: 'text',
             text: cardText(
-              headerFor(tool?.name ?? 'tool', toolId),
+              header,
               body,
-              original.length - Math.min(original.length, RESULT_PREVIEW_CHARS)
+              original.length - Math.min(original.length, RESULT_PREVIEW_CHARS),
+              recallKey
             ),
           },
         ],
@@ -397,7 +441,7 @@ export function compactAnthropicMessages(
     return { ...message, content };
   });
 
-  return { messages: next, stats: { ...stats, afterChars: totalChars(next) } };
+  return { messages: next, stats: { ...stats, afterChars: totalChars(next) }, cards };
 }
 
 export type ChatApiFormat = 'openai' | 'anthropic' | 'unknown';
@@ -413,7 +457,7 @@ export function compactRequestBody(
   body: unknown,
   format: ChatApiFormat,
   options: LiveCompactOptions
-): { body: unknown; stats?: LiveCompactStats } {
+): { body: unknown; stats?: LiveCompactStats; cards?: CardRecord[] } {
   if (format === 'unknown' || !isRecord(body)) return { body };
   const messageKey = Array.isArray(body.messages)
     ? 'messages'
@@ -426,9 +470,13 @@ export function compactRequestBody(
   if (format === 'openai' && isResponsesItemList(list)) {
     const compactedItems = compactResponsesItems(list, options);
     if (compactedItems.stats.compactedCards === 0 && compactedItems.stats.elidedBlobs === 0) {
-      return { body, stats: compactedItems.stats };
+      return { body, stats: compactedItems.stats, cards: compactedItems.cards };
     }
-    return { body: { ...body, [messageKey]: compactedItems.items }, stats: compactedItems.stats };
+    return {
+      body: { ...body, [messageKey]: compactedItems.items },
+      stats: compactedItems.stats,
+      cards: compactedItems.cards,
+    };
   }
 
   const compacted =
@@ -437,8 +485,12 @@ export function compactRequestBody(
       : compactOpenAiMessages(list, options);
 
   if (compacted.stats.compactedCards === 0 && compacted.stats.elidedBlobs === 0) {
-    return { body, stats: compacted.stats };
+    return { body, stats: compacted.stats, cards: compacted.cards };
   }
 
-  return { body: { ...body, [messageKey]: compacted.messages }, stats: compacted.stats };
+  return {
+    body: { ...body, [messageKey]: compacted.messages },
+    stats: compacted.stats,
+    cards: compacted.cards,
+  };
 }

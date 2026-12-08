@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "प्रत्येक अपस्ट्रीम एक असली प्रदाता बेस URL है। Goose में प्रदाता बेस URL के रूप में प्रॉक्सी पता इस्तेमाल करें।"
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "मूल टेक्स्ट फिर से पाएँ"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "प्रत्येक कॉम्पैक्ट कार्ड मॉडल को कार्ड आईडी के साथ {tool} कॉल करने का निर्देश देता है, ताकि ज़रूरत पर पूरा मूल परिणाम फिर से पढ़ा जा सके।"
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Goose में एक्सटेंशन के रूप में पंजीकृत"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "अभी पंजीकृत नहीं — रिकॉल सक्षम करने के लिए प्रॉक्सी प्रारंभ करें"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "रिकॉल एक्सटेंशन पंजीकृत नहीं किया जा सका: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} टूल परिणाम स्थानीय रूप से संग्रहीत"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "संग्रहीत टेक्स्ट हटाएँ"
   }
 }

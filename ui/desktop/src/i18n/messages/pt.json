@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Cada upstream é uma URL base real de provedor. No Goose, use o endereço do proxy como URL base do provedor."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Recuperar o texto original"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Cada cartão compacto instrui o modelo a chamar {tool} com o id do cartão, para que o resultado original completo possa ser lido novamente quando necessário."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Registrado no Goose como extensão"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Ainda não registrado — inicie o proxy para ativar a recuperação"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Não foi possível registrar a extensão de recuperação: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} resultados de ferramentas armazenados localmente"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Limpar o texto armazenado"
   }
 }

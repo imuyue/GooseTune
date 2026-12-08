@@ -1,7 +1,13 @@
 import http from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { LiveCompactProxy, proxyBaseUrl, type LiveCompactProxySettings } from './proxy';
+import {
+  LiveCompactProxy,
+  proxyBaseUrl,
+  proxyMcpUrl,
+  type LiveCompactProxySettings,
+} from './proxy';
 import { CARD_MARKER } from './policy';
+import { CardStore } from './store';
 
 let upstreamServer: http.Server;
 let upstreamPort: number;
@@ -126,5 +132,80 @@ describe('LiveCompactProxy', () => {
       method: 'POST',
     });
     expect(missing.status).toBe(404);
+  });
+});
+
+describe('LiveCompactProxy recall endpoint', () => {
+  let proxy: LiveCompactProxy;
+  let proxyPort: number;
+  let store: CardStore;
+
+  beforeEach(async () => {
+    received = [];
+    await startUpstream();
+    store = new CardStore(null);
+    proxy = new LiveCompactProxy(settings, () => {}, store);
+    proxyPort = await proxy.start();
+  });
+
+  afterEach(async () => {
+    await proxy.stop();
+    await new Promise<void>((resolve) => upstreamServer.close(() => resolve()));
+  });
+
+  async function mcp(message: unknown): Promise<{ status: number; body: unknown }> {
+    const response = await fetch(proxyMcpUrl(proxyPort), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(message),
+    });
+    const text = await response.text();
+    return { status: response.status, body: text ? JSON.parse(text) : null };
+  }
+
+  it('reads back the original tool result after compaction', async () => {
+    await fetch(`${proxyBaseUrl(proxyPort, 'up')}/chat/completions`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ model: 'm', messages: conversation(4) }),
+    });
+
+    expect(store.size).toBe(3);
+    const stored = store.list().find((card) => card.key === 'call_0');
+    expect(stored?.text).toBe('y'.repeat(1200));
+
+    const recall = await mcp({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'live_compact_recall', arguments: { card: 'call_0' } },
+    });
+
+    expect(recall.status).toBe(200);
+    const text = (recall.body as { result: { content: Array<{ text: string }> } }).result.content[0]
+      .text;
+    expect(text).toContain('card=call_0');
+    expect(text).toContain('y'.repeat(1200));
+  });
+
+  it('answers the initialize handshake and rejects GET', async () => {
+    const init = await mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
+    expect((init.body as { result: { serverInfo: { name: string } } }).result.serverInfo.name).toBe(
+      'live-compact'
+    );
+
+    const get = await fetch(proxyMcpUrl(proxyPort));
+    expect(get.status).toBe(405);
+  });
+
+  it('reports 503 when no store is attached', async () => {
+    const bare = new LiveCompactProxy(settings);
+    const port = await bare.start();
+    try {
+      const response = await fetch(proxyMcpUrl(port), { method: 'POST', body: '{}' });
+      expect(response.status).toBe(503);
+    } finally {
+      await bare.stop();
+    }
   });
 });

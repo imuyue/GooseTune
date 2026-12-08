@@ -48,9 +48,11 @@ import {
 import {
   LiveCompactProxy,
   proxyBaseUrl,
+  proxyMcpUrl,
   type LiveCompactCounters,
   type LiveCompactProxySettings,
 } from './liveCompact/proxy';
+import { CardStore } from './liveCompact/store';
 import * as crypto from 'crypto';
 import windowStateKeeper from 'electron-window-state';
 import {
@@ -251,6 +253,7 @@ function updateSettings(modifier: (settings: Settings) => void): void {
 }
 
 let liveCompactProxy: LiveCompactProxy | null = null;
+let liveCompactStore: CardStore | null = null;
 let liveCompactCounters: LiveCompactCounters = {
   requests: 0,
   compactedRequests: 0,
@@ -259,6 +262,15 @@ let liveCompactCounters: LiveCompactCounters = {
   beforeChars: 0,
   afterChars: 0,
 };
+
+function liveCompactCardStore(): CardStore {
+  if (!liveCompactStore) {
+    liveCompactStore = new CardStore(
+      path.join(app.getPath('userData'), 'live-compact', 'cards.json')
+    );
+  }
+  return liveCompactStore;
+}
 
 function liveCompactConfig(): LiveCompactProxySettings {
   const config = getSettings().liveCompact ?? defaultLiveCompactSettings;
@@ -287,9 +299,13 @@ async function restartLiveCompactProxy(): Promise<void> {
   if (!config.enabled || config.upstreams.length === 0) {
     return;
   }
-  const proxy = new LiveCompactProxy(liveCompactConfig, (counters) => {
-    liveCompactCounters = counters;
-  });
+  const proxy = new LiveCompactProxy(
+    liveCompactConfig,
+    (counters) => {
+      liveCompactCounters = counters;
+    },
+    liveCompactCardStore()
+  );
   liveCompactProxy = proxy;
   try {
     const port = await proxy.start();
@@ -2042,11 +2058,34 @@ ipcMain.handle('set-setting', (_event, key: SettingKey, value: unknown) => {
   }
 });
 
-ipcMain.handle('live-compact-status', () => ({
-  running: liveCompactProxy !== null,
-  port: liveCompactProxy?.status().port ?? null,
-  counters: liveCompactCounters,
-}));
+ipcMain.handle('live-compact-status', () => {
+  const port = liveCompactProxy?.status().port ?? null;
+  return {
+    running: liveCompactProxy !== null,
+    port,
+    counters: liveCompactCounters,
+    mcpUrl: port === null ? null : proxyMcpUrl(port),
+    cardCount: liveCompactCardStore().size,
+  };
+});
+
+ipcMain.handle('live-compact-cards', () =>
+  liveCompactCardStore()
+    .list()
+    .slice(0, 200)
+    .map((card) => ({
+      key: card.key,
+      tool: card.tool,
+      callId: card.callId,
+      chars: card.text.length,
+      createdAt: card.createdAt,
+    }))
+);
+
+ipcMain.handle('live-compact-clear-cards', () => {
+  liveCompactCardStore().clear();
+  liveCompactCardStore().flush();
+});
 
 ipcMain.handle('live-compact-restart', async () => {
   try {
@@ -3190,6 +3229,7 @@ async function getAllowList(): Promise<string[] | null> {
 
 app.on('will-quit', async () => {
   await stopLiveCompactProxy();
+  liveCompactStore?.flush();
 
   const gooseServeLeaseCount = gooseServeLeases.activeLeaseCount();
   if (gooseServeLeaseCount > 0) {

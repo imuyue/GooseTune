@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "각 업스트림은 실제 공급자 기본 URL입니다. Goose에서 공급자 기본 URL을 프록시 주소로 설정하세요."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "원본 텍스트 다시 가져오기"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "각 압축 카드는 필요할 때 원본 결과 전체를 다시 읽을 수 있도록 카드 ID와 함께 {tool}을(를) 호출하라는 안내를 모델에 전달합니다."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Goose에 확장으로 등록됨"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "아직 등록되지 않음 — 프록시를 시작하면 다시 가져오기가 활성화됩니다"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "다시 가져오기 확장을 등록하지 못했습니다: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count}개의 도구 결과가 로컬에 저장됨"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "저장된 텍스트 지우기"
   }
 }

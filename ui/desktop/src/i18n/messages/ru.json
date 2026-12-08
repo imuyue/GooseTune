@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Каждый upstream — реальный базовый URL провайдера. В Goose укажите адрес прокси как базовый URL провайдера."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Получить исходный текст"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Каждая компактная карточка указывает модели вызвать {tool} с идентификатором карточки, чтобы при необходимости можно было прочитать полный исходный результат."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Зарегистрировано в Goose как расширение"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Ещё не зарегистрировано — запустите прокси, чтобы включить восстановление"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Не удалось зарегистрировать расширение восстановления: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} результатов инструментов сохранено локально"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Очистить сохранённый текст"
   }
 }

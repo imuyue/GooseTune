@@ -9,6 +9,12 @@ import {
   type LiveCompactSettings as LiveCompactSettingsValue,
   type LiveCompactUpstreamSetting,
 } from '../../../utils/settings';
+import {
+  ensureLiveCompactExtension,
+  LIVE_COMPACT_CARD_TOOL,
+  liveCompactToolName,
+  type LiveCompactExtensionStatus,
+} from '../../../acp/liveCompactExtension';
 
 const i18n = defineMessages({
   title: {
@@ -118,11 +124,42 @@ const i18n = defineMessages({
     defaultMessage:
       '{requests} requests, {compacted} compacted, {cards} cards, {chars} chars saved',
   },
+  recallTitle: {
+    id: 'chatSettings.liveCompact.recallTitle',
+    defaultMessage: 'Recall original text',
+  },
+  recallHint: {
+    id: 'chatSettings.liveCompact.recallHint',
+    defaultMessage:
+      'Every compact card tells the model to call {tool} with the card id, so the full original result can be read back on demand.',
+  },
+  recallRegistered: {
+    id: 'chatSettings.liveCompact.recallRegistered',
+    defaultMessage: 'Registered with Goose as an extension',
+  },
+  recallPending: {
+    id: 'chatSettings.liveCompact.recallPending',
+    defaultMessage: 'Not registered yet — start the proxy to enable recall',
+  },
+  recallFailed: {
+    id: 'chatSettings.liveCompact.recallFailed',
+    defaultMessage: 'Could not register the recall extension: {error}',
+  },
+  storedCards: {
+    id: 'chatSettings.liveCompact.storedCards',
+    defaultMessage: '{count} tool results stored locally',
+  },
+  clearCards: {
+    id: 'chatSettings.liveCompact.clearCards',
+    defaultMessage: 'Clear stored text',
+  },
 });
 
 type ProxyStatus = {
   running: boolean;
   port: number | null;
+  mcpUrl: string | null;
+  cardCount: number;
   counters: {
     requests: number;
     compactedRequests: number;
@@ -147,18 +184,25 @@ export const LiveCompactSettings = () => {
   const [draft, setDraft] = useState<LiveCompactUpstreamSetting>(emptyUpstream);
   const [draftError, setDraftError] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [extension, setExtension] = useState<LiveCompactExtensionStatus | null>(null);
 
   const refreshStatus = useCallback(async () => {
     const next = await window.electron.getLiveCompactStatus();
     setStatus(next);
+    return next;
+  }, []);
+
+  const syncExtension = useCallback(async (next: ProxyStatus | null) => {
+    const mcpUrl = next?.running ? next.mcpUrl : null;
+    setExtension(await ensureLiveCompactExtension(mcpUrl));
   }, []);
 
   useEffect(() => {
     window.electron.getSetting('liveCompact').then((value) => {
       setSettings({ ...defaultLiveCompactSettings, ...(value ?? {}) });
     });
-    refreshStatus();
-  }, [refreshStatus]);
+    refreshStatus().then(syncExtension);
+  }, [refreshStatus, syncExtension]);
 
   const persist = useCallback(
     async (next: LiveCompactSettingsValue) => {
@@ -211,11 +255,16 @@ export const LiveCompactSettings = () => {
   const handleToggle = async (enabled: boolean) => {
     await persist({ ...settings, enabled });
     await window.electron.restartLiveCompact();
-    await refreshStatus();
+    await syncExtension(await refreshStatus());
   };
 
   const handleRestart = async () => {
     await window.electron.restartLiveCompact();
+    await syncExtension(await refreshStatus());
+  };
+
+  const handleClearCards = async () => {
+    await window.electron.clearLiveCompactCards();
     await refreshStatus();
   };
 
@@ -355,6 +404,41 @@ export const LiveCompactSettings = () => {
         </div>
         {draftError && (
           <p className="text-xs text-red-500">{intl.formatMessage(i18n.invalidUpstream)}</p>
+        )}
+      </div>
+
+      <div className="space-y-1 border-t border-border-primary pt-2">
+        <h4 className="text-sm text-text-primary">{intl.formatMessage(i18n.recallTitle)}</h4>
+        <p className="text-xs text-text-secondary">
+          {intl.formatMessage(i18n.recallHint, {
+            tool: liveCompactToolName(LIVE_COMPACT_CARD_TOOL),
+          })}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            data-testid="live-compact-recall-state"
+            className={`text-xs ${extension?.registered ? 'text-green-600' : 'text-text-secondary'}`}
+          >
+            {intl.formatMessage(extension?.registered ? i18n.recallRegistered : i18n.recallPending)}
+          </span>
+          <span className="text-xs text-text-secondary">
+            {intl.formatMessage(i18n.storedCards, { count: status?.cardCount ?? 0 })}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={!status?.cardCount}
+            onClick={handleClearCards}
+          >
+            <Trash2 className="h-4 w-4" />
+            {intl.formatMessage(i18n.clearCards)}
+          </Button>
+        </div>
+        {extension?.error && (
+          <p className="text-xs text-red-500">
+            {intl.formatMessage(i18n.recallFailed, { error: extension.error })}
+          </p>
         )}
       </div>
 

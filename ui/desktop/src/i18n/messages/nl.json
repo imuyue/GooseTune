@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Elke upstream is een echte provider-basis-URL. Gebruik in Goose het proxyadres als basis-URL van de provider."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Originele tekst ophalen"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Elke compacte kaart vertelt het model om {tool} aan te roepen met de kaart-id, zodat het volledige originele resultaat op verzoek kan worden teruggelezen."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Geregistreerd in Goose als extensie"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Nog niet geregistreerd — start de proxy om ophalen in te schakelen"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Kan de ophaal-extensie niet registreren: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} toolresultaten lokaal opgeslagen"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Opgeslagen tekst wissen"
   }
 }

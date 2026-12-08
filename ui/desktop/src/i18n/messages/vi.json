@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Mỗi upstream là URL gốc thật của nhà cung cấp. Trong Goose, dùng địa chỉ proxy làm URL gốc của nhà cung cấp."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Lấy lại văn bản gốc"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Mỗi thẻ nén nhắc mô hình gọi {tool} với id của thẻ để có thể đọc lại toàn bộ kết quả gốc khi cần."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Đã đăng ký với Goose dưới dạng tiện ích"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Chưa đăng ký — hãy khởi động proxy để bật tính năng lấy lại"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Không thể đăng ký tiện ích lấy lại: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "Đã lưu cục bộ {count} kết quả công cụ"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Xóa văn bản đã lưu"
   }
 }

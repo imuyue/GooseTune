@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "各アップストリームは実際のプロバイダーのベース URL です。Goose 側のプロバイダーのベース URL にプロキシアドレスを設定してください。"
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "元のテキストを取得"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "各コンパクトカードには、必要に応じて元の結果全体を読み戻せるよう、カード ID を指定して {tool} を呼び出す指示が含まれます。"
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Goose に拡張機能として登録済み"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "未登録 — プロキシを開始すると復元が有効になります"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "復元拡張機能を登録できませんでした: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} 件のツール結果をローカルに保存"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "保存したテキストを削除"
   }
 }

@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Ogni upstream è un URL di base reale del provider. In Goose usa l’indirizzo del proxy come URL di base del provider."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Recupera il testo originale"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Ogni scheda compatta indica al modello di chiamare {tool} con il proprio id, così il risultato originale completo può essere riletto quando serve."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Registrato in Goose come estensione"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Non ancora registrato: avvia il proxy per abilitare il recupero"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Impossibile registrare l'estensione di recupero: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} risultati degli strumenti salvati localmente"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Cancella il testo salvato"
   }
 }

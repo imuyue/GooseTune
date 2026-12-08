@@ -1,11 +1,13 @@
 import http from 'node:http';
 import { Readable } from 'node:stream';
+import { handleMcpMessage, MCP_PATH } from './mcp';
 import {
   compactRequestBody,
   detectFormat,
   type LiveCompactOptions,
   type LiveCompactStats,
 } from './policy';
+import type { CardStore } from './store';
 
 export interface LiveCompactUpstream {
   id: string;
@@ -95,7 +97,8 @@ export class LiveCompactProxy {
 
   constructor(
     private readonly getSettings: () => LiveCompactProxySettings,
-    private readonly onCounters: (counters: LiveCompactCounters) => void = () => {}
+    private readonly onCounters: (counters: LiveCompactCounters) => void = () => {},
+    private readonly store: CardStore | null = null
   ) {}
 
   status(): { running: boolean; port: number | null; counters: LiveCompactCounters } {
@@ -149,6 +152,11 @@ export class LiveCompactProxy {
     if (url === STATUS_PATH) {
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(JSON.stringify(this.status()));
+      return;
+    }
+
+    if (url.split('?')[0] === MCP_PATH) {
+      await this.handleMcp(request, response);
       return;
     }
 
@@ -220,6 +228,51 @@ export class LiveCompactProxy {
     });
   }
 
+  private async handleMcp(
+    request: http.IncomingMessage,
+    response: http.ServerResponse
+  ): Promise<void> {
+    if (request.method !== 'POST') {
+      response.writeHead(405, { 'content-type': 'application/json', allow: 'POST' });
+      response.end(JSON.stringify({ error: { message: 'MCP endpoint accepts POST only' } }));
+      return;
+    }
+    if (!this.store) {
+      response.writeHead(503, { 'content-type': 'application/json' });
+      response.end(JSON.stringify({ error: { message: 'Live Compact store is not ready' } }));
+      return;
+    }
+
+    const body = await readBody(request);
+    let message: unknown;
+    try {
+      message = JSON.parse(body.toString('utf8'));
+    } catch {
+      response.writeHead(400, { 'content-type': 'application/json' });
+      response.end(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: null,
+          error: { code: -32700, message: 'Parse error' },
+        })
+      );
+      return;
+    }
+
+    const outcome = Array.isArray(message)
+      ? { status: 200, body: undefined }
+      : handleMcpMessage(message, this.store);
+
+    if (outcome.body === undefined) {
+      response.writeHead(outcome.status);
+      response.end();
+      return;
+    }
+
+    response.writeHead(outcome.status, { 'content-type': 'application/json' });
+    response.end(JSON.stringify(outcome.body));
+  }
+
   private compactPayload(
     payload: Buffer,
     format: Parameters<typeof compactRequestBody>[1],
@@ -233,6 +286,9 @@ export class LiveCompactProxy {
     }
 
     const result = compactRequestBody(parsed, format, options);
+    if (result.cards) {
+      for (const card of result.cards) this.store?.put(card);
+    }
     const stats: LiveCompactStats | undefined = result.stats;
     if (stats) {
       this.counters.beforeChars += stats.beforeChars;
@@ -252,4 +308,8 @@ export class LiveCompactProxy {
 
 export function proxyBaseUrl(port: number, upstreamId: string): string {
   return `http://127.0.0.1:${port}${UPSTREAM_PREFIX}${upstreamId}`;
+}
+
+export function proxyMcpUrl(port: number): string {
+  return `http://127.0.0.1:${port}${MCP_PATH}`;
 }

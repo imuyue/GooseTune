@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Jeder Upstream ist eine echte Anbieter-Basis-URL. Setze in Goose die Anbieter-Basis-URL auf die Proxy-Adresse."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Originaltext abrufen"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Jede kompakte Karte weist das Modell an, {tool} mit der Karten-ID aufzurufen, damit das vollständige ursprüngliche Ergebnis bei Bedarf zurückgelesen werden kann."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Bei Goose als Erweiterung registriert"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Noch nicht registriert — starten Sie den Proxy, um das Zurücklesen zu aktivieren"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Die Rücklese-Erweiterung konnte nicht registriert werden: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} Tool-Ergebnisse lokal gespeichert"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Gespeicherten Text löschen"
   }
 }

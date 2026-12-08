@@ -236,6 +236,9 @@
   "chatSettings.liveCompact.addUpstream": {
     "defaultMessage": "Add upstream"
   },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Clear stored text"
+  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "Copied"
   },
@@ -272,6 +275,21 @@
   "chatSettings.liveCompact.portLabel": {
     "defaultMessage": "Port"
   },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Could not register the recall extension: {error}"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Every compact card tells the model to call {tool} with the card id, so the full original result can be read back on demand."
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Not registered yet — start the proxy to enable recall"
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Registered with Goose as an extension"
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Recall original text"
+  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Refresh"
   },
@@ -292,6 +310,9 @@
   },
   "chatSettings.liveCompact.stopped": {
     "defaultMessage": "Stopped"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} tool results stored locally"
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"

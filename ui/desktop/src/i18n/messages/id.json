@@ -5230,5 +5230,26 @@
   },
   "chatSettings.liveCompact.upstreamsHint": {
     "defaultMessage": "Setiap upstream adalah URL dasar penyedia yang sebenarnya. Di Goose, gunakan alamat proxy sebagai URL dasar penyedia."
+  },
+  "chatSettings.liveCompact.recallTitle": {
+    "defaultMessage": "Ambil kembali teks asli"
+  },
+  "chatSettings.liveCompact.recallHint": {
+    "defaultMessage": "Setiap kartu ringkas memberi tahu model untuk memanggil {tool} dengan id kartu, sehingga hasil asli lengkap dapat dibaca kembali saat diperlukan."
+  },
+  "chatSettings.liveCompact.recallRegistered": {
+    "defaultMessage": "Terdaftar di Goose sebagai ekstensi"
+  },
+  "chatSettings.liveCompact.recallPending": {
+    "defaultMessage": "Belum terdaftar — jalankan proksi untuk mengaktifkan pengambilan kembali"
+  },
+  "chatSettings.liveCompact.recallFailed": {
+    "defaultMessage": "Tidak dapat mendaftarkan ekstensi pengambilan kembali: {error}"
+  },
+  "chatSettings.liveCompact.storedCards": {
+    "defaultMessage": "{count} hasil alat disimpan secara lokal"
+  },
+  "chatSettings.liveCompact.clearCards": {
+    "defaultMessage": "Hapus teks tersimpan"
   }
 }

@@ -96,6 +96,8 @@ Object.defineProperty(window, 'electron', {
       Promise.resolve({
         running: false,
         port: null,
+        mcpUrl: null,
+        cardCount: 0,
         counters: {
           requests: 0,
           compactedRequests: 0,
@@ -107,6 +109,8 @@ Object.defineProperty(window, 'electron', {
       })
     ),
     restartLiveCompact: vi.fn(() => Promise.resolve({ ok: true })),
+    getLiveCompactCards: vi.fn(() => Promise.resolve([])),
+    clearLiveCompactCards: vi.fn(() => Promise.resolve()),
     reloadApp: vi.fn(),
     showMessageBox: vi.fn(() => Promise.resolve({ response: 0 })),
     getIsFullScreen: vi.fn(() => Promise.resolve(false)),

@@ -4,6 +4,14 @@ import { Recipe } from './recipe';
 import type { GooseApp } from './types/apps';
 import type { StartRecipePayload } from './types/recipeDeepLink';
 import type { LiveCompactCounters } from './liveCompact/proxy';
+
+export interface LiveCompactCard {
+  key: string;
+  tool: string;
+  callId?: string;
+  chars: number;
+  createdAt: number;
+}
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 import type { OpenExternalUrlResult } from './utils/urlSecurity';
@@ -139,8 +147,12 @@ type ElectronAPI = {
     running: boolean;
     port: number | null;
     counters: LiveCompactCounters;
+    mcpUrl: string | null;
+    cardCount: number;
   }>;
   restartLiveCompact: () => Promise<{ ok: boolean; error?: string }>;
+  getLiveCompactCards: () => Promise<LiveCompactCard[]>;
+  clearLiveCompactCards: () => Promise<void>;
   getSecretKey: () => Promise<string | null>;
   getAcpUrl: () => Promise<string | null>;
   getAcpConnectionInfo: () => Promise<AcpConnectionInfo | null>;
@@ -271,6 +283,8 @@ const electronAPI: ElectronAPI = {
   },
   getLiveCompactStatus: () => ipcRenderer.invoke('live-compact-status'),
   restartLiveCompact: () => ipcRenderer.invoke('live-compact-restart'),
+  getLiveCompactCards: () => ipcRenderer.invoke('live-compact-cards'),
+  clearLiveCompactCards: () => ipcRenderer.invoke('live-compact-clear-cards'),
   getSecretKey: () => ipcRenderer.invoke('get-secret-key'),
   getAcpUrl: () => ipcRenderer.invoke('get-acp-url'),
   getAcpConnectionInfo: () => ipcRenderer.invoke('get-acp-connection-info'),
