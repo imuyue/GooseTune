@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "Seuil de compactage automatique dépassé : la conversation est compactée avant l'envoi de la prochaine requête."
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "La clé est stockée sur cet appareil et envoyée uniquement à ce fournisseur."
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "Utilisation de la clé API enregistrée."
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "Catalogue de modèles personnalisé"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "Compatibilité"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "Personnalisé"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "Paramètres personnalisés"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "Supprimer"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "Récupérer les modèles disponibles"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "Impossible de récupérer les modèles de ce fournisseur"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "Récupération des modèles…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "{count} modèle(s) ajouté(s)"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "Ce fournisseur n'a signalé aucun nouveau modèle"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "Liste les niveaux de raisonnement acceptés par ce modèle."
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "Supprimer l'en-tête"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "Supprimer le niveau"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "Restaurer les modèles par défaut"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "Diffusion en continu"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "Couche de compatibilité des appels d'outils"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "Aucun modèle correspondant"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "Rechercher des modèles ou des fournisseurs"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "Configurer"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "Tous"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "Intégré"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "Personnalisé"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "Non configuré"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "Configuré"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "Fournisseurs personnalisés"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "Chargement des fournisseurs..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "Aucun fournisseur ne correspond à « {query} »"
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "Rechercher des fournisseurs ou des modèles"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "Configuré"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "Non configuré"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "Supprimer la session"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "Ouvrir le répertoire de travail"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "Actions de session"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "Personnalisé"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "Non configuré"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "Configuré"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "Personnalisé"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "Envoie le prompt de compactage comme requête distincte au lieu de le joindre à la requête de modèle suivante."
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "Requête de compactage autonome"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "Extra élevé - Raisonnement approfondi étendu"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "Élevé"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "Faible"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "Moyen"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "Par défaut"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "Réflexion"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "Extra élevé"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "Analyser le code"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "Recherche dans la conversation"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "Exécuter JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "Détails de fonction"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "Lister les fonctions"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "Charger des connaissances"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "Gestion de la planification"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "Gestion des ressources"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "Résumer des fichiers"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

@@ -10,6 +10,10 @@ const i18n = defineMessages({
     id: 'providerCard.unknownProvider',
     defaultMessage: 'Unknown Provider',
   },
+  customTag: {
+    id: 'providerCard.customTag',
+    defaultMessage: 'Custom',
+  },
   deprecatedReplacement: {
     id: 'providerCard.deprecatedReplacement',
     defaultMessage: 'Deprecated — use {replacement} instead.',
@@ -53,6 +57,7 @@ export const ProviderCard = function ProviderCard({
           name={metadata.display_name || provider.name || intl.formatMessage(i18n.unknownProvider)}
           description={description}
           isConfigured={provider.is_configured}
+          tag={provider.provider_type === 'Custom' ? intl.formatMessage(i18n.customTag) : undefined}
         />
       }
       body={

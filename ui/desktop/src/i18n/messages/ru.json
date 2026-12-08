@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "Превышен порог автокомпактизации: разговор будет сжат перед отправкой следующего запроса."
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "Ключ хранится на этом устройстве и отправляется только этому провайдеру."
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "Используется сохранённый API-ключ."
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "Настроенный каталог моделей"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "Совместимость"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "Пользовательский"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "Пользовательские настройки"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "Удалить"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "Получить доступные модели"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "Не удалось получить модели от этого провайдера"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "Получение моделей…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "Добавлено моделей: {count}"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "Провайдер не сообщил о новых моделях"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "Показывает уровни рассуждения, которые поддерживает эта модель."
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "Удалить заголовок"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "Удалить уровень"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "Восстановить модели по умолчанию"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "Потоковая передача"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "Слой совместимости вызова инструментов"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "Нет подходящих моделей"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "Поиск моделей или провайдеров"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "Настроить"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "Все"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "Встроенный"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "Пользовательский"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "Не настроен"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "Настроен"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "Пользовательские провайдеры"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "Загрузка провайдеров..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "Нет провайдеров, соответствующих \"{query}\""
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "Поиск провайдеров или моделей"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "Настроен"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "Не настроен"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "Удалить сеанс"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "Открыть рабочий каталог"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "Действия сеанса"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "Пользовательский"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "Не настроено"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "Настроено"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "Пользовательский"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "Отправляет запрос на уплотнение контекста отдельно, а не вместе со следующим запросом к модели."
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "Отдельный запрос уплотнения"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "Очень высокий - расширенное глубокое рассуждение"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "Высокий"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "Низкий"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "Макс"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "Средний"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "По умолчанию"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "Размышление"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "Очень высокий"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "Анализ кода"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "Поиск по чату"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "Выполнить JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "Сведения о функции"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "Список функций"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "Загрузить знания"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "Управление расписанием"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "Управление ресурсами"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "Обобщить файлы"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

@@ -14,11 +14,12 @@ import {
 import { AppEvents } from '../../constants/events';
 import { InlineEditText } from '../common/InlineEditText';
 import { SessionIndicators } from '../SessionIndicators';
-import { acpRenameSession, type SessionListItem } from '../../acp/sessions';
+import { acpDeleteSession, acpRenameSession, type SessionListItem } from '../../acp/sessions';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/Tooltip';
 import { formatMessageTimestamp } from '../../utils/timeUtils';
 import { cn } from '../../utils';
 import type { ProjectGroup } from '../../utils/projectSessions';
+import { SessionContextMenu } from './SessionContextMenu';
 import { defineMessages, useIntl } from '../../i18n';
 
 type StreamState = 'idle' | 'loading' | 'streaming' | 'error';
@@ -89,10 +90,10 @@ const i18n = defineMessages({
 
 const navItemClass = (active: boolean) =>
   cn(
-    'flex flex-row items-center gap-3 outline-none no-drag w-full',
-    'rounded-full px-3 py-2 text-sm font-medium transition-colors',
+    'flex flex-row items-center gap-2 outline-none no-drag w-full',
+    'rounded-lg px-2 py-1.5 text-sm transition-colors',
     active
-      ? 'bg-background-tertiary text-text-primary'
+      ? 'bg-background-tertiary font-medium text-text-primary'
       : 'text-text-primary hover:bg-background-tertiary/60'
   );
 
@@ -120,6 +121,7 @@ interface SessionRowProps {
   status: SessionStatus | undefined;
   onClick: () => void;
   onRenamed: () => void;
+  onContextMenu: (event: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 const formatTimestamp = (value?: string): string | null => {
@@ -176,6 +178,7 @@ const SessionRow: React.FC<SessionRowProps> = ({
   status,
   onClick,
   onRenamed,
+  onContextMenu,
 }) => {
   const intl = useIntl();
   const [isEditing, setIsEditing] = useState(false);
@@ -197,8 +200,12 @@ const SessionRow: React.FC<SessionRowProps> = ({
       <TooltipTrigger asChild>
         <div
           onClick={() => !isEditing && onClick()}
+          onContextMenu={(event) => {
+            event.preventDefault();
+            onContextMenu(event);
+          }}
           className={cn(
-            'flex items-center gap-2 px-3 py-1.5 rounded-full cursor-pointer text-sm',
+            'flex items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer text-sm',
             'hover:bg-background-tertiary/60 transition-colors',
             active && 'bg-background-tertiary'
           )}
@@ -268,6 +275,20 @@ export const Navigation: React.FC<{
   } = useNavigationSessions();
 
   const [sessionStatuses, setSessionStatuses] = useState<Map<string, SessionStatus>>(new Map());
+  const [sessionMenu, setSessionMenu] = useState<{
+    session: SessionListItem;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  const deleteSession = useCallback(
+    async (sessionId: string) => {
+      await acpDeleteSession(sessionId);
+      window.dispatchEvent(new CustomEvent(AppEvents.SESSION_DELETED, { detail: { sessionId } }));
+      fetchSessions();
+    },
+    [fetchSessions]
+  );
 
   useEffect(() => {
     const handleStatusUpdate = (event: Event) => {
@@ -327,109 +348,111 @@ export const Navigation: React.FC<{
   if (!isNavExpanded) return null;
 
   return (
-    <motion.div
-      ref={navFocusRef}
-      tabIndex={-1}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.15 }}
-      className="bg-background-primary outline-none flex flex-col h-full"
-    >
-      <div className="h-[48px] no-drag" />
+    <>
+      <motion.div
+        ref={navFocusRef}
+        tabIndex={-1}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.15 }}
+        className="bg-background-primary outline-none flex flex-col h-full"
+      >
+        <div className="h-[48px] no-drag" />
 
-      <div className="px-2 flex flex-col gap-0.5">
-        {visibleItems.map((item) => (
-          <NavRow
-            key={item.id}
-            item={item}
-            active={isActive(item.path)}
-            onClick={() => handleNavClick(item.path)}
-          />
-        ))}
-      </div>
+        <div className="px-2 flex flex-col gap-0.5">
+          {visibleItems.map((item) => (
+            <NavRow
+              key={item.id}
+              item={item}
+              active={isActive(item.path)}
+              onClick={() => handleNavClick(item.path)}
+            />
+          ))}
+        </div>
 
-      <div className="flex-1 min-h-0 flex flex-col mt-3">
-        <button
-          onClick={() => setIsChatsExpanded((v) => !v)}
-          className="flex items-center gap-1 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-text-secondary hover:text-text-primary transition-colors self-start"
-        >
-          {isChatsExpanded ? (
-            <ChevronDown className="w-3 h-3" />
-          ) : (
-            <ChevronRight className="w-3 h-3" />
-          )}
-          <span>{intl.formatMessage(i18n.chats)}</span>
-        </button>
-        {isChatsExpanded && (
-          <div className="flex-1 min-h-0 overflow-y-auto px-2 pb-2 mt-1">
-            {recentSessions.length === 0 ? (
-              <div className="px-3 py-2 text-xs text-text-secondary">
-                {intl.formatMessage(isLoadingSessions ? i18n.loadingChats : i18n.noChats)}
-              </div>
-            ) : recentSessionsByProject.length > 1 ? (
-              recentSessionsByProject.map((group: ProjectGroup) => {
-                const isCollapsed = collapsedProjects.has(group.path);
-                return (
-                  <React.Fragment key={group.path}>
-                    <button
-                      onClick={() => toggleProjectCollapsed(group.path)}
-                      aria-expanded={!isCollapsed}
-                      className="flex items-center gap-1 w-full px-3 pt-2 pb-0.5 text-[10px] uppercase tracking-wider text-text-tertiary hover:text-text-secondary transition-colors"
-                      title={group.path}
-                    >
-                      {isCollapsed ? (
-                        <ChevronRight className="w-3 h-3 flex-shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-3 h-3 flex-shrink-0" />
-                      )}
-                      <span className="truncate">{group.label}</span>
-                    </button>
-                    {!isCollapsed &&
-                      group.sessions.map((session) => (
-                        <SessionRow
-                          key={session.id}
-                          session={session}
-                          active={session.id === activeSessionId}
-                          isLiveVoiceActive={session.id === activeLiveVoiceSessionId}
-                          status={sessionStatuses.get(session.id)}
-                          onClick={() => {
-                            clearUnread(session.id);
-                            handleSessionClick(session.id);
-                          }}
-                          onRenamed={fetchSessions}
-                        />
-                      ))}
-                  </React.Fragment>
-                );
-              })
+        <div className="flex-1 min-h-0 flex flex-col mt-3">
+          <button
+            onClick={() => setIsChatsExpanded((v) => !v)}
+            className="flex items-center gap-1 px-4 py-1 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors self-start"
+          >
+            {isChatsExpanded ? (
+              <ChevronDown className="w-3 h-3" />
             ) : (
-              recentSessions.map((session) => (
-                <SessionRow
-                  key={session.id}
-                  session={session}
-                  active={session.id === activeSessionId}
-                  isLiveVoiceActive={session.id === activeLiveVoiceSessionId}
-                  status={sessionStatuses.get(session.id)}
-                  onClick={() => {
-                    clearUnread(session.id);
-                    handleSessionClick(session.id);
-                  }}
-                  onRenamed={fetchSessions}
-                />
-              ))
+              <ChevronRight className="w-3 h-3" />
             )}
-          </div>
-        )}
-      </div>
+            <span>{intl.formatMessage(i18n.chats)}</span>
+          </button>
+          {isChatsExpanded && (
+            <div className="flex-1 min-h-0 overflow-y-auto px-2 pb-2 mt-1">
+              {recentSessions.length === 0 ? (
+                <div className="px-3 py-2 text-xs text-text-secondary">
+                  {intl.formatMessage(isLoadingSessions ? i18n.loadingChats : i18n.noChats)}
+                </div>
+              ) : (
+                recentSessionsByProject.map((group: ProjectGroup) => {
+                  const isCollapsed = collapsedProjects.has(group.path);
+                  return (
+                    <React.Fragment key={group.path}>
+                      <button
+                        onClick={() => toggleProjectCollapsed(group.path)}
+                        aria-expanded={!isCollapsed}
+                        className="flex items-center gap-1 w-full px-3 pt-2 pb-0.5 text-[10px] uppercase tracking-wider text-text-tertiary hover:text-text-secondary transition-colors"
+                        title={group.path}
+                      >
+                        {isCollapsed ? (
+                          <ChevronRight className="w-3 h-3 flex-shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3 flex-shrink-0" />
+                        )}
+                        <span className="truncate">{group.label}</span>
+                      </button>
+                      {!isCollapsed &&
+                        group.sessions.map((session) => (
+                          <SessionRow
+                            key={session.id}
+                            session={session}
+                            active={session.id === activeSessionId}
+                            isLiveVoiceActive={session.id === activeLiveVoiceSessionId}
+                            status={sessionStatuses.get(session.id)}
+                            onClick={() => {
+                              clearUnread(session.id);
+                              handleSessionClick(session.id);
+                            }}
+                            onRenamed={fetchSessions}
+                            onContextMenu={(event) =>
+                              setSessionMenu({ session, x: event.clientX, y: event.clientY })
+                            }
+                          />
+                        ))}
+                    </React.Fragment>
+                  );
+                })
+              )}
+            </div>
+          )}
+        </div>
 
-      <div className="px-2 pt-2 pb-2 border-t border-border-secondary">
-        <NavRow
-          item={SETTINGS_NAV_ITEM}
-          active={isActive(SETTINGS_NAV_ITEM.path)}
-          onClick={() => handleNavClick(SETTINGS_NAV_ITEM.path)}
+        <div className="px-2 pt-2 pb-2 border-t border-border-secondary">
+          <NavRow
+            item={SETTINGS_NAV_ITEM}
+            active={isActive(SETTINGS_NAV_ITEM.path)}
+            onClick={() => handleNavClick(SETTINGS_NAV_ITEM.path)}
+          />
+        </div>
+      </motion.div>
+      {sessionMenu && (
+        <SessionContextMenu
+          session={sessionMenu.session}
+          x={sessionMenu.x}
+          y={sessionMenu.y}
+          onClose={() => setSessionMenu(null)}
+          onDelete={(sessionId) => {
+            setSessionMenu(null);
+            void deleteSession(sessionId);
+          }}
         />
-      </div>
-    </motion.div>
+      )}
+    </>
   );
 };

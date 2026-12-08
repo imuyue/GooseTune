@@ -146,7 +146,8 @@ describe('CustomProviderForm transitions', () => {
 
     await fill(user, screen.getByLabelText(/Display Name/), 'Manual Provider');
     await fill(user, screen.getByLabelText(/API URL/), 'https://manual.example.com');
-    await fill(user, screen.getByLabelText(/Available Models/), 'model-a');
+    await user.click(screen.getByRole('button', { name: 'Add model' }));
+    await fill(user, screen.getByLabelText('Model ID'), 'model-a');
     await user.click(screen.getByLabelText('This provider requires an API key'));
     await fill(user, screen.getByLabelText(/API Key/), 'manual-secret');
     await addHeader(user, 'Authorization', 'Bearer manual-secret');
@@ -220,5 +221,66 @@ describe('CustomProviderForm transitions', () => {
     await user.click(screen.getByText('Configure manually'));
 
     expect(screen.queryByText('Display name is required')).not.toBeInTheDocument();
+  });
+
+  it('merges engine model ids with saved details without dropping or duplicating models', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <CustomProviderForm
+        initialData={{
+          engine: 'openai_compatible',
+          display_name: 'Existing Provider',
+          api_url: 'https://existing.example.com',
+          api_key: '',
+          models: ['model-a', 'model-b', 'MODEL-A'],
+          model_details: [
+            {
+              id: 'model-a',
+              name: 'Detailed A',
+              context: '128000',
+              max_output: '8K',
+              image: false,
+              tool_call: true,
+              attachment: false,
+              reasoning_enabled: true,
+              levels: [{ id: 'xhigh', api_value: 'xhigh' }],
+            },
+          ],
+          supports_streaming: true,
+          requires_auth: true,
+          toolshim: false,
+        }}
+        isEditable
+        onSubmit={onSubmit}
+        onCancel={vi.fn()}
+      />,
+      { wrapper: IntlTestWrapper }
+    );
+
+    const modelIds = screen.getAllByLabelText('Model ID');
+    expect(modelIds).toHaveLength(2);
+    expect(modelIds.map((input) => (input as HTMLInputElement).value)).toEqual([
+      'model-a',
+      'model-b',
+    ]);
+    expect(screen.getByDisplayValue('Detailed A')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('128000')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Update Provider' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        models: ['model-a', 'model-b'],
+        model_details: expect.arrayContaining([
+          expect.objectContaining({
+            id: 'model-a',
+            name: 'Detailed A',
+            levels: [{ id: 'xhigh', api_value: 'xhigh' }],
+          }),
+          expect.objectContaining({ id: 'model-b', name: '' }),
+        ]),
+      })
+    );
   });
 });

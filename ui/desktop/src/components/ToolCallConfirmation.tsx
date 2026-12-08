@@ -1,6 +1,6 @@
 import type { ActionRequired } from '../types/message';
 import { defineMessages, useIntl } from '../i18n';
-import { snakeToTitleCase } from '../utils';
+import { toolDisplayName } from '../utils/toolDisplayName';
 import ToolApprovalButtons from './ToolApprovalButtons';
 import { ToolCallArguments, type ToolCallArgumentValue } from './ToolCallArguments';
 
@@ -14,12 +14,6 @@ const i18n = defineMessages({
     defaultMessage: 'Goose would like to call {toolName}. Allow?',
   },
 });
-
-function formatToolName(fullName: string): string {
-  const delimiterIndex = fullName.lastIndexOf('__');
-  const shortName = delimiterIndex === -1 ? fullName : fullName.substring(delimiterIndex + 2);
-  return snakeToTitleCase(shortName);
-}
 
 type ToolConfirmationData = Extract<ActionRequired['data'], { actionType: 'toolConfirmation' }>;
 
@@ -37,7 +31,7 @@ export default function ToolConfirmation({
   const intl = useIntl();
   const data = actionRequiredContent.data as ToolConfirmationData;
   const { generation, id, toolName, arguments: toolArguments, prompt } = data;
-  const displayName = formatToolName(toolName);
+  const displayName = toolDisplayName(toolName, intl);
 
   return (
     <div className="goose-message-content bg-background-primary border border-border-primary rounded-2xl overflow-hidden">

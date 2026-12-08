@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "Đã vượt ngưỡng nén tự động: hội thoại sẽ được nén trước khi gửi yêu cầu tiếp theo."
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "Khóa được lưu trên thiết bị này và chỉ gửi đến nhà cung cấp này."
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "Đang dùng khóa API đã lưu."
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "Danh mục mô hình tùy chỉnh"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "Khả năng tương thích"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "Tùy chỉnh"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "Cài đặt tùy chỉnh"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "Xóa"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "Lấy mô hình khả dụng"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "Không thể lấy mô hình từ nhà cung cấp này"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "Đang lấy mô hình…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "Đã thêm {count} mô hình"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "Nhà cung cấp này không báo cáo mô hình mới"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "Liệt kê các mức suy luận mà mô hình này chấp nhận."
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "Xóa tiêu đề"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "Xóa mức"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "Khôi phục mô hình mặc định"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "Truyền trực tuyến"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "Lớp tương thích gọi công cụ"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "Không có mô hình phù hợp"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "Tìm mô hình hoặc nhà cung cấp"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "Cấu hình"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "Tất cả"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "Tích hợp"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "Tùy chỉnh"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "Chưa cấu hình"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "Đã cấu hình"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "Nhà cung cấp tùy chỉnh"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "Đang tải nhà cung cấp..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "Không có nhà cung cấp phù hợp với \"{query}\""
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "Tìm nhà cung cấp hoặc mô hình"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "Đã cấu hình"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "Chưa cấu hình"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "Xóa phiên"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "Mở thư mục làm việc"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "Thao tác phiên"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "Tùy chỉnh"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "Chưa cấu hình"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "Đã cấu hình"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "Tùy chỉnh"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "Gửi lời nhắc nén dưới dạng một yêu cầu riêng thay vì gộp vào yêu cầu mô hình tiếp theo."
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "Yêu cầu nén riêng"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "Rất cao - Suy luận sâu mở rộng"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "Cao"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "Thấp"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "Tối đa"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "Trung bình"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "Mặc định"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "Suy nghĩ"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "Rất cao"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "Phân tích mã"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "Gợi nhớ trò chuyện"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "Chạy JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "Chi tiết hàm"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "Liệt kê hàm"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "Tải tri thức"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "Quản lý lịch trình"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "Quản lý tài nguyên"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "Tóm tắt tệp"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

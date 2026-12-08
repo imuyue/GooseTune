@@ -14,11 +14,9 @@ const i18n = defineMessages({
   },
 });
 
-const getTextColor = (percentage: number): string => {
-  if (percentage <= 75) return 'text-text-primary/70';
-  if (percentage <= 90) return 'text-orange-500';
-  return 'text-red-500';
-};
+// GooseTune GPUI composer style: a slim progress track with a blue fill and a
+// bare percentage, instead of the mono "used / limit" text pair.
+const CONTEXT_FILL = '#6598f5';
 
 export function ContextWindowIndicator({
   totalTokens,
@@ -28,12 +26,18 @@ export function ContextWindowIndicator({
   const intl = useIntl();
   if (!tokenLimit) return null;
 
-  const percentage = Math.round((totalTokens / tokenLimit) * 100);
+  const percentage = Math.min(100, Math.round((totalTokens / tokenLimit) * 100));
   const used = formatTokenCount(totalTokens);
   const limit = formatTokenCount(tokenLimit);
   const content = (
-    <span className={`text-xs font-mono ${getTextColor(percentage)}`}>
-      {used} / {limit}
+    <span className="flex items-center gap-1.5">
+      <span className="h-1 w-16 overflow-hidden rounded-full bg-background-tertiary">
+        <span
+          className="block h-full rounded-full"
+          style={{ width: `${Math.max(2, percentage)}%`, backgroundColor: CONTEXT_FILL }}
+        />
+      </span>
+      <span className="text-xs text-text-primary/70">{percentage}%</span>
     </span>
   );
 

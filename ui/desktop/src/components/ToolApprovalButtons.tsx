@@ -3,6 +3,7 @@ import { Button } from './ui/button';
 import type { Permission } from '../types/permissions';
 import { resolveAcpPermissionRequest } from '../acp/permissionRequests';
 import { defineMessages, useIntl } from '../i18n';
+import { toolDisplayName } from '../utils/toolDisplayName';
 
 const i18n = defineMessages({
   allowOnce: {
@@ -114,7 +115,7 @@ export default function ToolApprovalButtons({ data }: { data: ToolApprovalData }
     };
     return (
       <p className="text-sm text-muted-foreground mt-2">
-        {toolName} - {statusMessages[decision]}
+        {toolDisplayName(toolName, intl)} - {statusMessages[decision]}
       </p>
     );
   }
@@ -138,7 +139,11 @@ export default function ToolApprovalButtons({ data }: { data: ToolApprovalData }
             {intl.formatMessage(i18n.alwaysAllow)}
           </Button>
         )}
-        <Button className="rounded-full" variant="outline" onClick={() => handleAction('deny_once')}>
+        <Button
+          className="rounded-full"
+          variant="outline"
+          onClick={() => handleAction('deny_once')}
+        >
           {intl.formatMessage(i18n.deny)}
         </Button>
       </div>

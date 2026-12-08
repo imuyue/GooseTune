@@ -1,6 +1,23 @@
 export type ProviderType = 'Preferred' | 'Builtin' | 'Declarative' | 'Custom';
 
-export type ThinkingEffort = 'off' | 'low' | 'medium' | 'high' | 'max';
+export type ThinkingEffort = 'off' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | (string & {});
+
+export type CustomModelLevel = {
+  id: string;
+  api_value: string;
+};
+
+export type CustomModelDetails = {
+  id: string;
+  name: string;
+  context: string;
+  max_output: string;
+  image: boolean;
+  tool_call: boolean;
+  attachment: boolean;
+  reasoning_enabled: boolean;
+  levels: CustomModelLevel[];
+};
 
 export type ConfigKey = {
   default?: string | null;
@@ -61,6 +78,7 @@ export type UpdateCustomProviderRequest = {
   engine: string;
   headers?: Record<string, string> | null;
   models: string[];
+  model_details?: CustomModelDetails[];
   preserves_thinking?: boolean | null;
   requires_auth: boolean;
   supports_streaming?: boolean | null;

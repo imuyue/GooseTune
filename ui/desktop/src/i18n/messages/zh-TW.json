@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "已超過自動壓縮閾值：在送出下一個請求之前會先壓縮對話。"
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "添加档位"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "添加模型"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "金鑰儲存在本機，只會傳送給此供應商。"
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "使用已儲存的 API key。"
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API 参数值"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "已自訂模型目錄"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "收起模型"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "相容能力"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "上下文窗口"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "自訂"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "自訂設定"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "刪除"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "每个模型 ID 只能出现一次"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "展开模型"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "取得可用模型"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "無法從此供應商取得模型"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "正在取得模型…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "图片"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "输入类型"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "档位"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "每个推理档位都需要填写 API 参数值"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "最大输出 token 数"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "模型能力"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "模型目录"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "模型 ID 仍可直接发送至兼容 API。"
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "模型 ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "模型 ID，例如 gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "显示名称"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "已新增 {count} 個模型"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "此供應商沒有回傳新的模型"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "列出此模型支援的推理等級。"
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "推理档位"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "刪除請求標頭"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "刪除等級"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "删除模型"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "還原預設模型"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "串流"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "文本"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "工具呼叫相容層"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "沒有符合的模型"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "搜尋模型或提供商"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "設定"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "全部"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "內建"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "自訂"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "未設定"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "已設定"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "自訂提供商"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "正在載入提供商..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "沒有符合「{query}」的提供商"
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "搜尋提供商或模型"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "已設定"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "未設定"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "刪除會話"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "開啟工作目錄"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "會話操作"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "自訂"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "未設定"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "已設定"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "自訂"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "將壓縮提示作為單獨請求傳送，而不是併入下一次模型請求。"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "獨立壓縮請求"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "極高 - 延伸深度推理"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "默认"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "高"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "低"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "最高"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "中"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "极简"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "无"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "默认"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "极高"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "高"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "低"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "最高"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "中"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "預設"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "思考強度"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "極高"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "分析程式碼"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "应用管理"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "檢索歷史對話"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "子代理"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "编辑文件"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "執行 JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "扩展管理"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "函式詳細資料"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "列出文件"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "列出函式"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "載入知識"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "排程工作管理"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "读取文件"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "读取图片"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "資源管理"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "搜索文件"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "终端命令"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "摘要檔案"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "任务清单"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "写入文件"
   }
 }

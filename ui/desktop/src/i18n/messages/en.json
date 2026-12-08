@@ -683,6 +683,12 @@
   "customProviderForm.add": {
     "defaultMessage": "Add"
   },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Always use Toolshim for this provider"
   },
@@ -701,6 +707,9 @@
   "customProviderForm.apiKey": {
     "defaultMessage": "API Key"
   },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "The key is stored on this device and sent only to this provider."
+  },
   "customProviderForm.apiKeyPlaceholderExisting": {
     "defaultMessage": "Leave blank to keep existing key"
   },
@@ -710,6 +719,9 @@
   "customProviderForm.apiKeyRequired": {
     "defaultMessage": "API key is required"
   },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "Using the saved API key."
+  },
   "customProviderForm.apiUrl": {
     "defaultMessage": "API URL"
   },
@@ -718,6 +730,9 @@
   },
   "customProviderForm.apiUrlRequired": {
     "defaultMessage": "API URL is required"
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
   },
   "customProviderForm.attachments": {
     "defaultMessage": "Attachments"
@@ -740,11 +755,20 @@
   "customProviderForm.cannotDeleteActive": {
     "defaultMessage": "You cannot delete this provider while it's currently in use. Please switch to a different model first."
   },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "Customized model catalog"
+  },
   "customProviderForm.chooseSetup": {
     "defaultMessage": "Choose how you'd like to set up your provider."
   },
   "customProviderForm.clear": {
     "defaultMessage": "Clear"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "Compatibility"
   },
   "customProviderForm.configureManually": {
     "defaultMessage": "Configure manually"
@@ -755,8 +779,14 @@
   "customProviderForm.confirmDelete": {
     "defaultMessage": "Confirm Delete"
   },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
   "customProviderForm.createProvider": {
     "defaultMessage": "Create Provider"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "Custom"
   },
   "customProviderForm.customHeaders": {
     "defaultMessage": "Custom Headers"
@@ -764,11 +794,17 @@
   "customProviderForm.customHeadersHint": {
     "defaultMessage": "Add custom HTTP headers to include in requests to the provider. Click the \"+\" button to add after filling both fields."
   },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "Custom settings"
+  },
   "customProviderForm.deleteConfirmation": {
     "defaultMessage": "Are you sure you want to delete this custom provider? This will permanently remove the provider and its stored API key. This action cannot be undone."
   },
   "customProviderForm.deleteProvider": {
     "defaultMessage": "Delete Provider"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "Delete"
   },
   "customProviderForm.displayName": {
     "defaultMessage": "Display Name"
@@ -782,6 +818,21 @@
   "customProviderForm.docs": {
     "defaultMessage": "Docs"
   },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "Fetch available models"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "Could not fetch models from this provider"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "Fetching models…"
+  },
   "customProviderForm.headerBothRequired": {
     "defaultMessage": "Both header name and value must be entered"
   },
@@ -794,11 +845,50 @@
   "customProviderForm.headerNoSpaces": {
     "defaultMessage": "Header name cannot contain spaces"
   },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "Added {count} model(s)"
+  },
   "customProviderForm.modelsPlaceholder": {
     "defaultMessage": "model-a, model-b, model-c"
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "At least one model is required"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "No new models were reported by this provider"
   },
   "customProviderForm.ollamaCompatible": {
     "defaultMessage": "Ollama Compatible"
@@ -812,8 +902,26 @@
   "customProviderForm.reasoning": {
     "defaultMessage": "Reasoning"
   },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "Lists the reasoning levels this model accepts."
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "Remove header"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "Remove level"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
   "customProviderForm.requiresApiKey": {
     "defaultMessage": "This provider requires an API key"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "Restore default models"
   },
   "customProviderForm.startFromTemplate": {
     "defaultMessage": "Start from a provider template"
@@ -821,14 +929,23 @@
   "customProviderForm.startFromTemplateDesc": {
     "defaultMessage": "Pick a known provider and we'll auto-fill the configuration"
   },
+  "customProviderForm.streaming": {
+    "defaultMessage": "Streaming"
+  },
   "customProviderForm.submitError": {
     "defaultMessage": "Failed to save provider. Please check your configuration and try again."
   },
   "customProviderForm.supportsStreaming": {
     "defaultMessage": "Provider supports streaming responses"
   },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
   "customProviderForm.toolCalling": {
     "defaultMessage": "Tool calling"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "Tool call shim"
   },
   "customProviderForm.updateProvider": {
     "defaultMessage": "Update Provider"
@@ -2444,20 +2561,62 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "Local Model Settings — {modelName}"
   },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "No matching models"
+  },
   "modelsBottomBar.recentModels": {
     "defaultMessage": "Recent"
   },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "Resolved model"
   },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "Search models or providers"
+  },
   "modelsBottomBar.selectModel": {
     "defaultMessage": "Select Model"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "Configure"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "All"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "Built-in"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "Custom"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "Not configured"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "Configured"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "Custom providers"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "Loading providers..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "No providers match \"{query}\""
   },
   "modelsSection.resetDescription": {
     "defaultMessage": "Clear your selected model and provider settings to start fresh"
   },
   "modelsSection.resetTitle": {
     "defaultMessage": "Reset Provider and Model"
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "Search providers or models"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "Configured"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "Not configured"
   },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
@@ -2486,6 +2645,9 @@
   "navigationPanel.chats": {
     "defaultMessage": "Chats"
   },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "Delete"
+  },
   "navigationPanel.loadingChats": {
     "defaultMessage": "Loading chats…"
   },
@@ -2506,6 +2668,12 @@
   },
   "navigationPanel.noChats": {
     "defaultMessage": "No recent chats"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "Open working directory"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "Session actions"
   },
   "navigationPanel.statusError": {
     "defaultMessage": "Error"
@@ -2813,6 +2981,9 @@
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "You have unsaved changes"
   },
+  "providerCard.customTag": {
+    "defaultMessage": "Custom"
+  },
   "providerCard.deprecatedReplacement": {
     "defaultMessage": "Deprecated — use {replacement} instead."
   },
@@ -2980,6 +3151,15 @@
   },
   "providerGrid.fromTemplateOrManual": {
     "defaultMessage": "From template or manual setup"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "Not configured"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "Configured"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "Custom"
   },
   "providerGrid.noMatch": {
     "defaultMessage": "No providers match \"{query}\""
@@ -4106,6 +4286,12 @@
   "settings.agentLoop.operations.slashCommands.title": {
     "defaultMessage": "Slash commands"
   },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "Sends the compaction prompt as its own request instead of folding it into the next model request."
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "Standalone compaction request"
+  },
   "settings.agentLoop.operations.stopHooks.description": {
     "defaultMessage": "Lets hooks block completion while preventing endless stop cycles."
   },
@@ -4538,6 +4724,9 @@
   "switchModelModal.claudeEffortMedium": {
     "defaultMessage": "Medium - Moderate thinking"
   },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "Extra high - Extended deep reasoning"
+  },
   "switchModelModal.claudeEnabled": {
     "defaultMessage": "Enabled - Fixed token budget for thinking"
   },
@@ -4685,6 +4874,57 @@
   "themeSelector.theme": {
     "defaultMessage": "Theme"
   },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "Thinking"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "Extra high"
+  },
   "toolApprovalButtons.allowOnce": {
     "defaultMessage": "Allow Once"
   },
@@ -4744,6 +4984,66 @@
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
     "defaultMessage": "Goose would like to call {toolName}. Allow?"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "Analyze code"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "Chat recall"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "Execute JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "Function details"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "List functions"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "Load knowledge"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "Schedule management"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "Resource management"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "Summarize files"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   },
   "updateSection.autoDownload": {
     "defaultMessage": "Goose will download the update in the background and install it the next time you quit or restart."

@@ -26,6 +26,14 @@ afterEach(() => {
   cleanup();
 });
 
+// Radix popper positioning (floating-ui) needs ResizeObserver, which jsdom lacks.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver = ResizeObserverStub as unknown as typeof ResizeObserver;
+
 // Mock console methods to avoid noise in tests
 // eslint-disable-next-line no-undef
 global.console = {

@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "Melebihi ambang pemadatan automatik: perbualan dipadatkan sebelum permintaan seterusnya dihantar."
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "Kunci disimpan pada peranti ini dan hanya dihantar kepada pembekal ini."
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "Menggunakan kunci API yang disimpan."
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "Katalog model tersuai"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "Keserasian"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "Tersuai"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "Tetapan tersuai"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "Padam"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "Dapatkan model tersedia"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "Tidak dapat mendapatkan model daripada pembekal ini"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "Mendapatkan model…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "{count} model ditambah"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "Pembekal ini tidak melaporkan model baharu"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "Menyenaraikan tahap penaakulan yang diterima model ini."
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "Alih keluar pengepala"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "Alih keluar tahap"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "Pulihkan model lalai"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "Penstriman"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "Shim panggilan alat"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "Tiada model yang sepadan"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "Cari model atau pembekal"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "Konfigurasi"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "Semua"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "Terbina dalam"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "Tersuai"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "Tidak dikonfigurasi"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "Dikonfigurasikan"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "Pembekal tersuai"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "Memuatkan pembekal..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "Tiada pembekal sepadan dengan \"{query}\""
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "Cari pembekal atau model"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "Dikonfigurasikan"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "Tidak dikonfigurasi"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "Padam sesi"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "Buka direktori kerja"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "Tindakan sesi"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "Tersuai"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "Belum dikonfigurasikan"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "Dikonfigurasikan"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "Tersuai"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "Menghantar gesaan pemadatan sebagai permintaan tersendiri dan tidak digabungkan ke permintaan model seterusnya."
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "Permintaan pemadatan berasingan"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "Sangat tinggi - Penaakulan mendalam lanjutan"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "Tinggi"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "Rendah"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "Maks"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "Sederhana"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "Lalai"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "Berfikir"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "Sangat tinggi"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "Analisis kod"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "Panggilan semula sembang"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "Laksanakan JavaScript"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "Butiran fungsi"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "Senarai fungsi"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "Muat pengetahuan"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "Pengurusan jadual"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "Pengurusan sumber"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "Ringkaskan fail"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

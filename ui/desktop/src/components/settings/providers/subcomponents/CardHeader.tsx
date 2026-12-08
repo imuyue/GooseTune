@@ -7,6 +7,7 @@ interface CardHeaderProps {
   name: string;
   description: string;
   isConfigured: boolean;
+  tag?: string;
 }
 
 // Make CardTitle a proper React component
@@ -19,13 +20,21 @@ CardTitle.displayName = 'CardTitle';
 interface ProviderNameAndStatusProps {
   name: string;
   isConfigured: boolean;
+  tag?: string;
 }
 
-const ProviderNameAndStatus = memo(({ name, isConfigured }: ProviderNameAndStatusProps) => {
+const ProviderNameAndStatus = memo(({ name, isConfigured, tag }: ProviderNameAndStatusProps) => {
   const intl = useIntl();
   return (
     <div className="flex items-center justify-between w-full">
-      <CardTitle name={name} />
+      <div className="flex min-w-0 items-center gap-1.5">
+        <CardTitle name={name} />
+        {tag && (
+          <span className="shrink-0 rounded-md border border-border-primary px-1.5 py-0.5 text-[11px] leading-none text-textSubtle">
+            {tag}
+          </span>
+        )}
+      </div>
 
       {/* Configured state: Green check */}
       {isConfigured && <GreenCheckButton tooltip={ConfiguredProviderTooltipMessage(intl, name)} />}
@@ -35,10 +44,15 @@ const ProviderNameAndStatus = memo(({ name, isConfigured }: ProviderNameAndStatu
 ProviderNameAndStatus.displayName = 'ProviderNameAndStatus';
 
 // Add a container div to the CardHeader
-const CardHeader = memo(function CardHeader({ name, description, isConfigured }: CardHeaderProps) {
+const CardHeader = memo(function CardHeader({
+  name,
+  description,
+  isConfigured,
+  tag,
+}: CardHeaderProps) {
   return (
     <>
-      <ProviderNameAndStatus name={name} isConfigured={isConfigured} />
+      <ProviderNameAndStatus name={name} isConfigured={isConfigured} tag={tag} />
       <ProviderDescription description={description} />
     </>
   );

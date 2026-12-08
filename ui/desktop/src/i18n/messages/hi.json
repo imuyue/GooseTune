@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "स्वतः-संकुचन सीमा पार हो गई: अगला अनुरोध भेजने से पहले वार्तालाप को संकुचित किया जाता है।"
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "कुंजी इस डिवाइस पर संग्रहीत होती है और केवल इस प्रदाता को भेजी जाती है।"
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "सहेजी गई API कुंजी का उपयोग हो रहा है।"
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "अनुकूलित मॉडल कैटलॉग"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "संगतता"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "कस्टम"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "कस्टम सेटिंग्स"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "हटाएँ"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "उपलब्ध मॉडल प्राप्त करें"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "इस प्रदाता से मॉडल प्राप्त नहीं हो सके"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "मॉडल प्राप्त किए जा रहे हैं…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "{count} मॉडल जोड़े गए"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "इस प्रदाता ने कोई नया मॉडल नहीं बताया"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "इस मॉडल द्वारा स्वीकार किए जाने वाले तर्क स्तरों की सूची।"
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "हेडर हटाएँ"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "स्तर हटाएँ"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "डिफ़ॉल्ट मॉडल पुनर्स्थापित करें"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "स्ट्रीमिंग"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "टूल कॉल शिम"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "कोई मेल खाता मॉडल नहीं"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "मॉडल या प्रदाता खोजें"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "कॉन्फ़िगर करें"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "सभी"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "बिल्ट-इन"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "कस्टम"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "कॉन्फ़िगर नहीं"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "कॉन्फ़िगर किया गया"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "कस्टम प्रदाता"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "प्रदाता लोड हो रहे हैं..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "\"{query}\" से मेल खाता कोई प्रदाता नहीं"
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "प्रदाता या मॉडल खोजें"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "कॉन्फ़िगर किया गया"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "कॉन्फ़िगर नहीं"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "सत्र हटाएँ"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "कार्य निर्देशिका खोलें"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "सत्र क्रियाएँ"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "कस्टम"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "कॉन्फ़िगर नहीं किया गया"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "कॉन्फ़िगर किया गया"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "कस्टम"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "संक्षिप्तीकरण प्रॉम्प्ट को अगले मॉडल अनुरोध में जोड़ने के बजाय अलग अनुरोध के रूप में भेजता है।"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "स्वतंत्र संक्षिप्तीकरण अनुरोध"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "अति उच्च - विस्तारित गहन तर्क"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "उच्च"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "कम"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "अधिकतम"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "मध्यम"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "डिफ़ॉल्ट"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "विचार"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "अति उच्च"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "कोड विश्लेषण"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "चैट स्मरण"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "JavaScript चलाएँ"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "फ़ंक्शन विवरण"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "फ़ंक्शन सूची"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "ज्ञान लोड करें"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "शेड्यूल प्रबंधन"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "संसाधन प्रबंधन"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "फ़ाइलें सारांशित करें"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

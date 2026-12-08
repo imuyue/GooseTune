@@ -3,12 +3,17 @@ import { ProviderCard } from './subcomponents/ProviderCard';
 import CardContainer from './subcomponents/CardContainer';
 import ProviderConfigurationModal from './modal/ProviderConfigurationModal';
 import type { CustomProviderConfigDto } from '@aaif/goose-acp-client';
-import type { ProviderDetails, UpdateCustomProviderRequest } from '../../../types/providers';
+import type {
+  ProviderDetails,
+  UpdateCustomProviderRequest,
+  CustomModelDetails,
+} from '../../../types/providers';
 import {
   acpCreateCustomProviderFromRequest,
   acpGetCustomProvider,
   acpDeleteCustomProvider,
   acpUpdateCustomProviderFromRequest,
+  acpReadCustomModelDetails,
 } from '../../../acp/providers';
 import { Plus, Search } from 'lucide-react';
 import { Input } from '../../ui/input';
@@ -51,6 +56,18 @@ const i18n = defineMessages({
   noMatch: {
     id: 'providerGrid.noMatch',
     defaultMessage: 'No providers match "{query}"',
+  },
+  groupConfigured: {
+    id: 'providerGrid.groupConfigured',
+    defaultMessage: 'Configured',
+  },
+  groupCustom: {
+    id: 'providerGrid.groupCustom',
+    defaultMessage: 'Custom',
+  },
+  groupAvailable: {
+    id: 'providerGrid.groupAvailable',
+    defaultMessage: 'Not configured',
   },
 });
 
@@ -116,6 +133,7 @@ function ProviderCards({
     config: CustomProviderConfigDto;
     isEditable: boolean;
     providerType: string;
+    modelDetails: CustomModelDetails[] | null;
   } | null>(null);
 
   const handleProviderLaunchWithModelSelection = useCallback((provider: ProviderDetails) => {
@@ -134,11 +152,13 @@ function ProviderCards({
         const result = await acpGetCustomProvider(provider.name);
 
         if (result) {
+          const modelDetails = await acpReadCustomModelDetails(provider.name).catch(() => null);
           setEditingProvider({
             id: provider.name,
             config: result.provider,
             isEditable: result.editable,
             providerType: provider.provider_type,
+            modelDetails,
           });
 
           // Check if this is the active provider
@@ -230,22 +250,40 @@ function ProviderCards({
 
   const query = searchQuery.trim().toLowerCase();
 
-  const providerCards = useMemo(() => {
-    // providers needs to be an array
+  const groups = useMemo(() => {
     const providersArray = Array.isArray(providers) ? providers : [];
-    const sortedProviders = [...providersArray].sort(
-      (a, b) =>
-        Number(b.is_configured) - Number(a.is_configured) ||
-        a.metadata.display_name.localeCompare(b.metadata.display_name)
-    );
-    const filteredProviders = query
-      ? sortedProviders.filter(
+    const seen = new Set<string>();
+    const uniqueProviders = providersArray.filter((provider) => {
+      if (seen.has(provider.name)) return false;
+      seen.add(provider.name);
+      return true;
+    });
+    const filtered = query
+      ? uniqueProviders.filter(
           (provider) =>
             provider.metadata.display_name.toLowerCase().includes(query) ||
             provider.metadata.description.toLowerCase().includes(query)
         )
-      : sortedProviders;
-    const cards = filteredProviders.map((provider) => (
+      : uniqueProviders;
+    const byName = (a: ProviderDetails, b: ProviderDetails) =>
+      a.metadata.display_name.localeCompare(b.metadata.display_name);
+    const custom = filtered.filter((provider) => provider.provider_type === 'Custom').sort(byName);
+    const configured = filtered
+      .filter((provider) => provider.provider_type !== 'Custom' && provider.is_configured)
+      .sort(byName);
+    const available = filtered
+      .filter((provider) => provider.provider_type !== 'Custom' && !provider.is_configured)
+      .sort(byName);
+
+    return [
+      { key: 'configured', title: intl.formatMessage(i18n.groupConfigured), providers: configured },
+      { key: 'custom', title: intl.formatMessage(i18n.groupCustom), providers: custom },
+      { key: 'available', title: intl.formatMessage(i18n.groupAvailable), providers: available },
+    ].filter((group) => group.providers.length > 0);
+  }, [providers, query, intl]);
+
+  const renderCard = useCallback(
+    (provider: ProviderDetails) => (
       <ProviderCard
         key={provider.name}
         provider={provider}
@@ -253,25 +291,11 @@ function ProviderCards({
         onLaunch={() => handleProviderLaunchWithModelSelection(provider)}
         isOnboarding={isOnboarding}
       />
-    ));
+    ),
+    [configureProviderViaModal, handleProviderLaunchWithModelSelection, isOnboarding]
+  );
 
-    cards.push(
-      <CustomProviderCard key="add-custom" onClick={() => setShowCustomProviderModal(true)} />
-    );
-
-    return cards;
-  }, [
-    providers,
-    query,
-    isOnboarding,
-    configureProviderViaModal,
-    handleProviderLaunchWithModelSelection,
-  ]);
-
-  const hasNoMatches =
-    query.length > 0 &&
-    providerCards.length === 1 &&
-    (Array.isArray(providers) ? providers.length : 0) > 0;
+  const hasNoMatches = query.length > 0 && groups.length === 0;
 
   const initialData = editingProvider && {
     engine: editingProvider.config.engine,
@@ -280,6 +304,7 @@ function ProviderCards({
     base_path: editingProvider.config.basePath ?? undefined,
     api_key: '',
     models: editingProvider.config.models ?? [],
+    model_details: editingProvider.modelDetails ?? undefined,
     supports_streaming: editingProvider.config.supportsStreaming ?? true,
     requires_auth: editingProvider.config.requiresAuth,
     headers: editingProvider.config.headers ?? undefined,
@@ -308,14 +333,36 @@ function ProviderCards({
           />
         </div>
       </div>
-      <GridLayout>{providerCards}</GridLayout>
+      <div className="space-y-6">
+        {groups.map((group) => (
+          <section key={group.key} data-testid={`provider-group-${group.key}`}>
+            <div className="mb-2 flex items-center gap-2 px-1">
+              <h3 className="text-sm font-medium text-textStandard">{group.title}</h3>
+              <span className="rounded-full border border-border-primary px-1.5 text-[11px] leading-5 text-textSubtle">
+                {group.providers.length}
+              </span>
+            </div>
+            <GridLayout>
+              {group.providers.map(renderCard)}
+              {group.key === 'custom' && !query && (
+                <CustomProviderCard onClick={() => setShowCustomProviderModal(true)} />
+              )}
+            </GridLayout>
+          </section>
+        ))}
+        {groups.length === 0 && !hasNoMatches && (
+          <GridLayout>
+            <CustomProviderCard onClick={() => setShowCustomProviderModal(true)} />
+          </GridLayout>
+        )}
+      </div>
       {hasNoMatches && (
         <div className="mt-2 text-center text-sm text-text-secondary">
           {intl.formatMessage(i18n.noMatch, { query: searchQuery.trim() })}
         </div>
       )}
       <Dialog open={showCustomProviderModal} onOpenChange={handleCloseModal}>
-        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-[760px] max-h-[88vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
           </DialogHeader>
@@ -328,6 +375,7 @@ function ProviderCards({
               editingProvider?.providerType === 'Custom' ? handleDeleteCustomProvider : undefined
             }
             isActiveProvider={isActiveProvider}
+            providerId={editingProvider?.id}
           />
         </DialogContent>
       </Dialog>

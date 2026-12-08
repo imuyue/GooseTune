@@ -72,6 +72,15 @@ const i18n = defineMessages({
     id: 'settings.agentLoop.operations.contextCompaction.description',
     defaultMessage: 'Summarizes conversation history before the context window fills.',
   },
+  standaloneCompactionTitle: {
+    id: 'settings.agentLoop.operations.standaloneCompaction.title',
+    defaultMessage: 'Standalone compaction request',
+  },
+  standaloneCompactionDescription: {
+    id: 'settings.agentLoop.operations.standaloneCompaction.description',
+    defaultMessage:
+      'Sends the compaction prompt as its own request instead of folding it into the next model request.',
+  },
   toolPairCompactionTitle: {
     id: 'settings.agentLoop.operations.toolPairCompaction.title',
     defaultMessage: 'Tool pair compaction',
@@ -241,6 +250,7 @@ export default function AgentLoopSettings() {
   const [typesafeApiKey, setTypesafeApiKey] = useState('');
   const [typesafeApiKeyConfigured, setTypesafeApiKeyConfigured] = useState(false);
   const [toolPairCompactionEnabled, setToolPairCompactionEnabled] = useState(false);
+  const [standaloneCompaction, setStandaloneCompaction] = useState(false);
   const [numbers, setNumbers] = useState(defaultNumberSettings);
 
   useEffect(() => {
@@ -253,6 +263,7 @@ export default function AgentLoopSettings() {
       read('GOOSE_SLASH_COMMANDS_ENABLED', false),
       read('GOOSE_TOOL_PAIR_SUMMARIZATION', false),
       read('GOOSE_TOOL_CALL_CUTOFF', false),
+      read('GOOSE_STANDALONE_COMPACTION', false),
       read('GOOSE_RECIPE_RETRY_TIMEOUT_SECONDS', false),
       read('GOOSE_RECIPE_ON_FAILURE_TIMEOUT_SECONDS', false),
       read('GOOSE_STOP_HOOK_BLOCK_CAP', false),
@@ -266,6 +277,7 @@ export default function AgentLoopSettings() {
         slashCommands,
         toolPairCompaction,
         toolCallCutoff,
+        standalone,
         retryTimeout,
         failureTimeout,
         stopHookBlockCap,
@@ -280,6 +292,7 @@ export default function AgentLoopSettings() {
         setToolPairCompactionEnabled(
           typeof toolPairCompaction === 'boolean' ? toolPairCompaction : false
         );
+        setStandaloneCompaction(typeof standalone === 'boolean' ? standalone : false);
         setNumbers({
           maxTurns: String(readNumber(maxTurns, 1000)),
           compactionThreshold: String(
@@ -324,6 +337,11 @@ export default function AgentLoopSettings() {
   const handleToolPairCompactionToggle = async (checked: boolean) => {
     setToolPairCompactionEnabled(checked);
     await upsert('GOOSE_TOOL_PAIR_SUMMARIZATION', checked, false);
+  };
+
+  const handleStandaloneCompactionToggle = async (checked: boolean) => {
+    setStandaloneCompaction(checked);
+    await upsert('GOOSE_STANDALONE_COMPACTION', checked, false);
   };
 
   const handleSlashCommandsToggle = async (checked: boolean) => {
@@ -476,6 +494,13 @@ export default function AgentLoopSettings() {
               />
             </div>
           </OperationRow>
+
+          <OperationRow
+            title={intl.formatMessage(i18n.standaloneCompactionTitle)}
+            description={intl.formatMessage(i18n.standaloneCompactionDescription)}
+            enabled={standaloneCompaction}
+            onEnabledChange={handleStandaloneCompactionToggle}
+          />
 
           <OperationRow
             title={intl.formatMessage(i18n.toolPairCompactionTitle)}

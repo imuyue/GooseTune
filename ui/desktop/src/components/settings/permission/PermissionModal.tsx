@@ -12,6 +12,7 @@ import {
 } from '../../ui/dropdown-menu';
 import { useChatContext } from '../../../contexts/ChatContext';
 import { defineMessages, useIntl } from '../../../i18n';
+import { toolDisplayName } from '../../../utils/toolDisplayName';
 
 const i18n = defineMessages({
   alwaysAllow: {
@@ -33,7 +34,7 @@ const i18n = defineMessages({
   noActiveSessionDescription: {
     id: 'permissionModal.noActiveSessionDescription',
     defaultMessage:
-      'Start a chat session first to configure tool permissions for this extension. Tool permissions are loaded from the active session\'s extensions.',
+      "Start a chat session first to configure tool permissions for this extension. Tool permissions are loaded from the active session's extensions.",
   },
   failedToLoadTools: {
     id: 'permissionModal.failedToLoadTools',
@@ -195,7 +196,9 @@ export default function PermissionModal({ extensionName, onClose }: PermissionMo
           ) : loadError === 'no_session' ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <AlertCircle className="h-12 w-12 text-text-secondary mb-4" />
-              <p className="text-text-primary font-medium mb-2">{intl.formatMessage(i18n.noActiveSession)}</p>
+              <p className="text-text-primary font-medium mb-2">
+                {intl.formatMessage(i18n.noActiveSession)}
+              </p>
               <p className="text-sm text-text-secondary max-w-sm">
                 {intl.formatMessage(i18n.noActiveSessionDescription)}
               </p>
@@ -203,7 +206,9 @@ export default function PermissionModal({ extensionName, onClose }: PermissionMo
           ) : loadError === 'fetch_failed' ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <AlertCircle className="h-12 w-12 text-text-secondary mb-4" />
-              <p className="text-text-primary font-medium mb-2">{intl.formatMessage(i18n.failedToLoadTools)}</p>
+              <p className="text-text-primary font-medium mb-2">
+                {intl.formatMessage(i18n.failedToLoadTools)}
+              </p>
               <p className="text-sm text-text-secondary max-w-sm">
                 {intl.formatMessage(i18n.failedToLoadToolsDescription)}
               </p>
@@ -217,11 +222,11 @@ export default function PermissionModal({ extensionName, onClose }: PermissionMo
               {tools.map((tool) => (
                 <div
                   key={tool.name}
-                  className="flex items-center justify-between grid grid-cols-12"
+                  className="grid grid-cols-12 items-center gap-4"
                 >
                   <div className="flex flex-col col-span-8">
                     <label className="block text-sm font-medium text-text-primary">
-                      {tool.name}
+                      {toolDisplayName(tool.name, intl)}
                     </label>
                     <p className="text-sm text-text-secondary mb-2">
                       {getFirstSentence(tool.description)}
@@ -241,9 +246,7 @@ export default function PermissionModal({ extensionName, onClose }: PermissionMo
                       {permissionOptions.map((option) => (
                         <DropdownMenuItem
                           key={option.value}
-                          onSelect={() =>
-                            handleSettingChange(tool.name, option.value)
-                          }
+                          onSelect={() => handleSettingChange(tool.name, option.value)}
                         >
                           {option.label}
                         </DropdownMenuItem>

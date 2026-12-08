@@ -3,9 +3,27 @@ import { Input } from '../../../../../ui/input';
 import { Select } from '../../../../../ui/Select';
 import { Button } from '../../../../../ui/button';
 import { SecureStorageNotice } from '../SecureStorageNotice';
-import type { UpdateCustomProviderRequest } from '../../../../../../types/providers';
+import { Switch } from '../../../../../ui/switch';
+import { TooltipWrapper } from '../../../subcomponents/buttons/TooltipWrapper';
+import { acpListProviderModels, acpRefreshProviderDetails } from '../../../../../../acp/providers';
+import type {
+  CustomModelDetails,
+  UpdateCustomProviderRequest,
+} from '../../../../../../types/providers';
 import type { ProviderTemplateDto } from '@aaif/goose-acp-client';
-import { Plus, X, Trash2, AlertTriangle, ExternalLink, Search, Settings } from 'lucide-react';
+import {
+  Plus,
+  X,
+  Trash2,
+  AlertTriangle,
+  ExternalLink,
+  Search,
+  Settings,
+  ChevronDown,
+  ChevronRight,
+  GripVertical,
+  HelpCircle,
+} from 'lucide-react';
 import { cn } from '../../../../../../utils';
 import ProviderCatalogPicker from '../ProviderCatalogPicker';
 import { defineMessages, useIntl } from '../../../../../../i18n';
@@ -128,6 +146,86 @@ const i18n = defineMessages({
     id: 'customProviderForm.modelsPlaceholder',
     defaultMessage: 'model-a, model-b, model-c',
   },
+  modelCatalog: {
+    id: 'customProviderForm.modelCatalog',
+    defaultMessage: 'Model catalog',
+  },
+  modelCatalogHint: {
+    id: 'customProviderForm.modelCatalogHint',
+    defaultMessage: 'Model IDs can still be sent directly to a compatible API.',
+  },
+  addModel: {
+    id: 'customProviderForm.addModel',
+    defaultMessage: 'Add model',
+  },
+  modelId: {
+    id: 'customProviderForm.modelId',
+    defaultMessage: 'Model ID',
+  },
+  modelIdPlaceholder: {
+    id: 'customProviderForm.modelIdPlaceholder',
+    defaultMessage: 'Model ID, e.g. gpt-5.4',
+  },
+  modelName: {
+    id: 'customProviderForm.modelName',
+    defaultMessage: 'Display name',
+  },
+  contextWindow: {
+    id: 'customProviderForm.contextWindow',
+    defaultMessage: 'Context window',
+  },
+  maxOutput: {
+    id: 'customProviderForm.maxOutput',
+    defaultMessage: 'Max output tokens',
+  },
+  inputTypes: {
+    id: 'customProviderForm.inputTypes',
+    defaultMessage: 'Input types',
+  },
+  textInput: {
+    id: 'customProviderForm.textInput',
+    defaultMessage: 'Text',
+  },
+  imageInput: {
+    id: 'customProviderForm.imageInput',
+    defaultMessage: 'Images',
+  },
+  modelCapabilities: {
+    id: 'customProviderForm.modelCapabilities',
+    defaultMessage: 'Model capabilities',
+  },
+  reasoningLevels: {
+    id: 'customProviderForm.reasoningLevels',
+    defaultMessage: 'Reasoning levels',
+  },
+  levelLabel: {
+    id: 'customProviderForm.levelLabel',
+    defaultMessage: 'Level',
+  },
+  apiValue: {
+    id: 'customProviderForm.apiValue',
+    defaultMessage: 'API parameter value',
+  },
+  addLevel: {
+    id: 'customProviderForm.addLevel',
+    defaultMessage: 'Add level',
+  },
+  removeModel: {
+    id: 'customProviderForm.removeModel',
+    defaultMessage: 'Remove model',
+  },
+  expandModel: {
+    id: 'customProviderForm.expandModel',
+    defaultMessage: 'Expand model',
+  },
+  collapseModel: {
+    id: 'customProviderForm.collapseModel',
+    defaultMessage: 'Collapse model',
+  },
+  levelValueRequired: {
+    id: 'customProviderForm.levelValueRequired',
+    defaultMessage: 'Every reasoning level needs an API parameter value',
+  },
   toolCalling: {
     id: 'customProviderForm.toolCalling',
     defaultMessage: 'Tool calling',
@@ -197,6 +295,10 @@ const i18n = defineMessages({
     id: 'customProviderForm.modelsRequired',
     defaultMessage: 'At least one model is required',
   },
+  duplicateModel: {
+    id: 'customProviderForm.duplicateModel',
+    defaultMessage: 'Each model ID can only appear once',
+  },
   submitError: {
     id: 'customProviderForm.submitError',
     defaultMessage: 'Failed to save provider. Please check your configuration and try again.',
@@ -227,6 +329,78 @@ const i18n = defineMessages({
     id: 'customProviderForm.createProvider',
     defaultMessage: 'Create Provider',
   },
+  customBadge: {
+    id: 'customProviderForm.customBadge',
+    defaultMessage: 'Custom',
+  },
+  deleteProviderShort: {
+    id: 'customProviderForm.deleteProviderShort',
+    defaultMessage: 'Delete',
+  },
+  apiKeyHint: {
+    id: 'customProviderForm.apiKeyHint',
+    defaultMessage: 'The key is stored on this device and sent only to this provider.',
+  },
+  apiKeySaved: {
+    id: 'customProviderForm.apiKeySaved',
+    defaultMessage: 'Using the saved API key.',
+  },
+  customSettings: {
+    id: 'customProviderForm.customSettings',
+    defaultMessage: 'Custom settings',
+  },
+  catalogCustomized: {
+    id: 'customProviderForm.catalogCustomized',
+    defaultMessage: 'Customized model catalog',
+  },
+  restoreDefaultModels: {
+    id: 'customProviderForm.restoreDefaultModels',
+    defaultMessage: 'Restore default models',
+  },
+  fetchAvailableModels: {
+    id: 'customProviderForm.fetchAvailableModels',
+    defaultMessage: 'Fetch available models',
+  },
+  fetchingModels: {
+    id: 'customProviderForm.fetchingModels',
+    defaultMessage: 'Fetching models…',
+  },
+  modelsFetched: {
+    id: 'customProviderForm.modelsFetched',
+    defaultMessage: 'Added {count} model(s)',
+  },
+  noNewModels: {
+    id: 'customProviderForm.noNewModels',
+    defaultMessage: 'No new models were reported by this provider',
+  },
+  fetchModelsFailed: {
+    id: 'customProviderForm.fetchModelsFailed',
+    defaultMessage: 'Could not fetch models from this provider',
+  },
+  reasoningHint: {
+    id: 'customProviderForm.reasoningHint',
+    defaultMessage: 'Lists the reasoning levels this model accepts.',
+  },
+  removeLevel: {
+    id: 'customProviderForm.removeLevel',
+    defaultMessage: 'Remove level',
+  },
+  removeHeader: {
+    id: 'customProviderForm.removeHeader',
+    defaultMessage: 'Remove header',
+  },
+  compatibility: {
+    id: 'customProviderForm.compatibility',
+    defaultMessage: 'Compatibility',
+  },
+  streaming: {
+    id: 'customProviderForm.streaming',
+    defaultMessage: 'Streaming',
+  },
+  toolshimLabel: {
+    id: 'customProviderForm.toolshimLabel',
+    defaultMessage: 'Tool call shim',
+  },
 });
 
 type Step = 'choice' | 'catalog' | 'form';
@@ -245,6 +419,22 @@ const ENGINE_ALIASES: Record<string, ProviderEngine> = {
 const normalizeEngine = (engine: string): ProviderEngine =>
   ENGINE_ALIASES[engine.trim().toLowerCase()] ?? 'openai_compatible';
 
+const DEFAULT_LEVEL_IDS = ['off', 'low', 'medium', 'high'];
+
+function defaultModelDetails(id: string): CustomModelDetails {
+  return {
+    id,
+    name: '',
+    context: '',
+    max_output: '',
+    image: false,
+    tool_call: true,
+    attachment: false,
+    reasoning_enabled: true,
+    levels: DEFAULT_LEVEL_IDS.map((level) => ({ id: level, api_value: level })),
+  };
+}
+
 interface CustomProviderFormProps {
   onSubmit: (data: UpdateCustomProviderRequest) => void | Promise<void>;
   onCancel: () => void;
@@ -252,6 +442,7 @@ interface CustomProviderFormProps {
   isActiveProvider?: boolean;
   initialData: UpdateCustomProviderRequest | null;
   isEditable: boolean;
+  providerId?: string;
 }
 
 export default function CustomProviderForm({
@@ -261,6 +452,7 @@ export default function CustomProviderForm({
   isActiveProvider = false,
   initialData,
   isEditable,
+  providerId,
 }: CustomProviderFormProps) {
   const intl = useIntl();
   const engineOptions: { value: ProviderEngine; label: string }[] = [
@@ -273,7 +465,8 @@ export default function CustomProviderForm({
   const [apiUrl, setApiUrl] = useState('');
   const [basePath, setBasePath] = useState('');
   const [apiKey, setApiKey] = useState('');
-  const [models, setModels] = useState('');
+  const [modelDrafts, setModelDrafts] = useState<CustomModelDetails[]>([]);
+  const [expandedModel, setExpandedModel] = useState<number | null>(null);
   const [requiresAuth, setRequiresAuth] = useState(false);
   const [supportsStreaming, setSupportsStreaming] = useState(true);
   const [toolshim, setToolshim] = useState(false);
@@ -288,6 +481,9 @@ export default function CustomProviderForm({
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(true);
+  const [fetchingModels, setFetchingModels] = useState(false);
+  const [modelFetchMessage, setModelFetchMessage] = useState<string | null>(null);
   const contextVersionRef = useRef(0);
 
   // Template + step state
@@ -312,7 +508,28 @@ export default function CustomProviderForm({
       setDisplayName(initialData.display_name);
       setApiUrl(initialData.api_url);
       setBasePath(initialData.base_path ?? '');
-      setModels(initialData.models.join(', '));
+      const savedDetails = initialData.model_details ?? [];
+      const detailsById = new Map(
+        savedDetails.map((model) => [model.id.trim().toLowerCase(), model])
+      );
+      // Engine config is the source of truth for which models exist; saved
+      // details only enrich them, and models without saved details start fresh
+      // instead of disappearing.
+      const details =
+        initialData.models.length > 0
+          ? initialData.models.map(
+              (model) => detailsById.get(model.trim().toLowerCase()) ?? defaultModelDetails(model)
+            )
+          : savedDetails;
+      const seenModelIds = new Set<string>();
+      const uniqueDetails = details.filter((model) => {
+        const key = model.id.trim().toLowerCase();
+        if (!key || seenModelIds.has(key)) return false;
+        seenModelIds.add(key);
+        return true;
+      });
+      setModelDrafts(uniqueDetails);
+      setExpandedModel(uniqueDetails.length > 0 ? 0 : null);
       setSupportsStreaming(initialData.supports_streaming ?? true);
       setToolshim(initialData.toolshim);
       setRequiresAuth(initialData.requires_auth);
@@ -343,7 +560,8 @@ export default function CustomProviderForm({
     setEngine(normalizeEngine(template.format));
 
     const templateModels = template.models.filter((m) => !m.deprecated).map((m) => m.id);
-    setModels(templateModels.join(', '));
+    setModelDrafts(templateModels.map(defaultModelDetails));
+    setExpandedModel(templateModels.length > 0 ? 0 : null);
 
     setStep('form');
   };
@@ -354,7 +572,8 @@ export default function CustomProviderForm({
     setDisplayName('');
     setApiUrl('');
     setBasePath('');
-    setModels('');
+    setModelDrafts([]);
+    setExpandedModel(null);
     setEngine('openai_compatible');
     setSupportsStreaming(true);
     setRequiresAuth(false);
@@ -444,6 +663,27 @@ export default function CustomProviderForm({
     }
   };
 
+  const updateModel = (index: number, patch: Partial<CustomModelDetails>) => {
+    setModelDrafts((current) =>
+      current.map((model, i) => (i === index ? { ...model, ...patch } : model))
+    );
+  };
+
+  const updateLevel = (
+    modelIndex: number,
+    levelIndex: number,
+    field: 'id' | 'api_value',
+    value: string
+  ) => {
+    const model = modelDrafts[modelIndex];
+    if (!model) return;
+    updateModel(modelIndex, {
+      levels: model.levels.map((level, i) =>
+        i === levelIndex ? { ...level, [field]: value } : level
+      ),
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const contextVersion = contextVersionRef.current;
@@ -456,17 +696,33 @@ export default function CustomProviderForm({
     const existingHadAuth = initialData && initialData.requires_auth;
     if (requiresAuth && !apiKey && !existingHadAuth)
       errors.apiKey = intl.formatMessage(i18n.apiKeyRequired);
-    if (!models) errors.models = intl.formatMessage(i18n.modelsRequired);
+    if (modelDrafts.length === 0 || modelDrafts.some((model) => !model.id.trim()))
+      errors.models = intl.formatMessage(i18n.modelsRequired);
+    const modelIds = modelDrafts.map((model) => model.id.trim().toLowerCase()).filter(Boolean);
+    if (new Set(modelIds).size !== modelIds.length)
+      errors.models = intl.formatMessage(i18n.duplicateModel);
+    if (
+      modelDrafts.some(
+        (model) => model.reasoning_enabled && model.levels.some((level) => !level.api_value.trim())
+      )
+    )
+      errors.models = intl.formatMessage(i18n.levelValueRequired);
 
     if (Object.keys(errors).length > 0) {
       setValidationErrors(errors);
       return;
     }
 
-    const modelList = models
-      .split(',')
-      .map((name) => name.trim())
-      .filter(Boolean);
+    const modelList = modelDrafts.map((model) => model.id.trim()).filter(Boolean);
+    const modelDetails = modelDrafts.map((model) => ({
+      ...model,
+      id: model.id.trim(),
+      name: model.name.trim(),
+      levels: model.levels.map((level) => ({
+        id: level.id.trim(),
+        api_value: level.api_value.trim(),
+      })),
+    }));
 
     let allHeaders = [...headers];
 
@@ -497,6 +753,7 @@ export default function CustomProviderForm({
         api_url: apiUrl,
         api_key: apiKey,
         models: modelList,
+        model_details: modelDetails,
         supports_streaming: supportsStreaming,
         toolshim,
         requires_auth: requiresAuth,
@@ -511,19 +768,6 @@ export default function CustomProviderForm({
       setSubmitError(intl.formatMessage(i18n.submitError));
     }
   };
-
-  // Aggregate capability badges for template models
-  const templateModelCapabilities = selectedTemplate?.models
-    .filter((m) => !m.deprecated)
-    .reduce(
-      (acc, m) => {
-        if (m.capabilities.toolCall) acc.tool_call = true;
-        if (m.capabilities.reasoning) acc.reasoning = true;
-        if (m.capabilities.attachment) acc.attachment = true;
-        return acc;
-      },
-      { tool_call: false, reasoning: false, attachment: false }
-    );
 
   // -- Step: Choice --
   if (step === 'choice') {
@@ -591,17 +835,75 @@ export default function CustomProviderForm({
   }
 
   // -- Step: Form --
+  const cardTitle =
+    displayName.trim() || initialData?.display_name || intl.formatMessage(i18n.customBadge);
+
+  const handleRestoreDefaultModels = () => {
+    const restored = initialData?.models.length
+      ? initialData.models.map((id) => defaultModelDetails(id.trim()))
+      : modelDrafts.map((model) => defaultModelDetails(model.id));
+    setModelDrafts(restored);
+    setExpandedModel(restored.length > 0 ? 0 : null);
+    setModelFetchMessage(null);
+  };
+
+  const handleFetchAvailableModels = async () => {
+    if (!providerId || fetchingModels) return;
+    setFetchingModels(true);
+    setModelFetchMessage(null);
+    try {
+      await acpRefreshProviderDetails(providerId);
+      const available = await acpListProviderModels(providerId);
+      const known = new Set(modelDrafts.map((model) => model.id.trim().toLowerCase()));
+      const added = available
+        .map((model) => model.id.trim())
+        .filter((id) => id.length > 0 && !known.has(id.toLowerCase()))
+        .map((id) => defaultModelDetails(id));
+      if (added.length > 0) {
+        setModelDrafts((current) => [...current, ...added]);
+        setModelFetchMessage(intl.formatMessage(i18n.modelsFetched, { count: added.length }));
+      } else {
+        setModelFetchMessage(intl.formatMessage(i18n.noNewModels));
+      }
+    } catch {
+      setModelFetchMessage(intl.formatMessage(i18n.fetchModelsFailed));
+    } finally {
+      setFetchingModels(false);
+    }
+  };
+
   return (
-    <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+    <form onSubmit={handleSubmit} className="mt-2 space-y-4">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-sm font-semibold text-textStandard">{cardTitle}</span>
+          <span className="shrink-0 rounded-md border border-border-primary px-1.5 py-0.5 text-[11px] leading-none text-textSubtle">
+            {intl.formatMessage(i18n.customBadge)}
+          </span>
+          {initialData && (
+            <span className="h-2 w-2 shrink-0 rounded-full bg-green-500" aria-hidden="true" />
+          )}
+        </div>
+        {initialData && onDelete && !showDeleteConfirmation && (
+          <button
+            type="button"
+            onClick={() => setShowDeleteConfirmation(true)}
+            className="shrink-0 text-sm text-red-500 transition-colors hover:text-red-600"
+          >
+            {intl.formatMessage(i18n.deleteProviderShort)}
+          </button>
+        )}
+      </div>
+
       {/* Template info banner */}
       {selectedTemplate && (
-        <div className="p-3 bg-surfaceHover border border-border rounded-lg">
+        <div className="rounded-lg border border-border-primary bg-surfaceHover p-3">
           <div className="flex items-center justify-between">
             <div className="text-sm">
               <div className="font-medium text-textStandard">
                 {intl.formatMessage(i18n.usingTemplate, { name: selectedTemplate.name })}
               </div>
-              <div className="text-textSubtle mt-1">{selectedTemplate.apiUrl}</div>
+              <div className="mt-1 text-textSubtle">{selectedTemplate.apiUrl}</div>
             </div>
             <div className="flex items-center gap-2">
               {selectedTemplate.docUrl && (
@@ -609,9 +911,9 @@ export default function CustomProviderForm({
                   href={selectedTemplate.docUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline text-sm flex items-center gap-1"
+                  className="flex items-center gap-1 text-sm text-primary hover:underline"
                 >
-                  {intl.formatMessage(i18n.docs)} <ExternalLink className="w-3 h-3" />
+                  {intl.formatMessage(i18n.docs)} <ExternalLink className="h-3 w-3" />
                 </a>
               )}
               <Button
@@ -628,340 +930,614 @@ export default function CustomProviderForm({
         </div>
       )}
 
-      {/* Back to choice (create without template only) */}
       {!initialData && !selectedTemplate && (
         <Button type="button" variant="ghost" size="sm" onClick={handleBackToChoice}>
           {intl.formatMessage(i18n.back)}
         </Button>
       )}
 
-      {/* Provider type dropdown */}
-      {isEditable && (
+      <div className="space-y-5 rounded-xl border border-border-primary bg-background-secondary/40 p-4">
+        <div className="text-base font-semibold text-textStandard">{cardTitle}</div>
+
+        {/* API key */}
         <div>
-          <label
-            htmlFor="provider-select"
-            className="flex items-center text-sm font-medium text-text-primary mb-2"
-          >
-            {intl.formatMessage(i18n.providerType)}
-            <span className="text-red-500 ml-1">*</span>
-          </label>
-          <Select
-            id="provider-select"
-            aria-invalid={!!validationErrors.providerType}
-            aria-describedby={validationErrors.providerType ? 'provider-select-error' : undefined}
-            options={engineOptions}
-            value={engineOptions.find((option) => option.value === engine)}
-            onChange={(option: unknown) => {
-              const selectedOption = option as { value: ProviderEngine } | null;
-              if (selectedOption) setEngine(selectedOption.value);
-            }}
-            isSearchable={false}
-          />
-          {validationErrors.providerType && (
-            <p id="provider-select-error" className="text-red-500 text-sm mt-1">
-              {validationErrors.providerType}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Display name */}
-      {isEditable && (
-        <div>
-          <label
-            htmlFor="display-name"
-            className="flex items-center text-sm font-medium text-text-primary mb-2"
-          >
-            {intl.formatMessage(i18n.displayName)}
-            <span className="text-red-500 ml-1">*</span>
-          </label>
-          <Input
-            id="display-name"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            placeholder={intl.formatMessage(i18n.displayNamePlaceholder)}
-            aria-invalid={!!validationErrors.displayName}
-            aria-describedby={validationErrors.displayName ? 'display-name-error' : undefined}
-            className={validationErrors.displayName ? 'border-red-500' : ''}
-          />
-          {validationErrors.displayName && (
-            <p id="display-name-error" className="text-red-500 text-sm mt-1">
-              {validationErrors.displayName}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* API URL */}
-      {isEditable && (
-        <div>
-          <label
-            htmlFor="api-url"
-            className="flex items-center text-sm font-medium text-text-primary mb-2"
-          >
-            {intl.formatMessage(i18n.apiUrl)}
-            <span className="text-red-500 ml-1">*</span>
-          </label>
-          <Input
-            id="api-url"
-            value={apiUrl}
-            onChange={(e) => setApiUrl(e.target.value)}
-            placeholder={intl.formatMessage(i18n.apiUrlPlaceholder)}
-            aria-invalid={!!validationErrors.apiUrl}
-            aria-describedby={validationErrors.apiUrl ? 'api-url-error' : undefined}
-            className={validationErrors.apiUrl ? 'border-red-500' : ''}
-          />
-          {validationErrors.apiUrl && (
-            <p id="api-url-error" className="text-red-500 text-sm mt-1">
-              {validationErrors.apiUrl}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Base Path */}
-      {isEditable && (
-        <div>
-          <label
-            htmlFor="base-path"
-            className="flex items-center text-sm font-medium text-text-primary mb-2"
-          >
-            {intl.formatMessage(i18n.apiBasePath)}
-          </label>
-          <Input
-            id="base-path"
-            value={basePath}
-            onChange={(e) => setBasePath(e.target.value)}
-            placeholder={intl.formatMessage(i18n.apiBasePathPlaceholder)}
-          />
-          <p className="text-xs text-textSubtle mt-1">{intl.formatMessage(i18n.apiBasePathHint)}</p>
-        </div>
-      )}
-
-      {/* Authentication */}
-      <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          {intl.formatMessage(i18n.authentication)}
-        </label>
-        <p className="text-sm text-text-secondary mb-3">{intl.formatMessage(i18n.authHint)}</p>
-        <div className="flex items-center space-x-2">
-          <input
-            type="checkbox"
-            id="requires-auth"
-            checked={requiresAuth}
-            onChange={(e) => handleRequiresAuthChange(e.target.checked)}
-            className="rounded border-border-primary"
-          />
-          <label htmlFor="requires-auth" className="text-sm text-text-secondary">
-            {intl.formatMessage(i18n.requiresApiKey)}
-          </label>
-        </div>
-
-        {requiresAuth && (
-          <div className="mt-3">
-            <label
-              htmlFor="api-key"
-              className="flex items-center text-sm font-medium text-text-primary mb-2"
-            >
+          <div className="mb-2 flex items-center gap-1.5">
+            <label htmlFor="api-key" className="text-sm text-text-secondary">
               {intl.formatMessage(i18n.apiKey)}
               {selectedTemplate?.envVar && (
-                <span className="text-textSubtle ml-1 font-normal">
+                <span className="ml-1 font-normal text-textSubtle">
                   ({selectedTemplate.envVar})
                 </span>
               )}
-              {!initialData && <span className="text-red-500 ml-1">*</span>}
+              {!initialData && requiresAuth && <span className="ml-1 text-red-500">*</span>}
             </label>
-            <Input
-              id="api-key"
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder={
-                initialData
-                  ? intl.formatMessage(i18n.apiKeyPlaceholderExisting)
-                  : intl.formatMessage(i18n.apiKeyPlaceholderNew)
-              }
-              aria-invalid={!!validationErrors.apiKey}
-              aria-describedby={validationErrors.apiKey ? 'api-key-error' : undefined}
-              className={validationErrors.apiKey ? 'border-red-500' : ''}
-            />
-            {validationErrors.apiKey && (
-              <p id="api-key-error" className="text-red-500 text-sm mt-1">
-                {validationErrors.apiKey}
-              </p>
-            )}
+            <TooltipWrapper tooltipContent={intl.formatMessage(i18n.apiKeyHint)}>
+              <HelpCircle className="h-3.5 w-3.5 text-textSubtle" aria-hidden="true" />
+            </TooltipWrapper>
           </div>
-        )}
-      </div>
-
-      {/* Models */}
-      {isEditable && (
-        <div>
-          <label
-            htmlFor="available-models"
-            className="flex items-center text-sm font-medium text-text-primary mb-2"
-          >
-            {intl.formatMessage(i18n.availableModels)}
-            <span className="text-red-500 ml-1">*</span>
-          </label>
           <Input
-            id="available-models"
-            value={models}
-            onChange={(e) => setModels(e.target.value)}
-            placeholder={intl.formatMessage(i18n.modelsPlaceholder)}
-            aria-invalid={!!validationErrors.models}
-            aria-describedby={validationErrors.models ? 'available-models-error' : undefined}
-            className={validationErrors.models ? 'border-red-500' : ''}
+            id="api-key"
+            type="password"
+            value={apiKey}
+            onChange={(e) => setApiKey(e.target.value)}
+            placeholder={
+              initialData
+                ? intl.formatMessage(i18n.apiKeyPlaceholderExisting)
+                : intl.formatMessage(i18n.apiKeyPlaceholderNew)
+            }
+            aria-invalid={!!validationErrors.apiKey}
+            aria-describedby={validationErrors.apiKey ? 'api-key-error' : undefined}
+            className={validationErrors.apiKey ? 'border-red-500' : ''}
           />
-          {validationErrors.models && (
-            <p id="available-models-error" className="text-red-500 text-sm mt-1">
-              {validationErrors.models}
+          {validationErrors.apiKey && (
+            <p id="api-key-error" className="mt-1 text-sm text-red-500">
+              {validationErrors.apiKey}
             </p>
           )}
-          {/* Capability badges when template is active */}
-          {selectedTemplate && templateModelCapabilities && (
-            <div className="flex gap-2 mt-2">
-              {templateModelCapabilities.tool_call && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
-                  {intl.formatMessage(i18n.toolCalling)}
-                </span>
+          {initialData && !apiKey && !validationErrors.apiKey && (
+            <p className="mt-1.5 text-xs text-green-500">{intl.formatMessage(i18n.apiKeySaved)}</p>
+          )}
+        </div>
+
+        <div className="h-px bg-border-primary" />
+
+        {/* Custom settings */}
+        <div>
+          <button
+            type="button"
+            onClick={() => setAdvancedOpen((open) => !open)}
+            aria-expanded={advancedOpen}
+            className="flex items-center gap-1.5 text-sm text-text-secondary transition-colors hover:text-textStandard"
+          >
+            {advancedOpen ? (
+              <ChevronDown className="h-4 w-4" />
+            ) : (
+              <ChevronRight className="h-4 w-4" />
+            )}
+            {intl.formatMessage(i18n.customSettings)}
+          </button>
+
+          {advancedOpen && (
+            <div className="mt-4 space-y-4">
+              {isEditable && (
+                <div>
+                  <label
+                    htmlFor="display-name"
+                    className="mb-2 flex items-center text-sm text-text-secondary"
+                  >
+                    {intl.formatMessage(i18n.displayName)}
+                    <span className="ml-1 text-red-500">*</span>
+                  </label>
+                  <Input
+                    id="display-name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder={intl.formatMessage(i18n.displayNamePlaceholder)}
+                    aria-invalid={!!validationErrors.displayName}
+                    aria-describedby={
+                      validationErrors.displayName ? 'display-name-error' : undefined
+                    }
+                    className={validationErrors.displayName ? 'border-red-500' : ''}
+                  />
+                  {validationErrors.displayName && (
+                    <p id="display-name-error" className="mt-1 text-sm text-red-500">
+                      {validationErrors.displayName}
+                    </p>
+                  )}
+                </div>
               )}
-              {templateModelCapabilities.reasoning && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
-                  {intl.formatMessage(i18n.reasoning)}
-                </span>
+
+              {isEditable && (
+                <div>
+                  <label
+                    htmlFor="api-url"
+                    className="mb-2 flex items-center text-sm text-text-secondary"
+                  >
+                    {intl.formatMessage(i18n.apiUrl)}
+                    <span className="ml-1 text-red-500">*</span>
+                  </label>
+                  <Input
+                    id="api-url"
+                    value={apiUrl}
+                    onChange={(e) => setApiUrl(e.target.value)}
+                    placeholder={intl.formatMessage(i18n.apiUrlPlaceholder)}
+                    aria-invalid={!!validationErrors.apiUrl}
+                    aria-describedby={validationErrors.apiUrl ? 'api-url-error' : undefined}
+                    className={validationErrors.apiUrl ? 'border-red-500' : ''}
+                  />
+                  {validationErrors.apiUrl && (
+                    <p id="api-url-error" className="mt-1 text-sm text-red-500">
+                      {validationErrors.apiUrl}
+                    </p>
+                  )}
+                </div>
               )}
-              {templateModelCapabilities.attachment && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300">
-                  {intl.formatMessage(i18n.attachments)}
-                </span>
+
+              {isEditable && (
+                <div>
+                  <label htmlFor="base-path" className="mb-2 block text-sm text-text-secondary">
+                    {intl.formatMessage(i18n.apiBasePath)}
+                  </label>
+                  <Input
+                    id="base-path"
+                    value={basePath}
+                    onChange={(e) => setBasePath(e.target.value)}
+                    placeholder={intl.formatMessage(i18n.apiBasePathPlaceholder)}
+                  />
+                  <p className="mt-1 text-xs text-textSubtle">
+                    {intl.formatMessage(i18n.apiBasePathHint)}
+                  </p>
+                </div>
               )}
+
+              {isEditable && (
+                <div>
+                  <label
+                    htmlFor="provider-select"
+                    className="mb-2 flex items-center text-sm text-text-secondary"
+                  >
+                    {intl.formatMessage(i18n.providerType)}
+                    <span className="ml-1 text-red-500">*</span>
+                  </label>
+                  <Select
+                    id="provider-select"
+                    aria-invalid={!!validationErrors.providerType}
+                    aria-describedby={
+                      validationErrors.providerType ? 'provider-select-error' : undefined
+                    }
+                    options={engineOptions}
+                    value={engineOptions.find((option) => option.value === engine)}
+                    onChange={(option: unknown) => {
+                      const selectedOption = option as { value: ProviderEngine } | null;
+                      if (selectedOption) setEngine(selectedOption.value);
+                    }}
+                    isSearchable={false}
+                  />
+                  {validationErrors.providerType && (
+                    <p id="provider-select-error" className="mt-1 text-sm text-red-500">
+                      {validationErrors.providerType}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm text-text-secondary">
+                    {intl.formatMessage(i18n.authentication)}
+                  </div>
+                  <p className="mt-0.5 text-xs text-textSubtle">
+                    {intl.formatMessage(i18n.authHint)}
+                  </p>
+                </div>
+                <Switch
+                  id="requires-auth"
+                  checked={requiresAuth}
+                  onCheckedChange={handleRequiresAuthChange}
+                  aria-label={intl.formatMessage(i18n.requiresApiKey)}
+                />
+              </div>
             </div>
           )}
         </div>
-      )}
 
-      {isEditable && (
-        <div className="space-y-3 mb-10">
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="supports-streaming"
-              checked={supportsStreaming}
-              onChange={(e) => setSupportsStreaming(e.target.checked)}
-              className="rounded border-border-primary"
-            />
-            <label htmlFor="supports-streaming" className="text-sm text-text-secondary">
-              {intl.formatMessage(i18n.supportsStreaming)}
-            </label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="always-use-toolshim"
-              checked={toolshim}
-              onChange={(e) => setToolshim(e.target.checked)}
-              className="rounded border-border-primary"
-            />
-            <label htmlFor="always-use-toolshim" className="text-sm text-text-secondary">
-              {intl.formatMessage(i18n.alwaysUseToolshim)}
-            </label>
-          </div>
-        </div>
-      )}
+        <div className="h-px bg-border-primary" />
 
-      {/* Custom headers */}
-      {isEditable && (
-        <div>
-          <label className="text-sm font-medium text-textStandard mb-2 block">
-            {intl.formatMessage(i18n.customHeaders)}
-          </label>
-          <p className="text-xs text-textSubtle mb-4">
-            {intl.formatMessage(i18n.customHeadersHint)}
-          </p>
-          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
-            {headers.map((header, index) => (
-              <React.Fragment key={index}>
-                <Input
-                  value={header.key}
-                  onChange={(e) => handleHeaderChange(index, 'key', e.target.value)}
-                  placeholder={intl.formatMessage(i18n.headerNamePlaceholder)}
-                  className="w-full text-textStandard border-borderSubtle hover:border-borderStandard"
-                />
-                <Input
-                  value={header.value}
-                  onChange={(e) => handleHeaderChange(index, 'value', e.target.value)}
-                  placeholder={intl.formatMessage(i18n.valuePlaceholder)}
-                  className="w-full text-textStandard border-borderSubtle hover:border-borderStandard"
-                />
-                <Button
-                  onClick={() => handleRemoveHeader(index)}
-                  variant="ghost"
-                  type="button"
-                  className="group p-2 h-auto text-iconSubtle hover:bg-transparent"
+        {/* Model catalog */}
+        {isEditable && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <div className="text-sm text-text-secondary">
+                  {intl.formatMessage(i18n.modelCatalog)} <span className="text-red-500">*</span>
+                </div>
+                <div className="mt-0.5 text-xs text-textSubtle">
+                  {intl.formatMessage(i18n.catalogCustomized)}
+                </div>
+              </div>
+              {initialData && (
+                <div className="flex items-center gap-3 text-xs text-textSubtle">
+                  <button
+                    type="button"
+                    onClick={handleRestoreDefaultModels}
+                    className="transition-colors hover:text-textStandard hover:underline"
+                  >
+                    {intl.formatMessage(i18n.restoreDefaultModels)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleFetchAvailableModels}
+                    disabled={fetchingModels}
+                    className="transition-colors hover:text-textStandard hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {fetchingModels
+                      ? intl.formatMessage(i18n.fetchingModels)
+                      : intl.formatMessage(i18n.fetchAvailableModels)}
+                  </button>
+                </div>
+              )}
+            </div>
+            {modelFetchMessage && (
+              <p className="text-xs text-textSubtle" data-testid="model-fetch-message">
+                {modelFetchMessage}
+              </p>
+            )}
+            {modelDrafts.map((model, index) => {
+              const expanded = expandedModel === index;
+              const levelOptions = Array.from(
+                new Set([
+                  'off',
+                  'none',
+                  'minimal',
+                  'low',
+                  'medium',
+                  'high',
+                  'xhigh',
+                  'max',
+                  'ultra',
+                  ...model.levels.map((level) => level.id),
+                ])
+              );
+              return (
+                <div
+                  key={index}
+                  className="overflow-hidden rounded-xl border border-border-primary bg-background-primary/40"
+                  data-testid={`custom-model-${index}`}
                 >
-                  <X className="h-3 w-3 text-gray-400 group-hover:text-white group-hover:drop-shadow-sm transition-all" />
-                </Button>
-              </React.Fragment>
-            ))}
+                  <div className="flex items-center gap-2 p-2">
+                    <GripVertical className="h-4 w-4 shrink-0 text-textSubtle" />
+                    <Input
+                      aria-label={intl.formatMessage(i18n.modelId)}
+                      value={model.id}
+                      onChange={(e) => updateModel(index, { id: e.target.value })}
+                      placeholder={intl.formatMessage(i18n.modelIdPlaceholder)}
+                      className="min-w-0 flex-1"
+                    />
+                    <Input
+                      aria-label={intl.formatMessage(i18n.modelName)}
+                      value={model.name}
+                      onChange={(e) => updateModel(index, { name: e.target.value })}
+                      placeholder={intl.formatMessage(i18n.modelName)}
+                      className="min-w-0 flex-1"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={intl.formatMessage(
+                        expanded ? i18n.collapseModel : i18n.expandModel
+                      )}
+                      aria-expanded={expanded}
+                      onClick={() => setExpandedModel(expanded ? null : index)}
+                    >
+                      {expanded ? (
+                        <ChevronDown className="h-4 w-4" />
+                      ) : (
+                        <ChevronRight className="h-4 w-4" />
+                      )}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={intl.formatMessage(i18n.removeModel)}
+                      onClick={() => {
+                        setModelDrafts((current) => current.filter((_, i) => i !== index));
+                        setExpandedModel(null);
+                      }}
+                    >
+                      <Trash2 className="h-4 w-4 text-textSubtle" />
+                    </Button>
+                  </div>
 
-            <Input
-              value={newHeaderKey}
-              onChange={(e) => {
-                setNewHeaderKey(e.target.value);
-                clearHeaderValidation();
-              }}
-              onKeyDown={handleHeaderKeyDown}
-              placeholder="Header name"
-              className={cn(
-                'w-full text-textStandard border-borderSubtle hover:border-borderStandard',
-                invalidHeaderFields.key && 'border-red-500 focus:border-red-500'
-              )}
-            />
-            <Input
-              value={newHeaderValue}
-              onChange={(e) => {
-                setNewHeaderValue(e.target.value);
-                clearHeaderValidation();
-              }}
-              onKeyDown={handleHeaderKeyDown}
-              placeholder={intl.formatMessage(i18n.valuePlaceholder)}
-              className={cn(
-                'w-full text-textStandard border-borderSubtle hover:border-borderStandard',
-                invalidHeaderFields.value && 'border-red-500 focus:border-red-500'
-              )}
-            />
+                  {expanded && (
+                    <div className="space-y-4 border-t border-border-primary p-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <div className="mb-1.5 text-xs text-textSubtle">
+                            {intl.formatMessage(i18n.contextWindow)}
+                          </div>
+                          <Input
+                            value={model.context}
+                            onChange={(e) => updateModel(index, { context: e.target.value })}
+                            placeholder="1M"
+                            aria-label={intl.formatMessage(i18n.contextWindow)}
+                          />
+                        </div>
+                        <div>
+                          <div className="mb-1.5 text-xs text-textSubtle">
+                            {intl.formatMessage(i18n.maxOutput)}
+                          </div>
+                          <Input
+                            value={model.max_output}
+                            onChange={(e) => updateModel(index, { max_output: e.target.value })}
+                            placeholder="128K"
+                            aria-label={intl.formatMessage(i18n.maxOutput)}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="mb-2 text-xs text-textSubtle">
+                          {intl.formatMessage(i18n.inputTypes)}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-textStandard">
+                          <label className="flex items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked
+                              readOnly
+                              disabled
+                              className="h-4 w-4 rounded border-border-primary accent-textStandard"
+                            />
+                            {intl.formatMessage(i18n.textInput)}
+                          </label>
+                          <label className="flex items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={model.image}
+                              onChange={(e) => updateModel(index, { image: e.target.checked })}
+                              className="h-4 w-4 rounded border-border-primary accent-textStandard"
+                            />
+                            {intl.formatMessage(i18n.imageInput)}
+                          </label>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="mb-2 text-xs text-textSubtle">
+                          {intl.formatMessage(i18n.modelCapabilities)}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-textStandard">
+                          <label className="flex items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={model.tool_call}
+                              onChange={(e) => updateModel(index, { tool_call: e.target.checked })}
+                              className="h-4 w-4 rounded border-border-primary accent-textStandard"
+                            />
+                            {intl.formatMessage(i18n.toolCalling)}
+                          </label>
+                          <label className="flex items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={model.attachment}
+                              onChange={(e) => updateModel(index, { attachment: e.target.checked })}
+                              className="h-4 w-4 rounded border-border-primary accent-textStandard"
+                            />
+                            {intl.formatMessage(i18n.attachments)}
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs text-textSubtle">
+                            {intl.formatMessage(i18n.reasoningLevels)}
+                          </span>
+                          <TooltipWrapper tooltipContent={intl.formatMessage(i18n.reasoningHint)}>
+                            <HelpCircle
+                              className="h-3.5 w-3.5 text-textSubtle"
+                              aria-hidden="true"
+                            />
+                          </TooltipWrapper>
+                        </div>
+                        <Switch
+                          checked={model.reasoning_enabled}
+                          onCheckedChange={(checked) =>
+                            updateModel(index, { reasoning_enabled: checked })
+                          }
+                          aria-label={intl.formatMessage(i18n.reasoningLevels)}
+                        />
+                      </div>
+
+                      {model.reasoning_enabled && (
+                        <div className="space-y-2">
+                          <div className="grid grid-cols-[1fr_1fr_auto] gap-2 text-xs text-textSubtle">
+                            <span>{intl.formatMessage(i18n.levelLabel)}</span>
+                            <span>{intl.formatMessage(i18n.apiValue)}</span>
+                            <span />
+                          </div>
+                          {model.levels.map((level, levelIndex) => (
+                            <div
+                              key={levelIndex}
+                              className="grid grid-cols-[1fr_1fr_auto] items-center gap-2"
+                            >
+                              <select
+                                aria-label={intl.formatMessage(i18n.levelLabel)}
+                                value={level.id}
+                                onChange={(e) =>
+                                  updateLevel(index, levelIndex, 'id', e.target.value)
+                                }
+                                className="h-9 rounded-md border border-border-primary bg-background-primary px-2 text-sm text-textStandard"
+                              >
+                                {levelOptions.map((id) => (
+                                  <option key={id} value={id}>
+                                    {id}
+                                  </option>
+                                ))}
+                              </select>
+                              <Input
+                                aria-label={intl.formatMessage(i18n.apiValue)}
+                                value={level.api_value}
+                                onChange={(e) =>
+                                  updateLevel(index, levelIndex, 'api_value', e.target.value)
+                                }
+                                placeholder={intl.formatMessage(i18n.apiValue)}
+                              />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                aria-label={intl.formatMessage(i18n.removeLevel)}
+                                onClick={() =>
+                                  updateModel(index, {
+                                    levels: model.levels.filter((_, i) => i !== levelIndex),
+                                  })
+                                }
+                              >
+                                <Trash2 className="h-4 w-4 text-textSubtle" />
+                              </Button>
+                            </div>
+                          ))}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                              updateModel(index, {
+                                levels: [...model.levels, { id: 'medium', api_value: 'medium' }],
+                              })
+                            }
+                          >
+                            <Plus className="mr-1 h-4 w-4" /> {intl.formatMessage(i18n.addLevel)}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {validationErrors.models && (
+              <p className="text-sm text-red-500">{validationErrors.models}</p>
+            )}
             <Button
-              onClick={handleAddHeader}
-              variant="ghost"
               type="button"
-              className="flex items-center justify-start gap-1 px-2 pr-4 text-sm rounded-full text-textStandard bg-background-primary border border-borderSubtle hover:border-borderStandard transition-colors min-w-[60px] h-9 [&>svg]:!size-4"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setModelDrafts((current) => [...current, defaultModelDetails('')]);
+                setExpandedModel(modelDrafts.length);
+              }}
             >
-              <Plus /> {intl.formatMessage(i18n.add)}
+              <Plus className="mr-1 h-4 w-4" /> {intl.formatMessage(i18n.addModel)}
             </Button>
           </div>
-          {headerValidationError && (
-            <div className="mt-2 text-red-500 text-sm">{headerValidationError}</div>
-          )}
-        </div>
-      )}
+        )}
+
+        {isEditable && (
+          <>
+            <div className="h-px bg-border-primary" />
+            <div className="space-y-3">
+              <div className="text-sm text-text-secondary">
+                {intl.formatMessage(i18n.compatibility)}
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-textStandard">
+                  {intl.formatMessage(i18n.streaming)}
+                </span>
+                <Switch
+                  checked={supportsStreaming}
+                  onCheckedChange={setSupportsStreaming}
+                  aria-label={intl.formatMessage(i18n.supportsStreaming)}
+                />
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-textStandard">
+                  {intl.formatMessage(i18n.toolshimLabel)}
+                </span>
+                <Switch
+                  checked={toolshim}
+                  onCheckedChange={setToolshim}
+                  aria-label={intl.formatMessage(i18n.alwaysUseToolshim)}
+                />
+              </div>
+            </div>
+          </>
+        )}
+
+        {isEditable && (
+          <>
+            <div className="h-px bg-border-primary" />
+            <div>
+              <div className="mb-1 text-sm text-text-secondary">
+                {intl.formatMessage(i18n.customHeaders)}
+              </div>
+              <p className="mb-3 text-xs text-textSubtle">
+                {intl.formatMessage(i18n.customHeadersHint)}
+              </p>
+              <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
+                {headers.map((header, index) => (
+                  <React.Fragment key={index}>
+                    <Input
+                      value={header.key}
+                      onChange={(e) => handleHeaderChange(index, 'key', e.target.value)}
+                      placeholder={intl.formatMessage(i18n.headerNamePlaceholder)}
+                      className="w-full"
+                    />
+                    <Input
+                      value={header.value}
+                      onChange={(e) => handleHeaderChange(index, 'value', e.target.value)}
+                      placeholder={intl.formatMessage(i18n.valuePlaceholder)}
+                      className="w-full"
+                    />
+                    <Button
+                      onClick={() => handleRemoveHeader(index)}
+                      variant="ghost"
+                      type="button"
+                      aria-label={intl.formatMessage(i18n.removeHeader)}
+                      className="h-9 w-9 p-0 text-textSubtle hover:bg-transparent hover:text-textStandard"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </Button>
+                  </React.Fragment>
+                ))}
+
+                <Input
+                  value={newHeaderKey}
+                  onChange={(e) => {
+                    setNewHeaderKey(e.target.value);
+                    clearHeaderValidation();
+                  }}
+                  onKeyDown={handleHeaderKeyDown}
+                  placeholder={intl.formatMessage(i18n.headerNamePlaceholder)}
+                  className={cn('w-full', invalidHeaderFields.key && 'border-red-500')}
+                />
+                <Input
+                  value={newHeaderValue}
+                  onChange={(e) => {
+                    setNewHeaderValue(e.target.value);
+                    clearHeaderValidation();
+                  }}
+                  onKeyDown={handleHeaderKeyDown}
+                  placeholder={intl.formatMessage(i18n.valuePlaceholder)}
+                  className={cn('w-full', invalidHeaderFields.value && 'border-red-500')}
+                />
+                <Button
+                  onClick={handleAddHeader}
+                  variant="outline"
+                  type="button"
+                  size="sm"
+                  className="h-9"
+                >
+                  <Plus className="mr-1 h-4 w-4" /> {intl.formatMessage(i18n.add)}
+                </Button>
+              </div>
+              {headerValidationError && (
+                <div className="mt-2 text-sm text-red-500">{headerValidationError}</div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
 
       <SecureStorageNotice />
 
-      {submitError && <p className="text-red-500 text-sm">{submitError}</p>}
+      {submitError && <p className="text-sm text-red-500">{submitError}</p>}
 
       {showDeleteConfirmation ? (
-        <div className="pt-4 space-y-3">
+        <div className="space-y-3 pt-4">
           {isActiveProvider ? (
-            <div className="px-4 py-3 bg-yellow-600/20 border border-yellow-500/30 rounded">
-              <p className="text-yellow-500 text-sm flex items-start">
-                <AlertTriangle className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
+            <div className="rounded border border-yellow-500/30 bg-yellow-600/20 px-4 py-3">
+              <p className="flex items-start text-sm text-yellow-500">
+                <AlertTriangle className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0" />
                 <span>{intl.formatMessage(i18n.cannotDeleteActive)}</span>
               </p>
             </div>
           ) : (
-            <div className="px-4 py-3 bg-red-900/20 border border-red-500/30 rounded">
-              <p className="text-red-400 text-sm">{intl.formatMessage(i18n.deleteConfirmation)}</p>
+            <div className="rounded border border-red-500/30 bg-red-900/20 px-4 py-3">
+              <p className="text-sm text-red-400">{intl.formatMessage(i18n.deleteConfirmation)}</p>
             </div>
           )}
           <div className="flex justify-end space-x-2">
@@ -974,25 +1550,14 @@ export default function CustomProviderForm({
             </Button>
             {!isActiveProvider && (
               <Button type="button" variant="destructive" onClick={onDelete}>
-                <Trash2 className="h-4 w-4 mr-2" />
+                <Trash2 className="mr-2 h-4 w-4" />
                 {intl.formatMessage(i18n.confirmDelete)}
               </Button>
             )}
           </div>
         </div>
       ) : (
-        <div className="flex justify-end space-x-2 pt-4">
-          {initialData && onDelete && (
-            <Button
-              type="button"
-              variant="outline"
-              className="text-red-500 hover:text-red-600 mr-auto"
-              onClick={() => setShowDeleteConfirmation(true)}
-            >
-              <Trash2 className="h-4 w-4 mr-2" />
-              {intl.formatMessage(i18n.deleteProvider)}
-            </Button>
-          )}
+        <div className="flex justify-end space-x-2 pt-2">
           <Button type="button" variant="outline" onClick={handleCancel}>
             {intl.formatMessage(i18n.cancel)}
           </Button>

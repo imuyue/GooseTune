@@ -14,7 +14,7 @@ import ModelsBottomBar from './settings/models/bottom_bar/ModelsBottomBar';
 import { BottomMenuExtensionSelection } from './bottom_menu/BottomMenuExtensionSelection';
 import { cn } from '../utils';
 import { useModelAndProvider } from './ModelAndProviderContext';
-import { acpGetProviderDetails } from '../acp/providers';
+import { acpGetProviderDetails, acpSyncContextWindowOverride } from '../acp/providers';
 import { useAudioRecorder } from '../hooks/useAudioRecorder';
 import { useFocusOnTyping } from '../hooks/useFocusOnTyping';
 import { toastError } from '../toasts';
@@ -22,6 +22,7 @@ import MentionPopover, { DisplayItemWithMatch } from './MentionPopover';
 import { COST_TRACKING_ENABLED } from '../updates';
 import { CostTracker } from './bottom_menu/CostTracker';
 import { ContextWindowIndicator } from './bottom_menu/ContextWindowIndicator';
+import { ThinkingEffortIndicator } from './bottom_menu/ThinkingEffortIndicator';
 import { ContextXrayDialog } from './context_xray/ContextXrayDialog';
 import { DroppedFile, useFileDrop } from '../hooks/useFileDrop';
 import { Recipe } from '../recipe';
@@ -71,10 +72,7 @@ interface PastedImage {
   error?: string;
 }
 
-type ChatInputLiveVoice = Pick<
-  LiveVoiceController,
-  'phase' | 'muted' | 'stop' | 'toggleMute'
-> & {
+type ChatInputLiveVoice = Pick<LiveVoiceController, 'phase' | 'muted' | 'stop' | 'toggleMute'> & {
   availability: LiveVoiceAvailabilityResponse_unstable | null;
   activeInAnotherSession: boolean;
   start: () => Promise<void>;
@@ -625,11 +623,6 @@ export default function ChatInput({
   // Load providers and get current model's token limit
   const loadProviderDetails = async () => {
     try {
-      if (sessionId) {
-        setTokenLimit(0);
-        return;
-      }
-
       // Use effective model/provider (includes overrides from in-session model changes),
       // fall back to config defaults
       let model = effectiveModel;
@@ -640,6 +633,26 @@ export default function ChatInput({
         provider = configModelAndProvider.provider;
       }
       if (!model || !provider) {
+        return;
+      }
+
+      // Priority 0: the context window configured for this model in the provider form.
+      // The session itself resolves its limit from the backend, so the same value has
+      // to be pushed there before any turn runs.
+      let configuredLimit: number | undefined;
+      try {
+        configuredLimit = await acpSyncContextWindowOverride(provider, model);
+      } catch (err) {
+        console.error('Error applying the configured context window:', err);
+      }
+
+      if (sessionId) {
+        setTokenLimit(0);
+        return;
+      }
+
+      if (configuredLimit) {
+        setTokenLimit(configuredLimit);
         return;
       }
 
@@ -710,7 +723,7 @@ export default function ChatInput({
 
   const maxHeight = 10 * 24;
 
-  const minTextareaHeight = 38;
+  const minTextareaHeight = 72;
 
   const debouncedAutosize = useMemo(
     () =>
@@ -1726,6 +1739,12 @@ export default function ChatInput({
               totalTokens={totalTokens || 0}
               tokenLimit={tokenLimit}
               onOpen={sessionId ? () => setContextXrayOpen(true) : undefined}
+            />
+
+            <ThinkingEffortIndicator
+              sessionId={sessionId}
+              provider={effectiveProvider}
+              model={effectiveModel}
             />
 
             {/* Right: extension selector */}

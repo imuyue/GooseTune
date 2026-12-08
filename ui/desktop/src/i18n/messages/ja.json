@@ -4852,5 +4852,305 @@
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "自動コンパクション閾値を超えています。次のリクエストを送信する前に会話がコンパクションされます。"
+  },
+  "customProviderForm.addLevel": {
+    "defaultMessage": "Add level"
+  },
+  "customProviderForm.addModel": {
+    "defaultMessage": "Add model"
+  },
+  "customProviderForm.apiKeyHint": {
+    "defaultMessage": "キーはこのデバイスに保存され、このプロバイダーにのみ送信されます。"
+  },
+  "customProviderForm.apiKeySaved": {
+    "defaultMessage": "保存済みの API キーを使用しています。"
+  },
+  "customProviderForm.apiValue": {
+    "defaultMessage": "API parameter value"
+  },
+  "customProviderForm.catalogCustomized": {
+    "defaultMessage": "カスタマイズしたモデルカタログ"
+  },
+  "customProviderForm.collapseModel": {
+    "defaultMessage": "Collapse model"
+  },
+  "customProviderForm.compatibility": {
+    "defaultMessage": "互換性"
+  },
+  "customProviderForm.contextWindow": {
+    "defaultMessage": "Context window"
+  },
+  "customProviderForm.customBadge": {
+    "defaultMessage": "カスタム"
+  },
+  "customProviderForm.customSettings": {
+    "defaultMessage": "カスタム設定"
+  },
+  "customProviderForm.deleteProviderShort": {
+    "defaultMessage": "削除"
+  },
+  "customProviderForm.duplicateModel": {
+    "defaultMessage": "Each model ID can only appear once"
+  },
+  "customProviderForm.expandModel": {
+    "defaultMessage": "Expand model"
+  },
+  "customProviderForm.fetchAvailableModels": {
+    "defaultMessage": "利用可能なモデルを取得"
+  },
+  "customProviderForm.fetchModelsFailed": {
+    "defaultMessage": "このプロバイダーからモデルを取得できませんでした"
+  },
+  "customProviderForm.fetchingModels": {
+    "defaultMessage": "モデルを取得しています…"
+  },
+  "customProviderForm.imageInput": {
+    "defaultMessage": "Images"
+  },
+  "customProviderForm.inputTypes": {
+    "defaultMessage": "Input types"
+  },
+  "customProviderForm.levelLabel": {
+    "defaultMessage": "Level"
+  },
+  "customProviderForm.levelValueRequired": {
+    "defaultMessage": "Every reasoning level needs an API parameter value"
+  },
+  "customProviderForm.maxOutput": {
+    "defaultMessage": "Max output tokens"
+  },
+  "customProviderForm.modelCapabilities": {
+    "defaultMessage": "Model capabilities"
+  },
+  "customProviderForm.modelCatalog": {
+    "defaultMessage": "Model catalog"
+  },
+  "customProviderForm.modelCatalogHint": {
+    "defaultMessage": "Model IDs can still be sent directly to a compatible API."
+  },
+  "customProviderForm.modelId": {
+    "defaultMessage": "Model ID"
+  },
+  "customProviderForm.modelIdPlaceholder": {
+    "defaultMessage": "Model ID, e.g. gpt-5.4"
+  },
+  "customProviderForm.modelName": {
+    "defaultMessage": "Display name"
+  },
+  "customProviderForm.modelsFetched": {
+    "defaultMessage": "{count} 件のモデルを追加しました"
+  },
+  "customProviderForm.noNewModels": {
+    "defaultMessage": "このプロバイダーから新しいモデルは報告されませんでした"
+  },
+  "customProviderForm.reasoningHint": {
+    "defaultMessage": "このモデルが受け付ける推論レベルを表示します。"
+  },
+  "customProviderForm.reasoningLevels": {
+    "defaultMessage": "Reasoning levels"
+  },
+  "customProviderForm.removeHeader": {
+    "defaultMessage": "ヘッダーを削除"
+  },
+  "customProviderForm.removeLevel": {
+    "defaultMessage": "レベルを削除"
+  },
+  "customProviderForm.removeModel": {
+    "defaultMessage": "Remove model"
+  },
+  "customProviderForm.restoreDefaultModels": {
+    "defaultMessage": "既定のモデルに戻す"
+  },
+  "customProviderForm.streaming": {
+    "defaultMessage": "ストリーミング"
+  },
+  "customProviderForm.textInput": {
+    "defaultMessage": "Text"
+  },
+  "customProviderForm.toolshimLabel": {
+    "defaultMessage": "ツール呼び出しシム"
+  },
+  "modelsBottomBar.noMatchingModels": {
+    "defaultMessage": "一致するモデルがありません"
+  },
+  "modelsBottomBar.searchModels": {
+    "defaultMessage": "モデルまたはプロバイダーを検索"
+  },
+  "modelsSection.configure": {
+    "defaultMessage": "設定"
+  },
+  "modelsSection.filterAll": {
+    "defaultMessage": "すべて"
+  },
+  "modelsSection.filterBuiltin": {
+    "defaultMessage": "組み込み"
+  },
+  "modelsSection.filterCustom": {
+    "defaultMessage": "カスタム"
+  },
+  "modelsSection.groupAvailable": {
+    "defaultMessage": "未設定"
+  },
+  "modelsSection.groupConfigured": {
+    "defaultMessage": "設定済み"
+  },
+  "modelsSection.groupCustom": {
+    "defaultMessage": "カスタムプロバイダー"
+  },
+  "modelsSection.loadingProviders": {
+    "defaultMessage": "プロバイダーを読み込み中..."
+  },
+  "modelsSection.noMatchingProviders": {
+    "defaultMessage": "「{query}」に一致するプロバイダーがありません"
+  },
+  "modelsSection.searchPlaceholder": {
+    "defaultMessage": "プロバイダーまたはモデルを検索"
+  },
+  "modelsSection.tagConfigured": {
+    "defaultMessage": "設定済み"
+  },
+  "modelsSection.tagNotConfigured": {
+    "defaultMessage": "未設定"
+  },
+  "navigationPanel.deleteSession": {
+    "defaultMessage": "セッションを削除"
+  },
+  "navigationPanel.openWorkingDirectory": {
+    "defaultMessage": "作業ディレクトリを開く"
+  },
+  "navigationPanel.sessionActions": {
+    "defaultMessage": "セッション操作"
+  },
+  "providerCard.customTag": {
+    "defaultMessage": "カスタム"
+  },
+  "providerGrid.groupAvailable": {
+    "defaultMessage": "未設定"
+  },
+  "providerGrid.groupConfigured": {
+    "defaultMessage": "設定済み"
+  },
+  "providerGrid.groupCustom": {
+    "defaultMessage": "カスタム"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.description": {
+    "defaultMessage": "圧縮プロンプトを次のモデルリクエストに含めず、独立したリクエストとして送信します。"
+  },
+  "settings.agentLoop.operations.standaloneCompaction.title": {
+    "defaultMessage": "独立した圧縮リクエスト"
+  },
+  "switchModelModal.claudeEffortXhigh": {
+    "defaultMessage": "極高 - 拡張された深い推論"
+  },
+  "thinkingEffort.defaultEffort": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelHigh": {
+    "defaultMessage": "High"
+  },
+  "thinkingEffort.levelLow": {
+    "defaultMessage": "Low"
+  },
+  "thinkingEffort.levelMax": {
+    "defaultMessage": "Max"
+  },
+  "thinkingEffort.levelMedium": {
+    "defaultMessage": "Medium"
+  },
+  "thinkingEffort.levelMinimal": {
+    "defaultMessage": "Minimal"
+  },
+  "thinkingEffort.levelNone": {
+    "defaultMessage": "None"
+  },
+  "thinkingEffort.levelOff": {
+    "defaultMessage": "Default"
+  },
+  "thinkingEffort.levelUltra": {
+    "defaultMessage": "Ultra"
+  },
+  "thinkingEffort.levelXhigh": {
+    "defaultMessage": "Very high"
+  },
+  "thinkingEffortIndicator.high": {
+    "defaultMessage": "高"
+  },
+  "thinkingEffortIndicator.low": {
+    "defaultMessage": "低"
+  },
+  "thinkingEffortIndicator.max": {
+    "defaultMessage": "最大"
+  },
+  "thinkingEffortIndicator.medium": {
+    "defaultMessage": "中"
+  },
+  "thinkingEffortIndicator.off": {
+    "defaultMessage": "デフォルト"
+  },
+  "thinkingEffortIndicator.thinking": {
+    "defaultMessage": "思考"
+  },
+  "thinkingEffortIndicator.xhigh": {
+    "defaultMessage": "極高"
+  },
+  "toolConfirmation.toolAnalyze": {
+    "defaultMessage": "コード解析"
+  },
+  "toolConfirmation.toolApps": {
+    "defaultMessage": "App management"
+  },
+  "toolConfirmation.toolChatRecall": {
+    "defaultMessage": "チャット検索"
+  },
+  "toolConfirmation.toolDelegate": {
+    "defaultMessage": "Subagent"
+  },
+  "toolConfirmation.toolEditFile": {
+    "defaultMessage": "Edit file"
+  },
+  "toolConfirmation.toolExecuteJavaScript": {
+    "defaultMessage": "JavaScriptを実行"
+  },
+  "toolConfirmation.toolExtensions": {
+    "defaultMessage": "Extension management"
+  },
+  "toolConfirmation.toolFunctionDetails": {
+    "defaultMessage": "関数の詳細"
+  },
+  "toolConfirmation.toolListFiles": {
+    "defaultMessage": "List files"
+  },
+  "toolConfirmation.toolListFunctions": {
+    "defaultMessage": "関数一覧"
+  },
+  "toolConfirmation.toolLoadKnowledge": {
+    "defaultMessage": "知識を読み込む"
+  },
+  "toolConfirmation.toolManageSchedule": {
+    "defaultMessage": "スケジュール管理"
+  },
+  "toolConfirmation.toolReadFile": {
+    "defaultMessage": "Read file"
+  },
+  "toolConfirmation.toolReadImage": {
+    "defaultMessage": "Read image"
+  },
+  "toolConfirmation.toolResources": {
+    "defaultMessage": "リソース管理"
+  },
+  "toolConfirmation.toolSearchFiles": {
+    "defaultMessage": "Search files"
+  },
+  "toolConfirmation.toolShell": {
+    "defaultMessage": "Shell command"
+  },
+  "toolConfirmation.toolSummarize": {
+    "defaultMessage": "ファイルを要約"
+  },
+  "toolConfirmation.toolTodo": {
+    "defaultMessage": "Task list"
+  },
+  "toolConfirmation.toolWriteFile": {
+    "defaultMessage": "Write file"
   }
 }

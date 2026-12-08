@@ -10,9 +10,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../../../ui/dropdown-menu';
-import { getProviderMetadata, fetchModelReasoning } from '../modelInterface';
+import { Input } from '../../../ui/input';
+import {
+  getProviderMetadata,
+  fetchModelReasoning,
+  fetchModelsForProviders,
+} from '../modelInterface';
 import { getModelDisplayName } from '../predefinedModelsUtils';
-import { acpReadThinkingEffort } from '../../../../acp/providers';
+import { acpListProviderDetails, acpReadThinkingEffort } from '../../../../acp/providers';
+import { cn } from '../../../../utils';
 
 import { ModelSettingsPanel } from '../../localInference/ModelSettingsPanel';
 import { ScrollArea } from '../../../ui/scroll-area';
@@ -55,7 +61,21 @@ const i18n = defineMessages({
     id: 'modelsBottomBar.recentModels',
     defaultMessage: 'Recent',
   },
+  searchModels: {
+    id: 'modelsBottomBar.searchModels',
+    defaultMessage: 'Search models or providers',
+  },
+  noMatchingModels: {
+    id: 'modelsBottomBar.noMatchingModels',
+    defaultMessage: 'No matching models',
+  },
 });
+
+interface ProviderModelGroup {
+  provider: string;
+  providerName: string;
+  models: { name: string; label: string }[];
+}
 
 interface ModelsBottomBarProps {
   sessionId: string | null;
@@ -103,6 +123,9 @@ export default function ModelsBottomBar({
   const [isLocalModelSettingsOpen, setIsLocalModelSettingsOpen] = useState(false);
   const [providerDefaultModel, setProviderDefaultModel] = useState<string | null>(null);
   const [recentModels, setRecentModels] = useState<RecentModel[]>([]);
+  const [providerGroups, setProviderGroups] = useState<ProviderModelGroup[]>([]);
+  const [modelSearch, setModelSearch] = useState('');
+  const [isLoadingGroups, setIsLoadingGroups] = useState(false);
 
   const loadRecentModels = useCallback(async () => {
     const stored = (await window.electron.getSetting('recentModels')) ?? [];
@@ -112,6 +135,43 @@ export default function ModelsBottomBar({
   useEffect(() => {
     void loadRecentModels();
   }, [loadRecentModels]);
+
+  // Load the configured providers and their models while the popover is open so
+  // the egui-style list can group every choice under a dashed provider heading.
+  useEffect(() => {
+    if (!isModelMenuOpen) return;
+    let cancelled = false;
+    setModelSearch('');
+    setIsLoadingGroups(true);
+    (async () => {
+      try {
+        const providers = await acpListProviderDetails();
+        const configured = providers.filter((p) => p.is_configured);
+        const results = await fetchModelsForProviders(configured);
+        if (cancelled) return;
+        setProviderGroups(
+          results
+            .filter(({ models }) => models && models.length > 0)
+            .map(({ provider, models }) => ({
+              provider: provider.name,
+              providerName: provider.metadata.display_name || provider.name,
+              models: (models ?? []).map((m) => ({
+                name: m.name,
+                label: getModelDisplayName(m.name) || m.name,
+              })),
+            }))
+        );
+      } catch (error) {
+        console.error('Failed to load model switch list:', error);
+        if (!cancelled) setProviderGroups([]);
+      } finally {
+        if (!cancelled) setIsLoadingGroups(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isModelMenuOpen]);
 
   // Show a visible loading placeholder while session metadata is still being fetched,
   // rather than flashing the config default or leaving the footer blank.
@@ -193,36 +253,56 @@ export default function ModelsBottomBar({
     }
   };
 
-  const handleRecentModelClick = async (recent: RecentModel) => {
+  const handleModelClick = async (model: string, provider: string) => {
     const previousModel = currentModel;
     const previousProvider = currentProvider;
 
     const [reasoning, savedEffort] = await Promise.all([
-      fetchModelReasoning(recent.provider, recent.model),
+      fetchModelReasoning(provider, model),
       acpReadThinkingEffort().catch(() => null),
     ]);
     const modelArg = reasoning
       ? {
-          name: recent.model,
-          provider: recent.provider,
+          name: model,
+          provider,
           request_params: { thinking_effort: savedEffort ?? 'off' },
         }
-      : { name: recent.model, provider: recent.provider };
+      : { name: model, provider };
     const success = await changeModel(sessionId, modelArg);
     if (success) {
-      trackModelChanged(recent.provider, recent.model);
+      trackModelChanged(provider, model);
       if (previousModel && previousProvider) {
         const updated = addToRecentModels(recentModels, previousProvider, previousModel);
         await window.electron.setSetting('recentModels', updated);
         setRecentModels(updated);
       }
-      onModelChanged({ model: recent.model, provider: recent.provider });
+      onModelChanged({ model, provider });
     }
   };
+
+  const handleRecentModelClick = (recent: RecentModel) =>
+    handleModelClick(recent.model, recent.provider);
 
   const filteredRecentModels = recentModels.filter(
     (r) => !(r.model === currentModel && r.provider === currentProvider)
   );
+
+  const query = modelSearch.trim().toLowerCase();
+  const filteredGroups = query
+    ? providerGroups
+        .map((group) => {
+          const providerMatches =
+            group.providerName.toLowerCase().includes(query) ||
+            group.provider.toLowerCase().includes(query);
+          const models = providerMatches
+            ? group.models
+            : group.models.filter(
+                (m) => m.label.toLowerCase().includes(query) || m.name.toLowerCase().includes(query)
+              );
+          return { ...group, models };
+        })
+        .filter((group) => group.models.length > 0)
+    : providerGroups;
 
   return (
     <div className="relative flex items-center" ref={dropdownRef}>
@@ -264,45 +344,103 @@ export default function ModelsBottomBar({
         <DropdownMenuContent
           side="top"
           align="center"
-          className="w-64 text-sm"
+          className="w-80 text-sm"
           onCloseAutoFocus={handleModelMenuCloseAutoFocus}
         >
-          <h6 className="text-xs text-text-primary mt-2 ml-2">
-            {intl.formatMessage(i18n.currentModel)}
-          </h6>
-          <p className="flex items-center justify-between text-sm mx-2 pb-2 border-b mb-2">
-            {menuModelLabel}
-            {!isModelLoading && displayProvider && ` — ${displayProvider}`}
-          </p>
-          {shouldShowResolvedModel && resolvedDisplayModelName && (
-            <div className="mx-2 pb-2 border-b mb-2">
-              <h6 className="text-xs text-text-primary">
-                {intl.formatMessage(i18n.resolvedModel)}
-              </h6>
-              <p className="text-xs text-text-primary truncate" title={resolvedModel ?? undefined}>
-                {resolvedDisplayModelName}
-              </p>
-            </div>
-          )}
-          {filteredRecentModels.length > 0 && (
+          <div className="px-2 pt-2 pb-1">
+            <Input
+              value={modelSearch}
+              onChange={(e) => setModelSearch(e.target.value)}
+              placeholder={intl.formatMessage(i18n.searchModels)}
+              className="h-8 text-xs"
+              autoFocus
+            />
+          </div>
+          {!query && (
             <>
-              <h6 className="text-xs text-text-primary mt-2 ml-2">
-                {intl.formatMessage(i18n.recentModels)}
+              <h6 className="text-xs text-text-primary mt-1 ml-2">
+                {intl.formatMessage(i18n.currentModel)}
               </h6>
-              {filteredRecentModels.map((recent) => (
-                <DropdownMenuItem
-                  key={`${recent.provider}/${recent.model}`}
-                  onClick={() => void handleRecentModelClick(recent)}
-                >
-                  <History className="mr-2 h-3.5 w-3.5 flex-shrink-0 text-text-secondary" />
-                  <span className="truncate">
-                    {getModelDisplayName(recent.model)} — {recent.provider}
-                  </span>
-                </DropdownMenuItem>
-              ))}
-              <DropdownMenuSeparator />
+              <p className="flex items-center justify-between text-sm mx-2 pb-2 border-b mb-2">
+                {menuModelLabel}
+                {!isModelLoading && displayProvider && ` — ${displayProvider}`}
+              </p>
+              {shouldShowResolvedModel && resolvedDisplayModelName && (
+                <div className="mx-2 pb-2 border-b mb-2">
+                  <h6 className="text-xs text-text-primary">
+                    {intl.formatMessage(i18n.resolvedModel)}
+                  </h6>
+                  <p
+                    className="text-xs text-text-primary truncate"
+                    title={resolvedModel ?? undefined}
+                  >
+                    {resolvedDisplayModelName}
+                  </p>
+                </div>
+              )}
+              {filteredRecentModels.length > 0 && (
+                <>
+                  <h6 className="text-xs text-text-primary mt-2 ml-2">
+                    {intl.formatMessage(i18n.recentModels)}
+                  </h6>
+                  {filteredRecentModels.map((recent) => (
+                    <DropdownMenuItem
+                      key={`${recent.provider}/${recent.model}`}
+                      onClick={() => void handleRecentModelClick(recent)}
+                    >
+                      <History className="mr-2 h-3.5 w-3.5 flex-shrink-0 text-text-secondary" />
+                      <span className="truncate">
+                        {getModelDisplayName(recent.model)} — {recent.provider}
+                      </span>
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                </>
+              )}
             </>
           )}
+          <div className="max-h-80 overflow-y-auto" data-testid="model-switch-list">
+            {filteredGroups.map((group, groupIndex) => (
+              <div key={group.provider}>
+                <div
+                  className={cn(
+                    'px-2 pt-2 pb-1 text-xs text-text-secondary',
+                    groupIndex > 0 && 'border-t border-dashed border-border-primary'
+                  )}
+                >
+                  {group.providerName}
+                </div>
+                {group.models.map((model) => {
+                  const active = model.name === currentModel && group.provider === currentProvider;
+                  return (
+                    <DropdownMenuItem
+                      key={`${group.provider}/${model.name}`}
+                      onClick={() => void handleModelClick(model.name, group.provider)}
+                      className="justify-between"
+                      disabled={isModelLoading}
+                    >
+                      <span
+                        className={cn(
+                          'truncate',
+                          active ? 'text-text-primary' : 'text-text-secondary'
+                        )}
+                        title={model.name}
+                      >
+                        {model.label}
+                      </span>
+                      {active && <span className="ml-2 text-text-primary">✓</span>}
+                    </DropdownMenuItem>
+                  );
+                })}
+              </div>
+            ))}
+            {!isLoadingGroups && filteredGroups.length === 0 && (
+              <p className="py-5 text-center text-xs text-text-secondary">
+                {intl.formatMessage(i18n.noMatchingModels)}
+              </p>
+            )}
+          </div>
+          <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => openModalAfterMenuCloses('switch-model')}>
             <span>{intl.formatMessage(i18n.changeModel)}</span>
             <Sliders className="ml-auto h-4 w-4 rotate-90" />

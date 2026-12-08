@@ -7,9 +7,14 @@ import {
   acpListProviderDetails,
   acpListSettingsProviderDetails,
   acpListSetupProviderDetails,
+  acpReadConfiguredContextWindow,
+  acpReadCustomModelDetails,
+  acpReadModelThinkingLevels,
+  acpSyncContextWindowOverride,
   acpRefreshProviderDetails,
   acpSetSessionProviderModel,
 } from '../providers';
+import type { CustomModelDetails } from '../../types/providers';
 
 vi.mock('../acpConnection', () => ({
   getAcpClient: vi.fn(),
@@ -393,3 +398,166 @@ function providerEntry(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
+
+describe('custom model thinking levels', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  function storeCustomModelDetails(
+    providerId: string,
+    details: Array<Partial<CustomModelDetails> & { id: string }>
+  ) {
+    const raw = window.localStorage.getItem('goose.ui.customModelDetails');
+    const existing = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+    window.localStorage.setItem(
+      'goose.ui.customModelDetails',
+      JSON.stringify({
+        ...existing,
+        [providerId]: details.map((entry) => ({
+          name: '',
+          context: '',
+          max_output: '',
+          image: false,
+          tool_call: true,
+          attachment: false,
+          reasoning_enabled: true,
+          levels: [{ id: 'low', api_value: 'low' }],
+          ...entry,
+        })),
+      })
+    );
+  }
+
+  it('finds configured details after provider id casing drifts', async () => {
+    storeCustomModelDetails('Custom_A6API', [{ id: 'deepseek-v4.1' }]);
+
+    await expect(
+      acpReadCustomModelDetails('custom_a6api')
+    ).resolves.toHaveLength(1);
+    await expect(
+      acpReadModelThinkingLevels('custom_a6api', 'deepseek-v4.1')
+    ).resolves.toEqual([{ id: 'low', api_value: 'low' }]);
+  });
+
+  it('falls back to another provider that configured the same model id', async () => {
+    storeCustomModelDetails('old-provider', [{ id: ' DeepSeek-V4.1 ' }]);
+
+    await expect(
+      acpReadModelThinkingLevels('renamed-provider', 'deepseek-v4.1')
+    ).resolves.toEqual([{ id: 'low', api_value: 'low' }]);
+  });
+
+  it('prefers the exact provider entry over the fallback', async () => {
+    storeCustomModelDetails('current-provider', [
+      { id: 'model-a', levels: [{ id: 'xhigh', api_value: 'xhigh' }] },
+    ]);
+    storeCustomModelDetails('legacy-provider', [
+      { id: 'model-a', levels: [{ id: 'low', api_value: 'low' }] },
+    ]);
+
+    await expect(
+      acpReadModelThinkingLevels('current-provider', 'model-a')
+    ).resolves.toEqual([{ id: 'xhigh', api_value: 'xhigh' }]);
+  });
+
+  it('ignores models without reasoning levels', async () => {
+    storeCustomModelDetails('provider-a', [
+      { id: 'model-a', reasoning_enabled: false },
+      { id: 'model-b', levels: [] },
+    ]);
+
+    await expect(
+      acpReadModelThinkingLevels('provider-a', 'model-a')
+    ).resolves.toBeNull();
+    await expect(
+      acpReadModelThinkingLevels('provider-a', 'model-b')
+    ).resolves.toBeNull();
+  });
+});
+
+describe('configured context window', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  function storeModelContext(providerId: string, modelId: string, context: string) {
+    window.localStorage.setItem(
+      'goose.ui.customModelDetails',
+      JSON.stringify({
+        [providerId]: [
+          {
+            id: modelId,
+            name: '',
+            context,
+            max_output: '',
+            image: false,
+            tool_call: true,
+            attachment: false,
+            reasoning_enabled: true,
+            levels: [],
+          },
+        ],
+      })
+    );
+  }
+
+  function mockClient() {
+    const client = {
+      goose: {
+        configUpsert_unstable: vi.fn().mockResolvedValue({}),
+        configRemove_unstable: vi.fn().mockResolvedValue({}),
+      },
+    };
+    vi.mocked(getAcpClient).mockResolvedValue(
+      client as unknown as Awaited<ReturnType<typeof getAcpClient>>
+    );
+    return client;
+  }
+
+  it('reads the context window configured for the model in the provider form', async () => {
+    storeModelContext('Custom_A6API', 'deepseek-v4.1-flash-1017', '1000K');
+
+    await expect(
+      acpReadConfiguredContextWindow('custom_a6api', 'deepseek-v4.1-flash-1017')
+    ).resolves.toBe(1_000_000);
+  });
+
+  it('pushes the configured window into the goose config', async () => {
+    storeModelContext('custom_a6api', 'deepseek-v4.1-flash-1017', '1M');
+    const client = mockClient();
+
+    await expect(
+      acpSyncContextWindowOverride('custom_a6api', 'deepseek-v4.1-flash-1017')
+    ).resolves.toBe(1_000_000);
+    expect(client.goose.configUpsert_unstable).toHaveBeenCalledWith({
+      key: 'GOOSE_CONTEXT_LIMIT',
+      value: 1_000_000,
+      isSecret: false,
+    });
+    expect(client.goose.configRemove_unstable).not.toHaveBeenCalled();
+  });
+
+  it('clears the override once the active model has no configured window', async () => {
+    const client = mockClient();
+    window.localStorage.setItem('goose.ui.contextLimitOverride', '1000000');
+
+    await expect(
+      acpSyncContextWindowOverride('custom_a6api', 'model-without-window')
+    ).resolves.toBeUndefined();
+    expect(client.goose.configRemove_unstable).toHaveBeenCalledWith({
+      key: 'GOOSE_CONTEXT_LIMIT',
+      isSecret: false,
+    });
+    expect(window.localStorage.getItem('goose.ui.contextLimitOverride')).toBeNull();
+  });
+
+  it('leaves a hand-written goose limit alone', async () => {
+    const client = mockClient();
+
+    await acpSyncContextWindowOverride('openai', 'gpt-4o');
+
+    expect(client.goose.configUpsert_unstable).not.toHaveBeenCalled();
+    expect(client.goose.configRemove_unstable).not.toHaveBeenCalled();
+  });
+});

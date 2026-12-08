@@ -60,6 +60,10 @@ const i18n = defineMessages({
     id: 'switchModelModal.claudeEffortMax',
     defaultMessage: 'Max - No constraints on thinking depth',
   },
+  claudeEffortXhigh: {
+    id: 'switchModelModal.claudeEffortXhigh',
+    defaultMessage: 'Extra high - Extended deep reasoning',
+  },
   selectModel: {
     id: 'switchModelModal.selectModel',
     defaultMessage: 'Please select a model',
@@ -266,6 +270,7 @@ export const SwitchModelModal = ({
     { value: 'low', label: intl.formatMessage(i18n.claudeEffortLow) },
     { value: 'medium', label: intl.formatMessage(i18n.claudeEffortMedium) },
     { value: 'high', label: intl.formatMessage(i18n.claudeEffortHigh) },
+    { value: 'xhigh', label: intl.formatMessage(i18n.claudeEffortXhigh) },
     { value: 'max', label: intl.formatMessage(i18n.claudeEffortMax) },
   ];
 
