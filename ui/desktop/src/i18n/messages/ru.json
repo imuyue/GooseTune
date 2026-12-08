@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Добавить upstream"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Скопировано"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Скопировать адрес прокси"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} запросов, сжато {compacted}, карточек {cards}, сохранено {chars} символов"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Запускает локальный прокси, который сокращает старый вывод инструментов до того, как запрос дойдёт до провайдера. Модель не вызывается, переписка не изменяется."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Включить прокси Live Compact"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Укажите адрес прокси ниже в качестве базового URL провайдера, чтобы включить его."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "Нужны ID и базовый URL http(s)."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Сохранять последние раунды инструментов"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Сжимать при превышении (токенов)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Upstream пока нет. Добавьте один, чтобы направлять запросы через прокси."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Указатель при превышении (токенов)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Порт"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Обновить"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Удалить upstream"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "Работает на порту {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Запустить"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Состояние прокси"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Остановить"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Остановлен"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "Базовый URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Название"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Каждый upstream — реальный базовый URL провайдера. В Goose укажите адрес прокси как базовый URL провайдера."
   }
 }

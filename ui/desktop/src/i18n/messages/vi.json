@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Thêm upstream"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Đã sao chép"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Sao chép địa chỉ proxy"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} yêu cầu, {compacted} đã nén, {cards} thẻ, tiết kiệm {chars} ký tự"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Chạy proxy cục bộ rút gọn kết quả công cụ cũ trước khi mỗi yêu cầu tới nhà cung cấp. Không gọi mô hình nào và cuộc trò chuyện không bị thay đổi."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Bật proxy Live Compact"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Trỏ URL gốc của nhà cung cấp tới địa chỉ proxy bên dưới để kích hoạt."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "Cần ID và URL gốc http(s)."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Số vòng công cụ gần nhất được giữ"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Nén khi vượt quá (token)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Chưa có upstream. Hãy thêm một cái để định tuyến yêu cầu qua proxy."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Chỉ mục khi vượt quá (token)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Cổng"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Xóa upstream"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "Đang chạy trên cổng {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Bắt đầu"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Trạng thái proxy"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Dừng"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Đã dừng"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "URL gốc"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Tên"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Mỗi upstream là URL gốc thật của nhà cung cấp. Trong Goose, dùng địa chỉ proxy làm URL gốc của nhà cung cấp."
   }
 }

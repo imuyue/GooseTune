@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Aggiungi upstream"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Copiato"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Copia indirizzo proxy"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} richieste, {compacted} compattate, {cards} schede, {chars} caratteri risparmiati"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Avvia un proxy locale che accorcia il vecchio output degli strumenti prima che ogni richiesta raggiunga il provider. Nessun modello viene chiamato e la conversazione resta invariata."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Attiva proxy Live Compact"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Imposta l’URL di base del provider sull’indirizzo proxy qui sotto per attivarlo."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "Sono richiesti ID e un URL di base http(s)."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Turni recenti degli strumenti mantenuti"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Compatta oltre (token)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Nessun upstream. Aggiungine uno per instradare le richieste tramite il proxy."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Puntatore oltre (token)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Porta"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Aggiorna"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Rimuovi upstream"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "In esecuzione sulla porta {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Avvia"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Stato del proxy"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Arresta"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Arrestato"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "URL di base"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Nome"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Ogni upstream è un URL di base reale del provider. In Goose usa l’indirizzo del proxy come URL di base del provider."
   }
 }

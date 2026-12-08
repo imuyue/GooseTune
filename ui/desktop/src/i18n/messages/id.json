@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Tambahkan upstream"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Disalin"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Salin alamat proxy"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} permintaan, {compacted} dipadatkan, {cards} kartu, {chars} karakter dihemat"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Menjalankan proxy lokal yang memendekkan keluaran alat lama sebelum setiap permintaan mencapai penyedia Anda. Tidak ada model yang dipanggil dan percakapan Anda tidak berubah."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Aktifkan proxy Live Compact"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Arahkan URL dasar penyedia ke alamat proxy di bawah untuk mengaktifkannya."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID dan URL dasar http(s) diperlukan."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Putaran alat terakhir yang dipertahankan"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Padatkan di atas (token)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Belum ada upstream. Tambahkan satu untuk merutekan permintaan melalui proxy."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Penunjuk di atas (token)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Port"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Segarkan"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Hapus upstream"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "Berjalan di port {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Mulai"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Status proxy"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Hentikan"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Dihentikan"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "URL dasar"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Nama"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Setiap upstream adalah URL dasar penyedia yang sebenarnya. Di Goose, gunakan alamat proxy sebagai URL dasar penyedia."
   }
 }

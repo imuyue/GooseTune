@@ -3,6 +3,7 @@ import type { AcpConnectionInfo } from './gooseServeLeaseRegistry';
 import { Recipe } from './recipe';
 import type { GooseApp } from './types/apps';
 import type { StartRecipePayload } from './types/recipeDeepLink';
+import type { LiveCompactCounters } from './liveCompact/proxy';
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 import type { OpenExternalUrlResult } from './utils/urlSecurity';
@@ -134,6 +135,12 @@ type ElectronAPI = {
   getDockIconState: () => Promise<boolean>;
   getSetting: <K extends SettingKey>(key: K) => Promise<Settings[K]>;
   setSetting: <K extends SettingKey>(key: K, value: Settings[K]) => Promise<void>;
+  getLiveCompactStatus: () => Promise<{
+    running: boolean;
+    port: number | null;
+    counters: LiveCompactCounters;
+  }>;
+  restartLiveCompact: () => Promise<{ ok: boolean; error?: string }>;
   getSecretKey: () => Promise<string | null>;
   getAcpUrl: () => Promise<string | null>;
   getAcpConnectionInfo: () => Promise<AcpConnectionInfo | null>;
@@ -262,6 +269,8 @@ const electronAPI: ElectronAPI = {
     }
     return ipcRenderer.invoke('set-setting', key, value);
   },
+  getLiveCompactStatus: () => ipcRenderer.invoke('live-compact-status'),
+  restartLiveCompact: () => ipcRenderer.invoke('live-compact-restart'),
   getSecretKey: () => ipcRenderer.invoke('get-secret-key'),
   getAcpUrl: () => ipcRenderer.invoke('get-acp-url'),
   getAcpConnectionInfo: () => ipcRenderer.invoke('get-acp-connection-info'),

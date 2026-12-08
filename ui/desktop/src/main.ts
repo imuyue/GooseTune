@@ -40,7 +40,17 @@ import { addRecentDir, loadRecentDirs } from './utils/recentDirs';
 import { formatAppName, errorMessage, formatErrorForLogging } from './utils/conversionUtils';
 import { isRetiredGooseChatApp } from './utils/retiredApps';
 import type { Settings, SettingKey } from './utils/settings';
-import { defaultSettings, getKeyboardShortcuts } from './utils/settings';
+import {
+  defaultLiveCompactSettings,
+  defaultSettings,
+  getKeyboardShortcuts,
+} from './utils/settings';
+import {
+  LiveCompactProxy,
+  proxyBaseUrl,
+  type LiveCompactCounters,
+  type LiveCompactProxySettings,
+} from './liveCompact/proxy';
 import * as crypto from 'crypto';
 import windowStateKeeper from 'electron-window-state';
 import {
@@ -238,6 +248,57 @@ function updateSettings(modifier: (settings: Settings) => void): void {
   const settings = getSettings();
   modifier(settings);
   fsSync.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2));
+}
+
+let liveCompactProxy: LiveCompactProxy | null = null;
+let liveCompactCounters: LiveCompactCounters = {
+  requests: 0,
+  compactedRequests: 0,
+  compactedCards: 0,
+  elidedBlobs: 0,
+  beforeChars: 0,
+  afterChars: 0,
+};
+
+function liveCompactConfig(): LiveCompactProxySettings {
+  const config = getSettings().liveCompact ?? defaultLiveCompactSettings;
+  return {
+    port: config.port,
+    upstreams: config.upstreams,
+    options: {
+      keepRecentToolRounds: config.keepRecentToolRounds,
+      minTokensBeforeCompact: config.minTokensBeforeCompact,
+      pointerTokens: config.pointerTokens,
+    },
+  };
+}
+
+async function stopLiveCompactProxy(): Promise<void> {
+  const proxy = liveCompactProxy;
+  liveCompactProxy = null;
+  if (proxy) {
+    await proxy.stop();
+  }
+}
+
+async function restartLiveCompactProxy(): Promise<void> {
+  await stopLiveCompactProxy();
+  const config = getSettings().liveCompact ?? defaultLiveCompactSettings;
+  if (!config.enabled || config.upstreams.length === 0) {
+    return;
+  }
+  const proxy = new LiveCompactProxy(liveCompactConfig, (counters) => {
+    liveCompactCounters = counters;
+  });
+  liveCompactProxy = proxy;
+  try {
+    const port = await proxy.start();
+    console.log(`[Live Compact] proxy listening on ${proxyBaseUrl(port, '<upstream>')}`);
+  } catch (error) {
+    liveCompactProxy = null;
+    console.error('[Live Compact] failed to start proxy:', error);
+    throw error;
+  }
 }
 
 function getConfiguredGooseLocale(): string | undefined {
@@ -455,7 +516,8 @@ if (process.platform !== 'darwin') {
         const parsedUrl = new URL(protocolUrl);
         // If it's a bot/recipe URL, reuse an existing window or open a new one
         if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
-          app.whenReady()
+          app
+            .whenReady()
             .then(() => handleRecipeDeepLink(protocolUrl, parsedUrl))
             .catch((error) => log.error('[Main] Failed to open recipe link:', errorMessage(error)));
           return; // Skip the rest of the handler
@@ -1940,6 +2002,7 @@ const validSettingKeys: Set<string> = new Set([
   'disableAutoDownload',
   'recentModels',
   'showThinking',
+  'liveCompact',
 ]);
 
 ipcMain.handle('set-setting', (_event, key: SettingKey, value: unknown) => {
@@ -1970,6 +2033,27 @@ ipcMain.handle('set-setting', (_event, key: SettingKey, value: unknown) => {
 
   if (key === 'disableAutoDownload') {
     setAutoDownloadDisabled(value as boolean);
+  }
+
+  if (key === 'liveCompact') {
+    restartLiveCompactProxy().catch((error) => {
+      console.error('[Live Compact] failed to apply settings:', error);
+    });
+  }
+});
+
+ipcMain.handle('live-compact-status', () => ({
+  running: liveCompactProxy !== null,
+  port: liveCompactProxy?.status().port ?? null,
+  counters: liveCompactCounters,
+}));
+
+ipcMain.handle('live-compact-restart', async () => {
+  try {
+    await restartLiveCompactProxy();
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: errorMessage(error) };
   }
 });
 
@@ -3087,7 +3171,12 @@ app.whenReady().then(async () => {
   } catch (error) {
     dialog.showErrorBox('Goose Error', `Failed to create main window: ${error}`);
     app.quit();
+    return;
   }
+
+  restartLiveCompactProxy().catch((error) => {
+    console.error('[Live Compact] failed to start proxy:', error);
+  });
 });
 
 async function getAllowList(): Promise<string[] | null> {
@@ -3100,6 +3189,8 @@ async function getAllowList(): Promise<string[] | null> {
 }
 
 app.on('will-quit', async () => {
+  await stopLiveCompactProxy();
+
   const gooseServeLeaseCount = gooseServeLeases.activeLeaseCount();
   if (gooseServeLeaseCount > 0) {
     log.info(`App quitting, cleaning up ${gooseServeLeaseCount} backend lease(s)`);

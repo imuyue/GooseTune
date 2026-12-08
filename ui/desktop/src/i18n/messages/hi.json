@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "अपस्ट्रीम जोड़ें"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "कॉपी किया गया"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "प्रॉक्सी पता कॉपी करें"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} अनुरोध, {compacted} संक्षिप्त, {cards} कार्ड, {chars} अक्षर बचे"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "एक स्थानीय प्रॉक्सी चलाएँ जो हर अनुरोध आपके प्रदाता तक पहुँचने से पहले पुराने टूल आउटपुट को छोटा करता है। कोई मॉडल नहीं बुलाया जाता और आपकी बातचीत अपरिवर्तित रहती है।"
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Live Compact प्रॉक्सी सक्षम करें"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "सक्रिय करने के लिए प्रदाता का बेस URL नीचे दिए प्रॉक्सी पते पर सेट करें।"
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID और http(s) बेस URL आवश्यक हैं।"
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "हाल के टूल राउंड रखे गए"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "इससे अधिक होने पर संक्षिप्त करें (टोकन)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "अभी कोई अपस्ट्रीम नहीं। प्रॉक्सी से अनुरोध भेजने के लिए एक जोड़ें।"
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "इससे अधिक होने पर पॉइंटर (टोकन)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "पोर्ट"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "रीफ़्रेश करें"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "अपस्ट्रीम हटाएँ"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "पोर्ट {port} पर चल रहा है"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "शुरू करें"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "प्रॉक्सी स्थिति"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "रोकें"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "रुका हुआ"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "बेस URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "नाम"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "अपस्ट्रीम"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "प्रत्येक अपस्ट्रीम एक असली प्रदाता बेस URL है। Goose में प्रदाता बेस URL के रूप में प्रॉक्सी पता इस्तेमाल करें।"
   }
 }

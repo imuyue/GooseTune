@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Upstream hinzufügen"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Kopiert"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Proxy-Adresse kopieren"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} Anfragen, {compacted} komprimiert, {cards} Karten, {chars} Zeichen gespart"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Startet einen lokalen Proxy, der alte Tool-Ausgaben kürzt, bevor eine Anfrage den Anbieter erreicht. Es wird kein Modell aufgerufen, und die Unterhaltung bleibt unverändert."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Live-Compact-Proxy aktivieren"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Richte die Basis-URL des Anbieters auf die Proxy-Adresse unten, um ihn zu aktivieren."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID und eine http(s)-Basis-URL sind erforderlich."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Behaltene aktuelle Tool-Runden"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Komprimieren ab (Token)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Noch keine Upstreams. Füge einen hinzu, um Anfragen über den Proxy zu leiten."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Pointer ab (Token)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Port"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Aktualisieren"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Upstream entfernen"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "Läuft auf Port {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Starten"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Proxy-Status"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Stoppen"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Gestoppt"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "Basis-URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Name"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstreams"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Jeder Upstream ist eine echte Anbieter-Basis-URL. Setze in Goose die Anbieter-Basis-URL auf die Proxy-Adresse."
   }
 }

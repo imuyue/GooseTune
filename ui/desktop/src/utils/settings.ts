@@ -58,7 +58,32 @@ export interface Settings {
   seenAnnouncementIds: string[];
   recentModels: RecentModel[];
   showThinking: ShowThinking;
+  liveCompact: LiveCompactSettings;
 }
+
+export interface LiveCompactUpstreamSetting {
+  id: string;
+  name: string;
+  baseUrl: string;
+}
+
+export interface LiveCompactSettings {
+  enabled: boolean;
+  port: number;
+  upstreams: LiveCompactUpstreamSetting[];
+  keepRecentToolRounds: number;
+  minTokensBeforeCompact: number;
+  pointerTokens: number;
+}
+
+export const defaultLiveCompactSettings: LiveCompactSettings = {
+  enabled: false,
+  port: 8788,
+  upstreams: [],
+  keepRecentToolRounds: 3,
+  minTokensBeforeCompact: 20_000,
+  pointerTokens: 32_000,
+};
 
 export type SettingKey = keyof Settings;
 
@@ -100,6 +125,7 @@ export const defaultSettings: Settings = {
   seenAnnouncementIds: [],
   recentModels: [],
   showThinking: 'collapsed',
+  liveCompact: defaultLiveCompactSettings,
 };
 
 export function getKeyboardShortcuts(settings: Settings): KeyboardShortcuts {

@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Tambah upstream"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Disalin"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Salin alamat proksi"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} permintaan, {compacted} dipadatkan, {cards} kad, {chars} aksara dijimatkan"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Menjalankan proksi setempat yang memendekkan output alat lama sebelum setiap permintaan sampai ke pembekal anda. Tiada model dipanggil dan perbualan anda tidak berubah."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Dayakan proksi Live Compact"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Halakan URL asas pembekal ke alamat proksi di bawah untuk mendayakannya."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID dan URL asas http(s) diperlukan."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Pusingan alat terkini dikekalkan"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Padatkan melebihi (token)"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Belum ada upstream. Tambah satu untuk menyalurkan permintaan melalui proksi."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Penuding melebihi (token)"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Port"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Muat semula"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Buang upstream"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "Berjalan pada port {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Mula"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Status proksi"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Henti"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Dihentikan"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "URL asas"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Nama"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Setiap upstream ialah URL asas pembekal sebenar. Dalam Goose, gunakan alamat proksi sebagai URL asas pembekal."
   }
 }

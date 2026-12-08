@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "アップストリームを追加"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "コピーしました"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "プロキシアドレスをコピー"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "リクエスト {requests} 件、圧縮 {compacted} 件、カード {cards} 枚、{chars} 文字を削減"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "リクエストがプロバイダーに届く前に古いツール出力を短縮するローカルプロキシを実行します。モデルは呼び出されず、会話は変更されません。"
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Live Compact プロキシを有効化"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "プロバイダーのベース URL を下のプロキシアドレスにすると有効になります。"
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID と http(s) のベース URL が必要です。"
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "直近のツールラウンド保持数"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "このトークン数を超えたら圧縮"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "アップストリームがありません。追加するとプロキシ経由で転送されます。"
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "このトークン数を超えたらポインタ化"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "ポート"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "更新"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "アップストリームを削除"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "ポート {port} で実行中"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "開始"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "プロキシの状態"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "停止"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "停止中"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "ベース URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "名前"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "アップストリーム"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "各アップストリームは実際のプロバイダーのベース URL です。Goose 側のプロバイダーのベース URL にプロキシアドレスを設定してください。"
   }
 }

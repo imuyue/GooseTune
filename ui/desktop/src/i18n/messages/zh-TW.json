@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "写入文件"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "新增上游"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "已複製"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "複製代理位址"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} 次請求，{compacted} 次已壓縮，{cards} 張卡片，節省 {chars} 個字元"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "執行本機代理，在請求送達服務商前縮短舊的工具輸出。不呼叫任何模型，也不會改動你的對話內容。"
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "啟用 Live Compact 代理"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "把服務商的基礎位址指向下方的代理位址即可生效。"
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "需要填寫 ID 和 http(s) 基礎位址。"
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "保留最近工具輪數"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "超過此 token 數才壓縮"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "尚無上游。新增一個即可透過代理轉送請求。"
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "超過此 token 數改用指標"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "連接埠"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "重新整理"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "移除上游"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "正在執行，連接埠 {port}"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "啟動"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "代理狀態"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "停止"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "已停止"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "基礎位址"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "名稱"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "上游"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "每個上游是一個真實服務商的基礎位址。在 Goose 裡把服務商的基礎位址填成代理位址。"
   }
 }

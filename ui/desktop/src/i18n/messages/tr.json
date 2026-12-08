@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "Upstream ekle"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "Kopyalandı"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "Proxy adresini kopyala"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "{requests} istek, {compacted} sıkıştırıldı, {cards} kart, {chars} karakter tasarrufu"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "Her istek sağlayıcınıza ulaşmadan önce eski araç çıktılarını kısaltan yerel bir proxy çalıştırır. Hiçbir model çağrılmaz ve sohbetiniz değişmez."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Live Compact proxy’yi etkinleştir"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "Etkinleştirmek için sağlayıcı temel URL’sini aşağıdaki proxy adresine yönlendirin."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID ve http(s) temel URL gerekli."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "Korunan son araç turu"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "Şu token sayısının üzerinde sıkıştır"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "Henüz upstream yok. İstekleri proxy üzerinden yönlendirmek için bir tane ekleyin."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "Şu token sayısının üzerinde işaretçi"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "Port"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "Yenile"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "Upstream’i kaldır"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "{port} portunda çalışıyor"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "Başlat"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "Proxy durumu"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "Durdur"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "Durduruldu"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "Temel URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "Ad"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "Upstream’ler"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "Her upstream gerçek bir sağlayıcı temel URL’sidir. Goose’ta sağlayıcı temel URL’si olarak proxy adresini kullanın."
   }
 }

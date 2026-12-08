@@ -5152,5 +5152,83 @@
   },
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
+  },
+  "chatSettings.liveCompact.addUpstream": {
+    "defaultMessage": "업스트림 추가"
+  },
+  "chatSettings.liveCompact.copied": {
+    "defaultMessage": "복사됨"
+  },
+  "chatSettings.liveCompact.copyProxyAddress": {
+    "defaultMessage": "프록시 주소 복사"
+  },
+  "chatSettings.liveCompact.counters": {
+    "defaultMessage": "요청 {requests}건, 압축 {compacted}건, 카드 {cards}개, {chars}자 절약"
+  },
+  "chatSettings.liveCompact.description": {
+    "defaultMessage": "요청이 공급자에 도달하기 전에 오래된 도구 출력을 줄이는 로컬 프록시를 실행합니다. 모델을 호출하지 않으며 대화는 그대로 유지됩니다."
+  },
+  "chatSettings.liveCompact.enable": {
+    "defaultMessage": "Live Compact 프록시 사용"
+  },
+  "chatSettings.liveCompact.enableHint": {
+    "defaultMessage": "공급자 기본 URL을 아래 프록시 주소로 지정하면 활성화됩니다."
+  },
+  "chatSettings.liveCompact.invalidUpstream": {
+    "defaultMessage": "ID와 http(s) 기본 URL이 필요합니다."
+  },
+  "chatSettings.liveCompact.keepRecentToolRounds": {
+    "defaultMessage": "최근 도구 라운드 유지"
+  },
+  "chatSettings.liveCompact.minTokens": {
+    "defaultMessage": "이 토큰 수 이상이면 압축"
+  },
+  "chatSettings.liveCompact.noUpstreams": {
+    "defaultMessage": "업스트림이 없습니다. 추가하면 프록시를 통해 전달됩니다."
+  },
+  "chatSettings.liveCompact.pointerTokens": {
+    "defaultMessage": "이 토큰 수 이상이면 포인터"
+  },
+  "chatSettings.liveCompact.portLabel": {
+    "defaultMessage": "포트"
+  },
+  "chatSettings.liveCompact.refresh": {
+    "defaultMessage": "새로 고침"
+  },
+  "chatSettings.liveCompact.removeUpstream": {
+    "defaultMessage": "업스트림 제거"
+  },
+  "chatSettings.liveCompact.running": {
+    "defaultMessage": "{port} 포트에서 실행 중"
+  },
+  "chatSettings.liveCompact.start": {
+    "defaultMessage": "시작"
+  },
+  "chatSettings.liveCompact.status": {
+    "defaultMessage": "프록시 상태"
+  },
+  "chatSettings.liveCompact.stop": {
+    "defaultMessage": "중지"
+  },
+  "chatSettings.liveCompact.stopped": {
+    "defaultMessage": "중지됨"
+  },
+  "chatSettings.liveCompact.title": {
+    "defaultMessage": "Live Compact"
+  },
+  "chatSettings.liveCompact.upstreamBaseUrl": {
+    "defaultMessage": "기본 URL"
+  },
+  "chatSettings.liveCompact.upstreamId": {
+    "defaultMessage": "ID"
+  },
+  "chatSettings.liveCompact.upstreamName": {
+    "defaultMessage": "이름"
+  },
+  "chatSettings.liveCompact.upstreams": {
+    "defaultMessage": "업스트림"
+  },
+  "chatSettings.liveCompact.upstreamsHint": {
+    "defaultMessage": "각 업스트림은 실제 공급자 기본 URL입니다. Goose에서 공급자 기본 URL을 프록시 주소로 설정하세요."
   }
 }

@@ -92,6 +92,21 @@ Object.defineProperty(window, 'electron', {
       mockSettings[key] = value;
       return Promise.resolve();
     }),
+    getLiveCompactStatus: vi.fn(() =>
+      Promise.resolve({
+        running: false,
+        port: null,
+        counters: {
+          requests: 0,
+          compactedRequests: 0,
+          compactedCards: 0,
+          elidedBlobs: 0,
+          beforeChars: 0,
+          afterChars: 0,
+        },
+      })
+    ),
+    restartLiveCompact: vi.fn(() => Promise.resolve({ ok: true })),
     reloadApp: vi.fn(),
     showMessageBox: vi.fn(() => Promise.resolve({ response: 0 })),
     getIsFullScreen: vi.fn(() => Promise.resolve(false)),
