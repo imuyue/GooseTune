@@ -51,6 +51,7 @@ import {
   proxyMcpUrl,
   type LiveCompactCounters,
   type LiveCompactProxySettings,
+  type LiveCompactUpstream,
 } from './liveCompact/proxy';
 import { CardStore } from './liveCompact/store';
 import * as crypto from 'crypto';
@@ -254,6 +255,7 @@ function updateSettings(modifier: (settings: Settings) => void): void {
 
 let liveCompactProxy: LiveCompactProxy | null = null;
 let liveCompactStore: CardStore | null = null;
+let liveCompactUpstreams: LiveCompactUpstream[] = [];
 let liveCompactCounters: LiveCompactCounters = {
   requests: 0,
   compactedRequests: 0,
@@ -276,11 +278,15 @@ function liveCompactConfig(): LiveCompactProxySettings {
   const config = getSettings().liveCompact ?? defaultLiveCompactSettings;
   return {
     port: config.port,
-    upstreams: config.upstreams,
+    upstreams: liveCompactUpstreams,
     options: {
       keepRecentToolRounds: config.keepRecentToolRounds,
       minTokensBeforeCompact: config.minTokensBeforeCompact,
       pointerTokens: config.pointerTokens,
+      keepRoundTokens: config.keepRoundTokens,
+      chunkMin: config.chunkMin,
+      chunkMax: config.chunkMax,
+      bigGate: config.bigGate,
     },
   };
 }
@@ -288,16 +294,27 @@ function liveCompactConfig(): LiveCompactProxySettings {
 async function stopLiveCompactProxy(): Promise<void> {
   const proxy = liveCompactProxy;
   liveCompactProxy = null;
+  liveCompactUpstreams = [];
   if (proxy) {
     await proxy.stop();
   }
 }
 
-async function restartLiveCompactProxy(): Promise<void> {
+/**
+ * Starts the proxy with the upstreams the renderer derived from goose's own
+ * configured providers. The renderer owns all ACP traffic, so it also rewires
+ * each provider's base URL to the proxy — this handler only runs the server.
+ */
+async function startLiveCompactProxy(upstreams: LiveCompactUpstream[]): Promise<boolean> {
   await stopLiveCompactProxy();
   const config = getSettings().liveCompact ?? defaultLiveCompactSettings;
-  if (!config.enabled || config.upstreams.length === 0) {
-    return;
+  if (!config.enabled) {
+    return false;
+  }
+  liveCompactUpstreams = upstreams;
+  if (liveCompactUpstreams.length === 0) {
+    console.warn('[Live Compact] no configured custom providers to route');
+    return false;
   }
   const proxy = new LiveCompactProxy(
     liveCompactConfig,
@@ -310,8 +327,10 @@ async function restartLiveCompactProxy(): Promise<void> {
   try {
     const port = await proxy.start();
     console.log(`[Live Compact] proxy listening on ${proxyBaseUrl(port, '<upstream>')}`);
+    return true;
   } catch (error) {
     liveCompactProxy = null;
+    liveCompactUpstreams = [];
     console.error('[Live Compact] failed to start proxy:', error);
     throw error;
   }
@@ -2052,9 +2071,8 @@ ipcMain.handle('set-setting', (_event, key: SettingKey, value: unknown) => {
   }
 
   if (key === 'liveCompact') {
-    restartLiveCompactProxy().catch((error) => {
-      console.error('[Live Compact] failed to apply settings:', error);
-    });
+    // The renderer drives start/stop against the new settings; it re-derives the
+    // upstreams and rewires provider base URLs itself.
   }
 });
 
@@ -2066,6 +2084,12 @@ ipcMain.handle('live-compact-status', () => {
     counters: liveCompactCounters,
     mcpUrl: port === null ? null : proxyMcpUrl(port),
     cardCount: liveCompactCardStore().size,
+    upstreams: liveCompactUpstreams.map((upstream) => ({
+      id: upstream.id,
+      name: upstream.name,
+      baseUrl: upstream.baseUrl,
+      proxyBaseUrl: port === null ? null : proxyBaseUrl(port, upstream.id),
+    })),
   };
 });
 
@@ -2087,13 +2111,22 @@ ipcMain.handle('live-compact-clear-cards', () => {
   liveCompactCardStore().flush();
 });
 
-ipcMain.handle('live-compact-restart', async () => {
-  try {
-    await restartLiveCompactProxy();
-    return { ok: true };
-  } catch (error) {
-    return { ok: false, error: errorMessage(error) };
+ipcMain.handle(
+  'live-compact-start',
+  async (_event, upstreams: LiveCompactUpstream[] | undefined) => {
+    try {
+      const running = await startLiveCompactProxy(upstreams ?? []);
+      const port = liveCompactProxy?.status().port ?? null;
+      return { ok: true, running, port };
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) };
+    }
   }
+);
+
+ipcMain.handle('live-compact-stop', async () => {
+  await stopLiveCompactProxy();
+  return { ok: true };
 });
 
 ipcMain.handle('get-secret-key', (event) => {
@@ -3213,9 +3246,9 @@ app.whenReady().then(async () => {
     return;
   }
 
-  restartLiveCompactProxy().catch((error) => {
-    console.error('[Live Compact] failed to start proxy:', error);
-  });
+  // Live Compact starts with the app (not on a manual toggle): the renderer
+  // boots, derives upstreams from the configured providers and calls
+  // `live-compact-start`. Nothing to do here beyond that handshake.
 });
 
 async function getAllowList(): Promise<string[] | null> {

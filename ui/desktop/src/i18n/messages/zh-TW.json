@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "一律為此供應商使用 Toolshim"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic 相容"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API 基底路徑（選用）"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "覆寫預設的 API 路徑。留空則使用供應商的預設路徑。"
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "例如：v1/chat/completions 或 project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API 金鑰"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "至少需要一個模型"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama 相容"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI 相容"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "供應商類型"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "推理"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "写入文件"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "新增上游"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "已複製"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "把服務商的基礎位址指向下方的代理位址即可生效。"
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "需要填寫 ID 和 http(s) 基礎位址。"
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "保留最近工具輪數"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "超過此 token 數改用指標"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "連接埠"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "重新整理"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "移除上游"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "正在執行，連接埠 {port}"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "基礎位址"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "名稱"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "上游"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "清除已儲存的文字"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "最近幾輪已結束的工具呼叫保持原文不動。"
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "上下文達到這個 token 數才會切一刀。"
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "單一工具結果超過這個 token 數只留指標；0 表示跟隨卡片軌道大小。"
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API 協定"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "このプロバイダーでは常にToolshimを使用する"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic互換"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "APIベースパス（任意）"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "デフォルトのAPIパスを上書きします。プロバイダーのデフォルトパスを使う場合は空欄にしてください。"
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "例: v1/chat/completions または project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "APIキー"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "少なくとも1つのモデルが必要です"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama互換"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI互換"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "プロバイダー種別"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "推論"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "アップストリームを追加"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "コピーしました"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "プロバイダーのベース URL を下のプロキシアドレスにすると有効になります。"
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID と http(s) のベース URL が必要です。"
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "直近のツールラウンド保持数"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "このトークン数を超えたらポインタ化"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "ポート"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "更新"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "アップストリームを削除"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "ポート {port} で実行中"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "ベース URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "名前"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "アップストリーム"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "保存したテキストを削除"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "最後のいくつかの完了したツールラウンドは元のテキストのまま残ります。"
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "コンテキストはこのトークン数に達して初めて切り詰められます。"
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "これより大きい単一のツール結果はポインタのみを残します。0 はカードのサイズに従います。"
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "APIプロトコル"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

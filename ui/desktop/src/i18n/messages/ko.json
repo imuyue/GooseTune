@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "이 제공업체에 항상 Toolshim 사용"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic 호환"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API 기본 경로(선택)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "기본 API 경로를 재정의합니다. 제공업체의 기본 경로를 사용하려면 비워 두세요."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "예: v1/chat/completions 또는 project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API 키"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "모델이 1개 이상 필요합니다."
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama 호환"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI 호환"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "제공업체 유형"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "추론"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "업스트림 추가"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "복사됨"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "공급자 기본 URL을 아래 프록시 주소로 지정하면 활성화됩니다."
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID와 http(s) 기본 URL이 필요합니다."
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "최근 도구 라운드 유지"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "이 토큰 수 이상이면 포인터"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "포트"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "새로 고침"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "업스트림 제거"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "{port} 포트에서 실행 중"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "기본 URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "이름"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "업스트림"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "저장된 텍스트 지우기"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "마지막 몇 개의 완료된 도구 라운드는 원문 그대로 유지됩니다."
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "컨텍스트는 이 토큰 수에 도달해야 잘립니다."
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "이보다 큰 단일 도구 결과는 포인터만 유지합니다. 0은 카드 크기를 따릅니다."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API 프로토콜"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

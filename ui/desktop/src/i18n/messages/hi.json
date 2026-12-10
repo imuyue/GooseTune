@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "इस प्रदाता के लिए हमेशा Toolshim का उपयोग करें"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic संगत"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API बेस पथ (वैकल्पिक)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "डिफ़ॉल्ट API पथ को ओवरराइड करें। प्रदाता के डिफ़ॉल्ट पथ का उपयोग करने के लिए खाली छोड़ दें।"
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "उदाहरण के लिए, v1/चैट/समापन या project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API कुंजी"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "कम से कम एक मॉडल आवश्यक है"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama संगत"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI संगत"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "प्रदाता प्रकार"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "तर्क"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "अपस्ट्रीम जोड़ें"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "कॉपी किया गया"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "सक्रिय करने के लिए प्रदाता का बेस URL नीचे दिए प्रॉक्सी पते पर सेट करें।"
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID और http(s) बेस URL आवश्यक हैं।"
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "हाल के टूल राउंड रखे गए"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "इससे अधिक होने पर पॉइंटर (टोकन)"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "पोर्ट"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "रीफ़्रेश करें"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "अपस्ट्रीम हटाएँ"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "पोर्ट {port} पर चल रहा है"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "बेस URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "नाम"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "अपस्ट्रीम"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "संग्रहीत टेक्स्ट हटाएँ"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "अंतिम कुछ पूर्ण टूल राउंड मूल टेक्स्ट में अपरिवर्तित रहते हैं।"
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "संदर्भ तभी काटा जाता है जब यह टोकन संख्या तक पहुँचता है।"
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "इससे बड़ा एकल टूल परिणाम केवल एक संकेत रखता है। 0 कार्ड आकार का पालन करता है।"
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API प्रोटोकॉल"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

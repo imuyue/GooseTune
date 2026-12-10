@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import SuspenseLoader from './suspense-loader';
 import { applyThemeTokens } from './theme/theme-tokens';
 import { currentLocale, currentMessageLocale, loadMessages } from './i18n';
+import { startLiveCompactOnLaunch } from './liveCompact/startup';
 
 // Apply theme tokens to :root before first paint.
 applyThemeTokens();
@@ -28,6 +29,10 @@ function handleIntlError(err: { code: string; message?: string }) {
 
 (async () => {
   const messages = await loadMessages(currentMessageLocale);
+
+  // Live Compact follows the app: when enabled it starts with Goose, routes the
+  // configured providers through the proxy and registers recall — no manual step.
+  void startLiveCompactOnLaunch();
 
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

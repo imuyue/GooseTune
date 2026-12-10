@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Sentiasa gunakan Toolshim untuk pembekal ini"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Serasi Anthropic"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "Laluan Asas API (pilihan)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "Ganti laluan API lalai. Biarkan kosong untuk menggunakan laluan lalai pembekal."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "cth., v1/chat/completions atau project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "Kunci API"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "Sekurang-kurangnya satu model diperlukan"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Serasi Ollama"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "Serasi OpenAI"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "Jenis Pembekal"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "Penaakulan"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "Tambah upstream"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "Disalin"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "Halakan URL asas pembekal ke alamat proksi di bawah untuk mendayakannya."
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID dan URL asas http(s) diperlukan."
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "Pusingan alat terkini dikekalkan"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "Penuding melebihi (token)"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "Port"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Muat semula"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "Buang upstream"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "Berjalan pada port {port}"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "URL asas"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "Nama"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "Upstream"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "Padam teks tersimpan"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "Beberapa pusingan alat terakhir yang selesai kekal tidak diubah dalam teks asal."
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "Konteks hanya dipotong apabila mencapai bilangan token ini."
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "Hasil alat tunggal yang lebih besar daripada ini hanya menyimpan penunjuk. 0 mengikut saiz kad."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "Protokol API"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

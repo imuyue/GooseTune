@@ -98,6 +98,7 @@ Object.defineProperty(window, 'electron', {
         port: null,
         mcpUrl: null,
         cardCount: 0,
+        upstreams: [],
         counters: {
           requests: 0,
           compactedRequests: 0,
@@ -109,6 +110,8 @@ Object.defineProperty(window, 'electron', {
       })
     ),
     restartLiveCompact: vi.fn(() => Promise.resolve({ ok: true })),
+    startLiveCompact: vi.fn(() => Promise.resolve({ ok: true, running: false, port: null })),
+    stopLiveCompact: vi.fn(() => Promise.resolve({ ok: true })),
     getLiveCompactCards: vi.fn(() => Promise.resolve([])),
     clearLiveCompactCards: vi.fn(() => Promise.resolve()),
     reloadApp: vi.fn(),

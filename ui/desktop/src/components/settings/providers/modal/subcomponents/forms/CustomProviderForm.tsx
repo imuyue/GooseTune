@@ -69,21 +69,29 @@ const i18n = defineMessages({
     id: 'customProviderForm.clear',
     defaultMessage: 'Clear',
   },
-  providerType: {
-    id: 'customProviderForm.providerType',
-    defaultMessage: 'Provider Type',
+  apiProtocol: {
+    id: 'customProviderForm.apiProtocol',
+    defaultMessage: 'API protocol',
   },
-  openaiCompatible: {
-    id: 'customProviderForm.openaiCompatible',
-    defaultMessage: 'OpenAI Compatible',
+  protocolOpenAiCompletions: {
+    id: 'customProviderForm.protocolOpenAiCompletions',
+    defaultMessage: 'OpenAI Chat Completions',
   },
-  anthropicCompatible: {
-    id: 'customProviderForm.anthropicCompatible',
-    defaultMessage: 'Anthropic Compatible',
+  protocolOpenAiResponses: {
+    id: 'customProviderForm.protocolOpenAiResponses',
+    defaultMessage: 'OpenAI Responses',
   },
-  ollamaCompatible: {
-    id: 'customProviderForm.ollamaCompatible',
-    defaultMessage: 'Ollama Compatible',
+  protocolAnthropicMessages: {
+    id: 'customProviderForm.protocolAnthropicMessages',
+    defaultMessage: 'Anthropic Messages',
+  },
+  protocolGemini: {
+    id: 'customProviderForm.protocolGemini',
+    defaultMessage: 'Gemini API',
+  },
+  protocolOllama: {
+    id: 'customProviderForm.protocolOllama',
+    defaultMessage: 'Ollama API',
   },
   displayName: {
     id: 'customProviderForm.displayName',
@@ -104,10 +112,6 @@ const i18n = defineMessages({
   apiBasePath: {
     id: 'customProviderForm.apiBasePath',
     defaultMessage: 'API Base Path (optional)',
-  },
-  apiBasePathPlaceholder: {
-    id: 'customProviderForm.apiBasePathPlaceholder',
-    defaultMessage: 'e.g., v1/chat/completions or project_id/v1',
   },
   apiBasePathHint: {
     id: 'customProviderForm.apiBasePathHint',
@@ -405,19 +409,64 @@ const i18n = defineMessages({
 
 type Step = 'choice' | 'catalog' | 'form';
 
+/** The wire protocol a custom provider speaks. Mirrors dsh's model editor:
+ *  OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Gemini API.
+ *  goose core only knows three engines, so a protocol maps onto an engine plus
+ *  the request path that selects the right wire format. */
+export type ApiProtocol =
+  | 'openai_completions'
+  | 'openai_responses'
+  | 'anthropic_messages'
+  | 'gemini'
+  | 'ollama';
+
 type ProviderEngine = 'openai_compatible' | 'anthropic_compatible' | 'ollama_compatible';
 
-const ENGINE_ALIASES: Record<string, ProviderEngine> = {
-  openai: 'openai_compatible',
-  openai_compatible: 'openai_compatible',
-  anthropic: 'anthropic_compatible',
-  anthropic_compatible: 'anthropic_compatible',
-  ollama: 'ollama_compatible',
-  ollama_compatible: 'ollama_compatible',
+interface ProtocolSpec {
+  engine: ProviderEngine;
+  /** Request path handed to goose; null lets the engine derive its own. */
+  basePath: string | null;
+  basePathPlaceholder: string;
+}
+
+export const PROTOCOL_SPECS: Record<ApiProtocol, ProtocolSpec> = {
+  openai_completions: {
+    engine: 'openai_compatible',
+    basePath: null,
+    basePathPlaceholder: 'v1/chat/completions',
+  },
+  openai_responses: {
+    engine: 'openai_compatible',
+    basePath: 'v1/responses',
+    basePathPlaceholder: 'v1/responses',
+  },
+  anthropic_messages: {
+    engine: 'anthropic_compatible',
+    basePath: null,
+    basePathPlaceholder: 'v1/messages',
+  },
+  gemini: {
+    engine: 'openai_compatible',
+    basePath: 'v1beta/openai/chat/completions',
+    basePathPlaceholder: 'v1beta/openai/chat/completions',
+  },
+  ollama: {
+    engine: 'ollama_compatible',
+    basePath: null,
+    basePathPlaceholder: '/api/chat',
+  },
 };
 
-const normalizeEngine = (engine: string): ProviderEngine =>
-  ENGINE_ALIASES[engine.trim().toLowerCase()] ?? 'openai_compatible';
+/** Recovers the protocol a saved provider speaks from its engine and base path. */
+export function inferProtocol(engine: string, basePath: string | null | undefined): ApiProtocol {
+  const normalizedEngine = engine.trim().toLowerCase();
+  const path = (basePath ?? '').trim().toLowerCase();
+  if (normalizedEngine.startsWith('ollama')) return 'ollama';
+  if (normalizedEngine.startsWith('anthropic')) return 'anthropic_messages';
+  if (path.includes('v1beta') || path.includes('generativelanguage')) return 'gemini';
+  if (path.includes('responses')) return 'openai_responses';
+  return 'openai_completions';
+}
 
 const DEFAULT_LEVEL_IDS = ['off', 'low', 'medium', 'high'];
 
@@ -455,19 +504,21 @@ export default function CustomProviderForm({
   providerId,
 }: CustomProviderFormProps) {
   const intl = useIntl();
-  const engineOptions: { value: ProviderEngine; label: string }[] = [
-    { value: 'openai_compatible', label: intl.formatMessage(i18n.openaiCompatible) },
-    { value: 'anthropic_compatible', label: intl.formatMessage(i18n.anthropicCompatible) },
-    { value: 'ollama_compatible', label: intl.formatMessage(i18n.ollamaCompatible) },
+  const protocolOptions: { value: ApiProtocol; label: string }[] = [
+    { value: 'openai_completions', label: intl.formatMessage(i18n.protocolOpenAiCompletions) },
+    { value: 'openai_responses', label: intl.formatMessage(i18n.protocolOpenAiResponses) },
+    { value: 'anthropic_messages', label: intl.formatMessage(i18n.protocolAnthropicMessages) },
+    { value: 'gemini', label: intl.formatMessage(i18n.protocolGemini) },
+    { value: 'ollama', label: intl.formatMessage(i18n.protocolOllama) },
   ];
-  const [engine, setEngine] = useState<ProviderEngine>('openai_compatible');
+  const [protocol, setProtocol] = useState<ApiProtocol>('openai_completions');
   const [displayName, setDisplayName] = useState('');
   const [apiUrl, setApiUrl] = useState('');
   const [basePath, setBasePath] = useState('');
   const [apiKey, setApiKey] = useState('');
   const [modelDrafts, setModelDrafts] = useState<CustomModelDetails[]>([]);
   const [expandedModel, setExpandedModel] = useState<number | null>(null);
-  const [requiresAuth, setRequiresAuth] = useState(false);
+  const [requiresAuth, setRequiresAuth] = useState(true);
   const [supportsStreaming, setSupportsStreaming] = useState(true);
   const [toolshim, setToolshim] = useState(false);
   const [headers, setHeaders] = useState<{ key: string; value: string }[]>([]);
@@ -504,7 +555,7 @@ export default function CustomProviderForm({
 
   useEffect(() => {
     if (initialData) {
-      setEngine(normalizeEngine(initialData.engine));
+      setProtocol(inferProtocol(initialData.engine, initialData.base_path));
       setDisplayName(initialData.display_name);
       setApiUrl(initialData.api_url);
       setBasePath(initialData.base_path ?? '');
@@ -557,7 +608,7 @@ export default function CustomProviderForm({
     setSupportsStreaming(template.supportsStreaming);
     setRequiresAuth(true);
 
-    setEngine(normalizeEngine(template.format));
+    setProtocol(inferProtocol(template.format, null));
 
     const templateModels = template.models.filter((m) => !m.deprecated).map((m) => m.id);
     setModelDrafts(templateModels.map(defaultModelDetails));
@@ -574,9 +625,9 @@ export default function CustomProviderForm({
     setBasePath('');
     setModelDrafts([]);
     setExpandedModel(null);
-    setEngine('openai_compatible');
+    setProtocol('openai_completions');
     setSupportsStreaming(true);
-    setRequiresAuth(false);
+    setRequiresAuth(true);
     setStep('choice');
   };
 
@@ -747,8 +798,9 @@ export default function CustomProviderForm({
     );
 
     try {
+      const spec = PROTOCOL_SPECS[protocol];
       await onSubmit({
-        engine,
+        engine: spec.engine,
         display_name: displayName,
         api_url: apiUrl,
         api_key: apiKey,
@@ -760,7 +812,7 @@ export default function CustomProviderForm({
         headers: headersObject,
         catalog_provider_id:
           selectedTemplate?.providerId ?? initialData?.catalog_provider_id ?? undefined,
-        base_path: basePath || undefined,
+        base_path: basePath.trim() || spec.basePath || undefined,
       });
     } catch (error) {
       if (contextVersionRef.current !== contextVersion) return;
@@ -1062,7 +1114,7 @@ export default function CustomProviderForm({
                     id="base-path"
                     value={basePath}
                     onChange={(e) => setBasePath(e.target.value)}
-                    placeholder={intl.formatMessage(i18n.apiBasePathPlaceholder)}
+                    placeholder={PROTOCOL_SPECS[protocol].basePathPlaceholder}
                   />
                   <p className="mt-1 text-xs text-textSubtle">
                     {intl.formatMessage(i18n.apiBasePathHint)}
@@ -1073,31 +1125,26 @@ export default function CustomProviderForm({
               {isEditable && (
                 <div>
                   <label
-                    htmlFor="provider-select"
+                    htmlFor="protocol-select"
                     className="mb-2 flex items-center text-sm text-text-secondary"
                   >
-                    {intl.formatMessage(i18n.providerType)}
+                    {intl.formatMessage(i18n.apiProtocol)}
                     <span className="ml-1 text-red-500">*</span>
                   </label>
                   <Select
-                    id="provider-select"
-                    aria-invalid={!!validationErrors.providerType}
-                    aria-describedby={
-                      validationErrors.providerType ? 'provider-select-error' : undefined
-                    }
-                    options={engineOptions}
-                    value={engineOptions.find((option) => option.value === engine)}
+                    id="protocol-select"
+                    options={protocolOptions}
+                    value={protocolOptions.find((option) => option.value === protocol)}
                     onChange={(option: unknown) => {
-                      const selectedOption = option as { value: ProviderEngine } | null;
-                      if (selectedOption) setEngine(selectedOption.value);
+                      const selectedOption = option as { value: ApiProtocol } | null;
+                      if (!selectedOption) return;
+                      setProtocol(selectedOption.value);
+                      setBasePath((current) =>
+                        current.trim() ? current : (PROTOCOL_SPECS[selectedOption.value].basePath ?? '')
+                      );
                     }}
                     isSearchable={false}
                   />
-                  {validationErrors.providerType && (
-                    <p id="provider-select-error" className="mt-1 text-sm text-red-500">
-                      {validationErrors.providerType}
-                    </p>
-                  )}
                 </div>
               )}
 

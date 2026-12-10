@@ -1,9 +1,25 @@
 import { cardKeyFor, type CardRecord } from './store';
 
+/**
+ * Options mirroring dsh-live-compact's tunables (see its `settings.js`). The
+ * plugin rewrites a host's live conversation at the end of a turn; goose has no
+ * such hook, so this runs on the request body the proxy forwards — the same
+ * "shorten old tool output, keep the prefix" rules, applied right before the
+ * model sees the conversation.
+ *
+ * Defaults are copied verbatim from the original so nothing needs tuning:
+ * minTokens=20000, keepRounds=3, keepRoundTokens=32000 (cloud stop line),
+ * pointerTokens=0 (0 = follow chunkMax), chunkMin=1000, chunkMax=32000,
+ * bigGate=650000.
+ */
 export interface LiveCompactOptions {
   keepRecentToolRounds: number;
   minTokensBeforeCompact: number;
   pointerTokens: number;
+  keepRoundTokens: number;
+  chunkMin: number;
+  chunkMax: number;
+  bigGate: number;
 }
 
 export interface LiveCompactStats {
@@ -25,7 +41,11 @@ const TEXT_PREVIEW_CHARS = 2400;
 export const defaultLiveCompactOptions: LiveCompactOptions = {
   keepRecentToolRounds: 3,
   minTokensBeforeCompact: 20_000,
-  pointerTokens: 32_000,
+  pointerTokens: 0,
+  keepRoundTokens: 32_000,
+  chunkMin: 1_000,
+  chunkMax: 32_000,
+  bigGate: 650_000,
 };
 
 type AnyRecord = Record<string, unknown>;
@@ -49,6 +69,11 @@ function messageChars(message: unknown): number {
 
 function totalChars(messages: unknown[]): number {
   return messages.reduce<number>((sum, message) => sum + messageChars(message), 0);
+}
+
+/** Effective per-blob pointer threshold: `pointerTokens === 0` follows chunkMax. */
+function effectivePointerTokens(options: LiveCompactOptions): number {
+  return options.pointerTokens > 0 ? options.pointerTokens : options.chunkMax;
 }
 
 function cardText(header: string, body: string, elidedChars: number, recallKey: string): string {
@@ -86,9 +111,26 @@ interface ToolRound {
   tools: Array<{ name: string; callId?: string; args?: unknown }>;
 }
 
+/**
+ * Whether a request is worth a cut at all. Two gates come straight from the
+ * original: `minTokens` is the start line, and `bigGate` is an absolute stop
+ * line beyond which the in-place cut stands down and the host's own large
+ * compaction takes over.
+ */
 function shouldCompact(messages: unknown[], options: LiveCompactOptions): boolean {
   if (!Array.isArray(messages) || messages.length === 0) return false;
-  return totalChars(messages) >= options.minTokensBeforeCompact * CHARS_PER_TOKEN;
+  const tokens = Math.ceil(totalChars(messages) / CHARS_PER_TOKEN);
+  if (tokens < options.minTokensBeforeCompact) return false;
+  if (options.bigGate > 0 && tokens > options.bigGate) return false;
+  return true;
+}
+
+/**
+ * Smallest single cut we bother making: a round smaller than `chunkMin`
+ * tokens is left alone so every turn does not leave a fragment card behind.
+ */
+function meetsChunkFloor(chars: number, options: LiveCompactOptions): boolean {
+  return chars >= options.chunkMin * CHARS_PER_TOKEN;
 }
 
 function lastUserIndex(messages: unknown[]): number {
@@ -130,6 +172,15 @@ function findOpenAiRounds(messages: unknown[]): ToolRound[] {
   return rounds;
 }
 
+function roundText(messages: unknown[], round: ToolRound): number {
+  let chars = 0;
+  for (let index = round.start + 1; index <= round.end; index += 1) {
+    const message = messages[index];
+    if (isRecord(message) && typeof message.content === 'string') chars += message.content.length;
+  }
+  return chars;
+}
+
 export function compactOpenAiMessages(
   messages: unknown[],
   options: LiveCompactOptions
@@ -154,6 +205,15 @@ export function compactOpenAiMessages(
   });
   const newestTurnStart = lastUserIndex(messages);
 
+  // Rounds below the chunk floor stay put, so a stream of tiny tool calls does
+  // not spray fragment cards; only rounds past the floor get a card.
+  const eligibleRounds = new Set<ToolRound>();
+  rounds.forEach((round) => {
+    if (protectedRounds.includes(round)) return;
+    if (round.end >= newestTurnStart) return;
+    if (meetsChunkFloor(roundText(messages, round), options)) eligibleRounds.add(round);
+  });
+
   const next = messages.map((message, index) => {
     if (protectedIndexes.has(index) || index >= newestTurnStart) return message;
     if (!isRecord(message)) return message;
@@ -161,6 +221,7 @@ export function compactOpenAiMessages(
     if (message.role === 'tool' && typeof message.content === 'string') {
       if (isAlreadyCard(message.content)) return message;
       const round = rounds.find((candidate) => index > candidate.start && index <= candidate.end);
+      if (!round || !eligibleRounds.has(round)) return message;
       const toolIndex = round ? index - round.start - 1 : 0;
       const tool = round?.tools[toolIndex] ?? round?.tools[0];
       const name = tool?.name ?? 'tool';
@@ -194,13 +255,14 @@ export function compactOpenAiMessages(
     return message;
   });
 
+  const pointerTokens = effectivePointerTokens(options);
   const elapsed = next.map((message, index) => {
     if (protectedIndexes.has(index) || index >= newestTurnStart || !isRecord(message))
       return message;
     if (message.role === 'system' || message.role === 'developer') return message;
     if (typeof message.content !== 'string' || isAlreadyCard(message.content)) return message;
-    const limit = options.pointerTokens * CHARS_PER_TOKEN;
-    if (options.pointerTokens <= 0 || message.content.length <= limit) return message;
+    const limit = pointerTokens * CHARS_PER_TOKEN;
+    if (pointerTokens <= 0 || message.content.length <= limit) return message;
     const recallKey = cardKeyFor(undefined, message.content);
     cards.push({
       key: recallKey,
@@ -290,6 +352,7 @@ export function compactResponsesItems(
     if (!isRecord(item) || item.type !== 'function_call_output') return item;
     const output = responsesOutputText(item.output);
     if (isAlreadyCard(output)) return item;
+    if (!meetsChunkFloor(output.length, options)) return item;
     const callId = typeof item.call_id === 'string' ? item.call_id : undefined;
     const name = toolNames.get(callId ?? '') ?? 'tool';
     const header = headerFor(name, callId);
@@ -303,12 +366,13 @@ export function compactResponsesItems(
     };
   });
 
+  const pointerTokens = effectivePointerTokens(options);
   const next = carded.map((item, index) => {
     if (index >= newestTurnStart || !isRecord(item) || item.type !== 'message') return item;
     if (!Array.isArray(item.content)) return item;
     const text = responsesContentText(item.content);
-    const limit = options.pointerTokens * CHARS_PER_TOKEN;
-    if (options.pointerTokens <= 0 || text.length <= limit) return item;
+    const limit = pointerTokens * CHARS_PER_TOKEN;
+    if (pointerTokens <= 0 || text.length <= limit) return item;
     if (isAlreadyCard(text)) return item;
     const recallKey = cardKeyFor(undefined, text);
     cards.push({ key: recallKey, tool: 'large-block', text, createdAt: Date.now() });
@@ -394,8 +458,24 @@ export function compactAnthropicMessages(
       .map((round) => round.resultIndex)
   );
 
+  const eligibleResults = new Set(
+    rounds
+      .filter((round) => !protectedResults.has(round.resultIndex))
+      .filter((round) => {
+        const result = messages[round.resultIndex];
+        if (!isRecord(result) || !Array.isArray(result.content)) return false;
+        const chars = result.content
+          .filter(isRecord)
+          .filter((block) => block.type === 'tool_result')
+          .reduce((sum, block) => sum + toolResultText(block).length, 0);
+        return meetsChunkFloor(chars, options);
+      })
+      .map((round) => round.resultIndex)
+  );
+
   const next = messages.map((message, index) => {
     if (protectedResults.has(index) || !isRecord(message)) return message;
+    if (!eligibleResults.has(index)) return message;
     if (!Array.isArray(message.content)) return message;
     const round = rounds.find((candidate) => candidate.resultIndex === index);
     let compactedHere = 0;

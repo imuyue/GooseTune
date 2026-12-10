@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Luôn sử dụng Toolshim cho nhà cung cấp này"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Tương thích Anthropic"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "Đường dẫn API cơ sở (tùy chọn)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "Ghi đè đường dẫn API mặc định. Để trống để sử dụng đường dẫn mặc định của nhà cung cấp."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "ví dụ: v1/chat/completions hoặc project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "Khóa API"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "Cần có ít nhất một mô hình"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Tương thích Ollama"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "Tương thích OpenAI"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "Loại nhà cung cấp"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "Suy luận"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "Thêm upstream"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "Đã sao chép"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "Trỏ URL gốc của nhà cung cấp tới địa chỉ proxy bên dưới để kích hoạt."
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "Cần ID và URL gốc http(s)."
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "Số vòng công cụ gần nhất được giữ"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "Chỉ mục khi vượt quá (token)"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "Cổng"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Làm mới"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "Xóa upstream"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "Đang chạy trên cổng {port}"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "URL gốc"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "Tên"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "Upstream"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "Xóa văn bản đã lưu"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "Vài vòng công cụ đã hoàn tất gần nhất được giữ nguyên trong văn bản gốc."
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "Ngữ cảnh chỉ bị cắt khi đạt số token này."
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "Một kết quả công cụ lớn hơn mức này chỉ giữ lại một con trỏ. 0 theo kích thước thẻ."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "Giao thức API"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

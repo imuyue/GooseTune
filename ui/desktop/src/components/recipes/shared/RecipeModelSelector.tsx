@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Select } from '../../ui/Select';
 import { Input } from '../../ui/input';
-import { acpListProviderDetails } from '../../../acp/providers';
+import { acpListProviderDetails, filterConfiguredProviders } from '../../../acp/providers';
 import { fetchModelsForProviders } from '../../settings/models/modelInterface';
 import { defineMessages, useIntl } from '../../../i18n';
 
@@ -83,7 +83,7 @@ export const RecipeModelSelector = ({
       try {
         setFetchError(null);
         const providersResponse = await acpListProviderDetails();
-        const activeProviders = providersResponse.filter((provider) => provider.is_configured);
+        const activeProviders = await filterConfiguredProviders(providersResponse);
 
         setProviderOptions([
           { value: '', label: intl.formatMessage(i18n.useDefaultProvider) },

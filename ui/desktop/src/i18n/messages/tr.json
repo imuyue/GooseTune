@@ -608,17 +608,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Bu sağlayıcı için her zaman Toolshim kullan"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic Uyumlu"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API Temel Yol (isteğe bağlı)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "Varsayılan API yolunu geçersiz kılın. Sağlayıcının varsayılan yolunu kullanmak için boş bırakın."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "ör. v1/sohbet/tamamlamalar veya proje_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API Anahtarı"
@@ -721,15 +715,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "En az bir model gerekli"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama Uyumlu"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI Uyumlu"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "Sağlayıcı Türü"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "muhakeme"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "Upstream ekle"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "Kopyalandı"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "Etkinleştirmek için sağlayıcı temel URL’sini aşağıdaki proxy adresine yönlendirin."
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID ve http(s) temel URL gerekli."
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "Korunan son araç turu"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "Şu token sayısının üzerinde işaretçi"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "Port"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Yenile"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "Upstream’i kaldır"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "{port} portunda çalışıyor"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "Temel URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "Ad"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "Upstream’ler"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "Saklanan metni temizle"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "Son birkaç tamamlanmış araç turu orijinal metinde değişmeden kalır."
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "Bağlam yalnızca bu token sayısına ulaştığında kesilir."
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "Bundan büyük tek bir araç sonucu yalnızca bir işaretçi tutar. 0 kart boyutunu izler."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API protokolü"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

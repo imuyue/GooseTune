@@ -5,7 +5,12 @@ import { LiveCompactSettings } from './LiveCompactSettings';
 import { IntlTestWrapper } from '../../../i18n/test-utils';
 import { defaultLiveCompactSettings } from '../../../utils/settings';
 
-const { ensureMock } = vi.hoisted(() => ({ ensureMock: vi.fn() }));
+const { ensureMock, deriveMock, pointMock, restoreMock } = vi.hoisted(() => ({
+  ensureMock: vi.fn(),
+  deriveMock: vi.fn(),
+  pointMock: vi.fn(),
+  restoreMock: vi.fn(),
+}));
 
 vi.mock('../../../acp/liveCompactExtension', () => ({
   LIVE_COMPACT_EXTENSION_NAME: 'live-compact',
@@ -17,6 +22,21 @@ vi.mock('../../../acp/liveCompactExtension', () => ({
     return Promise.resolve({ registered: mcpUrl !== null, mcpUrl });
   },
   removeLiveCompactExtension: () => Promise.resolve({}),
+}));
+
+vi.mock('../../../acp/liveCompactProviders', () => ({
+  deriveProxyUpstreams: () => {
+    deriveMock();
+    return Promise.resolve([]);
+  },
+  pointProvidersAtProxy: (port: number) => {
+    pointMock(port);
+    return Promise.resolve([]);
+  },
+  restoreProviderBaseUrls: () => {
+    restoreMock();
+    return Promise.resolve();
+  },
 }));
 
 const stoppedCounters = {
@@ -38,6 +58,7 @@ describe('LiveCompactSettings', () => {
       port: null,
       mcpUrl: null,
       cardCount: 0,
+      upstreams: [],
       counters: stoppedCounters,
     });
   });
@@ -57,41 +78,62 @@ describe('LiveCompactSettings', () => {
         expect.objectContaining({ enabled: true })
       )
     );
-    expect(window.electron.restartLiveCompact).toHaveBeenCalled();
+    expect(deriveMock).toHaveBeenCalled();
+    expect(window.electron.startLiveCompact).toHaveBeenCalled();
   });
 
-  it('rejects upstreams without an http base URL', async () => {
+  it('restores provider base URLs and stops the proxy when switched off', async () => {
     const user = userEvent.setup();
+    await window.electron.setSetting('liveCompact', { ...defaultLiveCompactSettings, enabled: true });
+    vi.mocked(window.electron.getLiveCompactStatus).mockResolvedValue({
+      running: true,
+      port: 8790,
+      mcpUrl: 'http://127.0.0.1:8790/mcp',
+      cardCount: 0,
+      upstreams: [],
+      counters: stoppedCounters,
+    });
     render(<LiveCompactSettings />, { wrapper: IntlTestWrapper });
 
-    await user.type(screen.getByPlaceholderText('ID'), 'corp');
-    await user.type(screen.getByPlaceholderText('Base URL'), 'ftp://example.com');
-    await user.click(screen.getByRole('button', { name: 'Add upstream' }));
+    await user.click(await screen.findByRole('switch'));
 
-    expect(screen.getByText('ID and an http(s) base URL are required.')).toBeInTheDocument();
-    expect(window.electron.setSetting).not.toHaveBeenCalledWith('liveCompact', expect.anything());
+    await waitFor(() => expect(restoreMock).toHaveBeenCalled());
+    expect(window.electron.stopLiveCompact).toHaveBeenCalled();
   });
 
-  it('saves an upstream and shows the proxy address to use', async () => {
-    const user = userEvent.setup();
+  it('shows the original defaults for the three settings', async () => {
     render(<LiveCompactSettings />, { wrapper: IntlTestWrapper });
 
-    await user.type(screen.getByPlaceholderText('ID'), 'corp');
-    await user.type(screen.getByPlaceholderText('Name'), 'Corp gateway');
-    await user.type(screen.getByPlaceholderText('Base URL'), 'https://api.example.com/v1/');
-    await user.click(screen.getByRole('button', { name: 'Add upstream' }));
+    expect(await screen.findByText('Recent tool rounds kept')).toBeInTheDocument();
+    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('20000')).toBeInTheDocument();
+    expect(screen.getByText('0')).toBeInTheDocument();
+  });
 
-    await waitFor(() =>
-      expect(window.electron.setSetting).toHaveBeenLastCalledWith(
-        'liveCompact',
-        expect.objectContaining({
-          upstreams: [{ id: 'corp', name: 'Corp gateway', baseUrl: 'https://api.example.com/v1' }],
-        })
-      )
-    );
+  it('lists the providers routed through the proxy automatically', async () => {
+    vi.mocked(window.electron.getLiveCompactStatus).mockResolvedValue({
+      running: true,
+      port: 8790,
+      mcpUrl: 'http://127.0.0.1:8790/mcp',
+      cardCount: 0,
+      upstreams: [
+        {
+          id: 'custom_a6api-openai',
+          name: 'A6API-OpenAI',
+          baseUrl: 'https://api.example.com/v1',
+          proxyBaseUrl: 'http://127.0.0.1:8790/up/custom_a6api-openai',
+        },
+      ],
+      counters: stoppedCounters,
+    });
 
-    const row = await screen.findByTestId('live-compact-upstream-corp');
-    expect(within(row).getByText('http://127.0.0.1:8788/up/corp')).toBeInTheDocument();
+    render(<LiveCompactSettings />, { wrapper: IntlTestWrapper });
+
+    const row = await screen.findByTestId('live-compact-upstream-custom_a6api-openai');
+    expect(within(row).getByText('A6API-OpenAI')).toBeInTheDocument();
+    expect(
+      within(row).getByText('http://127.0.0.1:8790/up/custom_a6api-openai')
+    ).toBeInTheDocument();
   });
 
   it('reports the running proxy and what it saved', async () => {
@@ -100,6 +142,7 @@ describe('LiveCompactSettings', () => {
       port: 8790,
       mcpUrl: 'http://127.0.0.1:8790/mcp',
       cardCount: 12,
+      upstreams: [],
       counters: {
         requests: 4,
         compactedRequests: 3,
@@ -125,6 +168,7 @@ describe('LiveCompactSettings', () => {
       port: 8790,
       mcpUrl: 'http://127.0.0.1:8790/mcp',
       cardCount: 3,
+      upstreams: [],
       counters: stoppedCounters,
     });
 
@@ -142,6 +186,7 @@ describe('LiveCompactSettings', () => {
       port: 8790,
       mcpUrl: 'http://127.0.0.1:8790/mcp',
       cardCount: 2,
+      upstreams: [],
       counters: stoppedCounters,
     });
 

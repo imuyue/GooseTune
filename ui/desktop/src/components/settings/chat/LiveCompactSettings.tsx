@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, Copy, Play, Plus, RefreshCw, Square, Trash2 } from 'lucide-react';
+import { Check, Copy, Play, RefreshCw, Square, Trash2 } from 'lucide-react';
 import { Button } from '../../ui/button';
-import { Input } from '../../ui/input';
 import { Switch } from '../../ui/switch';
 import { defineMessages, useIntl } from '../../../i18n';
 import {
   defaultLiveCompactSettings,
   type LiveCompactSettings as LiveCompactSettingsValue,
-  type LiveCompactUpstreamSetting,
 } from '../../../utils/settings';
 import {
   ensureLiveCompactExtension,
@@ -15,6 +13,11 @@ import {
   liveCompactToolName,
   type LiveCompactExtensionStatus,
 } from '../../../acp/liveCompactExtension';
+import {
+  deriveProxyUpstreams,
+  pointProvidersAtProxy,
+  restoreProviderBaseUrls,
+} from '../../../acp/liveCompactProviders';
 
 const i18n = defineMessages({
   title: {
@@ -24,64 +27,55 @@ const i18n = defineMessages({
   description: {
     id: 'chatSettings.liveCompact.description',
     defaultMessage:
-      'Run a local proxy that shortens old tool output before each request reaches your provider. Nothing is sent to a model, and your conversation stays untouched.',
+      'Shortens old tool output before each request reaches your provider, so a long task keeps its latest turns without a large compaction. Your conversation stays untouched.',
   },
   enable: {
     id: 'chatSettings.liveCompact.enable',
-    defaultMessage: 'Enable Live Compact proxy',
+    defaultMessage: 'Enable Live Compact',
   },
   enableHint: {
     id: 'chatSettings.liveCompact.enableHint',
-    defaultMessage: 'Point your provider base URL at the proxy address below to activate it.',
-  },
-  portLabel: {
-    id: 'chatSettings.liveCompact.portLabel',
-    defaultMessage: 'Port',
+    defaultMessage:
+      'Runs automatically with Goose and routes your providers through a local proxy. No manual setup needed.',
   },
   keepRecentToolRounds: {
     id: 'chatSettings.liveCompact.keepRecentToolRounds',
     defaultMessage: 'Recent tool rounds kept',
   },
+  keepRecentToolRoundsHint: {
+    id: 'chatSettings.liveCompact.keepRecentToolRoundsHint',
+    defaultMessage: 'The last few finished tool rounds stay untouched in the original text.',
+  },
   minTokens: {
     id: 'chatSettings.liveCompact.minTokens',
     defaultMessage: 'Compact above (tokens)',
+  },
+  minTokensHint: {
+    id: 'chatSettings.liveCompact.minTokensHint',
+    defaultMessage: 'The context only gets cut once it reaches this token count.',
   },
   pointerTokens: {
     id: 'chatSettings.liveCompact.pointerTokens',
     defaultMessage: 'Pointer above (tokens)',
   },
+  pointerTokensHint: {
+    id: 'chatSettings.liveCompact.pointerTokensHint',
+    defaultMessage:
+      'A single tool result larger than this keeps only a pointer. 0 follows the card track size.',
+  },
   upstreams: {
     id: 'chatSettings.liveCompact.upstreams',
-    defaultMessage: 'Upstreams',
+    defaultMessage: 'Routed providers',
   },
   upstreamsHint: {
     id: 'chatSettings.liveCompact.upstreamsHint',
     defaultMessage:
-      'Each upstream is a real provider base URL. Use the proxy address as the provider base URL in Goose.',
+      'These providers are pointed at the proxy automatically while Live Compact is on, and restored when it is turned off.',
   },
   noUpstreams: {
     id: 'chatSettings.liveCompact.noUpstreams',
-    defaultMessage: 'No upstreams yet. Add one to route requests through the proxy.',
-  },
-  upstreamId: {
-    id: 'chatSettings.liveCompact.upstreamId',
-    defaultMessage: 'ID',
-  },
-  upstreamName: {
-    id: 'chatSettings.liveCompact.upstreamName',
-    defaultMessage: 'Name',
-  },
-  upstreamBaseUrl: {
-    id: 'chatSettings.liveCompact.upstreamBaseUrl',
-    defaultMessage: 'Base URL',
-  },
-  addUpstream: {
-    id: 'chatSettings.liveCompact.addUpstream',
-    defaultMessage: 'Add upstream',
-  },
-  invalidUpstream: {
-    id: 'chatSettings.liveCompact.invalidUpstream',
-    defaultMessage: 'ID and an http(s) base URL are required.',
+    defaultMessage:
+      'No custom providers configured yet. Configure one under Settings → Models to route it.',
   },
   copyProxyAddress: {
     id: 'chatSettings.liveCompact.copyProxyAddress',
@@ -90,10 +84,6 @@ const i18n = defineMessages({
   copied: {
     id: 'chatSettings.liveCompact.copied',
     defaultMessage: 'Copied',
-  },
-  removeUpstream: {
-    id: 'chatSettings.liveCompact.removeUpstream',
-    defaultMessage: 'Remove upstream',
   },
   status: {
     id: 'chatSettings.liveCompact.status',
@@ -155,11 +145,19 @@ const i18n = defineMessages({
   },
 });
 
+type ProxyUpstream = {
+  id: string;
+  name: string;
+  baseUrl: string;
+  proxyBaseUrl: string | null;
+};
+
 type ProxyStatus = {
   running: boolean;
   port: number | null;
   mcpUrl: string | null;
   cardCount: number;
+  upstreams: ProxyUpstream[];
   counters: {
     requests: number;
     compactedRequests: number;
@@ -171,31 +169,49 @@ type ProxyStatus = {
   };
 };
 
-const emptyUpstream: LiveCompactUpstreamSetting = { id: '', name: '', baseUrl: '' };
-
-function proxyAddress(port: number, upstreamId: string): string {
-  return `http://127.0.0.1:${port}/up/${upstreamId}`;
-}
-
 export const LiveCompactSettings = () => {
   const intl = useIntl();
   const [settings, setSettings] = useState<LiveCompactSettingsValue>(defaultLiveCompactSettings);
   const [status, setStatus] = useState<ProxyStatus | null>(null);
-  const [draft, setDraft] = useState<LiveCompactUpstreamSetting>(emptyUpstream);
-  const [draftError, setDraftError] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [extension, setExtension] = useState<LiveCompactExtensionStatus | null>(null);
 
   const refreshStatus = useCallback(async () => {
     const next = await window.electron.getLiveCompactStatus();
-    setStatus(next);
-    return next;
+    setStatus(next as ProxyStatus);
+    return next as ProxyStatus;
   }, []);
 
   const syncExtension = useCallback(async (next: ProxyStatus | null) => {
     const mcpUrl = next?.running ? next.mcpUrl : null;
     setExtension(await ensureLiveCompactExtension(mcpUrl));
   }, []);
+
+  /** Applies the "on" state fully: derive upstreams, start the proxy, rewire
+   *  provider base URLs to it, and retry routing after a moment in case a
+   *  provider was saved while the proxy was starting. */
+  const applyEnabled = useCallback(async () => {
+    const upstreams = await deriveProxyUpstreams();
+    const started = await window.electron.startLiveCompact(upstreams);
+    const port = started.ok && started.running ? (started.port ?? null) : null;
+    if (port !== null) {
+      await pointProvidersAtProxy(port);
+    }
+    setStatus((await refreshStatus()) as ProxyStatus);
+    if (port !== null) {
+      // A provider edited while the proxy came up is picked up on the next call.
+      window.setTimeout(() => {
+        void pointProvidersAtProxy(port).then(() => refreshStatus());
+      }, 2500);
+    }
+  }, [refreshStatus]);
+
+  /** Applies the "off" state: restore provider base URLs, then stop the proxy. */
+  const applyDisabled = useCallback(async () => {
+    await restoreProviderBaseUrls();
+    await window.electron.stopLiveCompact();
+    setStatus((await refreshStatus()) as ProxyStatus);
+  }, [refreshStatus]);
 
   useEffect(() => {
     window.electron.getSetting('liveCompact').then((value) => {
@@ -208,58 +224,22 @@ export const LiveCompactSettings = () => {
     async (next: LiveCompactSettingsValue) => {
       setSettings(next);
       await window.electron.setSetting('liveCompact', next);
-      await refreshStatus();
     },
-    [refreshStatus]
+    []
   );
-
-  const updateNumber = (
-    key: 'port' | 'keepRecentToolRounds' | 'minTokensBeforeCompact' | 'pointerTokens',
-    raw: string
-  ) => {
-    const parsed = Number(raw);
-    if (!Number.isFinite(parsed) || parsed < 0) {
-      return;
-    }
-    persist({ ...settings, [key]: Math.round(parsed) });
-  };
-
-  const handleAddUpstream = async () => {
-    const id = draft.id.trim();
-    const baseUrl = draft.baseUrl.trim();
-    if (!id || !/^https?:\/\//.test(baseUrl)) {
-      setDraftError(true);
-      return;
-    }
-    setDraftError(false);
-    setDraft(emptyUpstream);
-    await persist({
-      ...settings,
-      upstreams: [
-        ...settings.upstreams,
-        { id, name: draft.name.trim() || id, baseUrl: baseUrl.replace(/\/+$/, '') },
-      ],
-    });
-  };
-
-  const handleRemoveUpstream = async (id: string) => {
-    await persist({ ...settings, upstreams: settings.upstreams.filter((item) => item.id !== id) });
-  };
-
-  const handleCopy = async (upstream: LiveCompactUpstreamSetting) => {
-    await navigator.clipboard.writeText(proxyAddress(settings.port, upstream.id));
-    setCopiedId(upstream.id);
-    window.setTimeout(() => setCopiedId(null), 1500);
-  };
 
   const handleToggle = async (enabled: boolean) => {
     await persist({ ...settings, enabled });
-    await window.electron.restartLiveCompact();
+    if (enabled) {
+      await applyEnabled();
+    } else {
+      await applyDisabled();
+    }
     await syncExtension(await refreshStatus());
   };
 
   const handleRestart = async () => {
-    await window.electron.restartLiveCompact();
+    await applyEnabled();
     await syncExtension(await refreshStatus());
   };
 
@@ -267,6 +247,16 @@ export const LiveCompactSettings = () => {
     await window.electron.clearLiveCompactCards();
     await refreshStatus();
   };
+
+  const handleCopy = async (upstream: ProxyUpstream) => {
+    const address = upstream.proxyBaseUrl ?? '';
+    if (!address) return;
+    await navigator.clipboard.writeText(address);
+    setCopiedId(upstream.id);
+    window.setTimeout(() => setCopiedId(null), 1500);
+  };
+
+  const upstreams = status?.upstreams ?? [];
 
   return (
     <div className="space-y-4 py-2 px-2">
@@ -285,51 +275,33 @@ export const LiveCompactSettings = () => {
 
       <p className="text-xs text-text-secondary">{intl.formatMessage(i18n.enableHint)}</p>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <label className="space-y-1">
-          <span className="block text-xs text-text-secondary">
-            {intl.formatMessage(i18n.portLabel)}
-          </span>
-          <Input
-            type="number"
-            min={1}
-            max={65535}
-            value={settings.port}
-            onChange={(event) => updateNumber('port', event.target.value)}
-          />
-        </label>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className="space-y-1">
           <span className="block text-xs text-text-secondary">
             {intl.formatMessage(i18n.keepRecentToolRounds)}
           </span>
-          <Input
-            type="number"
-            min={0}
-            value={settings.keepRecentToolRounds}
-            onChange={(event) => updateNumber('keepRecentToolRounds', event.target.value)}
-          />
+          <div className="text-sm text-text-primary">{settings.keepRecentToolRounds}</div>
+          <span className="block text-xs text-textSubtle">
+            {intl.formatMessage(i18n.keepRecentToolRoundsHint)}
+          </span>
         </label>
         <label className="space-y-1">
           <span className="block text-xs text-text-secondary">
             {intl.formatMessage(i18n.minTokens)}
           </span>
-          <Input
-            type="number"
-            min={0}
-            value={settings.minTokensBeforeCompact}
-            onChange={(event) => updateNumber('minTokensBeforeCompact', event.target.value)}
-          />
+          <div className="text-sm text-text-primary">{settings.minTokensBeforeCompact}</div>
+          <span className="block text-xs text-textSubtle">
+            {intl.formatMessage(i18n.minTokensHint)}
+          </span>
         </label>
         <label className="space-y-1">
           <span className="block text-xs text-text-secondary">
             {intl.formatMessage(i18n.pointerTokens)}
           </span>
-          <Input
-            type="number"
-            min={0}
-            value={settings.pointerTokens}
-            onChange={(event) => updateNumber('pointerTokens', event.target.value)}
-          />
+          <div className="text-sm text-text-primary">{settings.pointerTokens}</div>
+          <span className="block text-xs text-textSubtle">
+            {intl.formatMessage(i18n.pointerTokensHint)}
+          </span>
         </label>
       </div>
 
@@ -339,11 +311,11 @@ export const LiveCompactSettings = () => {
           <p className="text-xs text-text-secondary">{intl.formatMessage(i18n.upstreamsHint)}</p>
         </div>
 
-        {settings.upstreams.length === 0 && (
+        {upstreams.length === 0 && (
           <p className="text-xs text-text-secondary">{intl.formatMessage(i18n.noUpstreams)}</p>
         )}
 
-        {settings.upstreams.map((upstream) => (
+        {upstreams.map((upstream) => (
           <div
             key={upstream.id}
             data-testid={`live-compact-upstream-${upstream.id}`}
@@ -351,14 +323,15 @@ export const LiveCompactSettings = () => {
           >
             <span className="text-sm text-text-primary">{upstream.name}</span>
             <span className="text-xs text-text-secondary">{upstream.baseUrl}</span>
-            <code className="text-xs text-text-secondary">
-              {proxyAddress(settings.port, upstream.id)}
-            </code>
-            <div className="ml-auto flex items-center gap-1">
+            {upstream.proxyBaseUrl && (
+              <code className="text-xs text-text-secondary">{upstream.proxyBaseUrl}</code>
+            )}
+            {upstream.proxyBaseUrl && (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
+                className="ml-auto"
                 aria-label={intl.formatMessage(i18n.copyProxyAddress)}
                 onClick={() => handleCopy(upstream)}
               >
@@ -368,43 +341,9 @@ export const LiveCompactSettings = () => {
                   <Copy className="h-4 w-4" />
                 )}
               </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                aria-label={intl.formatMessage(i18n.removeUpstream)}
-                onClick={() => handleRemoveUpstream(upstream.id)}
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
+            )}
           </div>
         ))}
-
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_1fr_2fr_auto]">
-          <Input
-            placeholder={intl.formatMessage(i18n.upstreamId)}
-            value={draft.id}
-            onChange={(event) => setDraft({ ...draft, id: event.target.value })}
-          />
-          <Input
-            placeholder={intl.formatMessage(i18n.upstreamName)}
-            value={draft.name}
-            onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-          />
-          <Input
-            placeholder={intl.formatMessage(i18n.upstreamBaseUrl)}
-            value={draft.baseUrl}
-            onChange={(event) => setDraft({ ...draft, baseUrl: event.target.value })}
-          />
-          <Button type="button" variant="outline" size="sm" onClick={handleAddUpstream}>
-            <Plus className="h-4 w-4" />
-            {intl.formatMessage(i18n.addUpstream)}
-          </Button>
-        </div>
-        {draftError && (
-          <p className="text-xs text-red-500">{intl.formatMessage(i18n.invalidUpstream)}</p>
-        )}
       </div>
 
       <div className="space-y-1 border-t border-border-primary pt-2">

@@ -233,9 +233,6 @@
   "chatInput.waitingForImages": {
     "defaultMessage": "Waiting for images to save..."
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "Add upstream"
-  },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "Clear stored text"
   },
@@ -249,31 +246,34 @@
     "defaultMessage": "{requests} requests, {compacted} compacted, {cards} cards, {chars} chars saved"
   },
   "chatSettings.liveCompact.description": {
-    "defaultMessage": "Run a local proxy that shortens old tool output before each request reaches your provider. Nothing is sent to a model, and your conversation stays untouched."
+    "defaultMessage": "Shortens old tool output before each request reaches your provider, so a long task keeps its latest turns without a large compaction. Your conversation stays untouched."
   },
   "chatSettings.liveCompact.enable": {
-    "defaultMessage": "Enable Live Compact proxy"
+    "defaultMessage": "Enable Live Compact"
   },
   "chatSettings.liveCompact.enableHint": {
-    "defaultMessage": "Point your provider base URL at the proxy address below to activate it."
-  },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID and an http(s) base URL are required."
+    "defaultMessage": "Runs automatically with Goose and routes your providers through a local proxy. No manual setup needed."
   },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "Recent tool rounds kept"
   },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "The last few finished tool rounds stay untouched in the original text."
+  },
   "chatSettings.liveCompact.minTokens": {
     "defaultMessage": "Compact above (tokens)"
   },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "The context only gets cut once it reaches this token count."
+  },
   "chatSettings.liveCompact.noUpstreams": {
-    "defaultMessage": "No upstreams yet. Add one to route requests through the proxy."
+    "defaultMessage": "No custom providers configured yet. Configure one under Settings → Models to route it."
   },
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "Pointer above (tokens)"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "Port"
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "A single tool result larger than this keeps only a pointer. 0 follows the card track size."
   },
   "chatSettings.liveCompact.recallFailed": {
     "defaultMessage": "Could not register the recall extension: {error}"
@@ -292,9 +292,6 @@
   },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Refresh"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "Remove upstream"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "Running on port {port}"
@@ -317,20 +314,11 @@
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
   },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "Base URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "Name"
-  },
   "chatSettings.liveCompact.upstreams": {
-    "defaultMessage": "Upstreams"
+    "defaultMessage": "Routed providers"
   },
   "chatSettings.liveCompact.upstreamsHint": {
-    "defaultMessage": "Each upstream is a real provider base URL. Use the proxy address as the provider base URL in Goose."
+    "defaultMessage": "These providers are pointed at the proxy automatically while Live Compact is on, and restored when it is turned off."
   },
   "chatSettings.modeDescription": {
     "defaultMessage": "Choose the default mode Goose uses for new sessions. Existing sessions keep their current mode."
@@ -791,17 +779,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Always use Toolshim for this provider"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic Compatible"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API Base Path (optional)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "Override the default API path. Leave blank to use the provider's default path."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "e.g., v1/chat/completions or project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API Key"
@@ -820,6 +802,9 @@
   },
   "customProviderForm.apiKeySaved": {
     "defaultMessage": "Using the saved API key."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API protocol"
   },
   "customProviderForm.apiUrl": {
     "defaultMessage": "API URL"
@@ -989,14 +974,20 @@
   "customProviderForm.noNewModels": {
     "defaultMessage": "No new models were reported by this provider"
   },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama Compatible"
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
   },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI Compatible"
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
   },
-  "customProviderForm.providerType": {
-    "defaultMessage": "Provider Type"
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "Reasoning"

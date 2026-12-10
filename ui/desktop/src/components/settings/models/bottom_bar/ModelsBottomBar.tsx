@@ -17,7 +17,11 @@ import {
   fetchModelsForProviders,
 } from '../modelInterface';
 import { getModelDisplayName } from '../predefinedModelsUtils';
-import { acpListProviderDetails, acpReadThinkingEffort } from '../../../../acp/providers';
+import {
+  acpListProviderDetails,
+  acpReadThinkingEffort,
+  filterConfiguredProviders,
+} from '../../../../acp/providers';
 import { cn } from '../../../../utils';
 
 import { ModelSettingsPanel } from '../../localInference/ModelSettingsPanel';
@@ -146,7 +150,7 @@ export default function ModelsBottomBar({
     (async () => {
       try {
         const providers = await acpListProviderDetails();
-        const configured = providers.filter((p) => p.is_configured);
+        const configured = await filterConfiguredProviders(providers);
         const results = await fetchModelsForProviders(configured);
         if (cancelled) return;
         setProviderGroups(

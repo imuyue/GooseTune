@@ -42,7 +42,15 @@ function startUpstream(): Promise<void> {
 const settings = (): LiveCompactProxySettings => ({
   port: 0,
   upstreams: [{ id: 'up', name: 'test', baseUrl: `http://127.0.0.1:${upstreamPort}/v1` }],
-  options: { keepRecentToolRounds: 1, minTokensBeforeCompact: 50, pointerTokens: 100 },
+  options: {
+    keepRecentToolRounds: 1,
+    minTokensBeforeCompact: 50,
+    pointerTokens: 100,
+    keepRoundTokens: 0,
+    chunkMin: 0,
+    chunkMax: 0,
+    bigGate: 0,
+  },
 });
 
 function conversation(rounds: number) {

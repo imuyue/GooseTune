@@ -2,6 +2,7 @@ import { listLocalModels } from '../../../acp/local-inference';
 import { acpGetProviderDetails, acpListProviderModels } from '../../../acp/providers';
 import type { ProviderDetails, ThinkingEffort } from '../../../types/providers';
 import { errorMessage as getErrorMessage } from '../../../utils/conversionUtils';
+import { acpReadModelThinkingLevels } from '../../../acp/providers';
 
 export default interface Model {
   id?: number; // Make `id` optional to allow user-defined models
@@ -93,6 +94,16 @@ export async function fetchModelReasoning(
   model: string,
   fallback?: boolean
 ): Promise<boolean | null> {
+  // A model the user configured with reasoning levels in the provider form is
+  // reasoning-capable even when the provider inventory reports false (custom
+  // providers carry no canonical metadata), so check the saved model details
+  // before trusting the inventory flag. Otherwise the effort control vanishes.
+  try {
+    const levels = await acpReadModelThinkingLevels(provider, model);
+    if (levels && levels.length > 0) return true;
+  } catch {
+    // fall through to the inventory flag
+  }
   try {
     const models = await acpListProviderModels(provider);
     const match = models.find((m) => m.id === model);

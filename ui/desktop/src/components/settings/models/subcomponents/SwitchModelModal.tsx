@@ -18,6 +18,7 @@ import {
   acpListProviderDetails,
   acpReadThinkingEffort,
   acpSaveThinkingEffort,
+  filterConfiguredProviders,
 } from '../../../../acp/providers';
 import { useModelAndProvider } from '../../../ModelAndProviderContext';
 import type { View } from '../../../../utils/navigationUtils';
@@ -493,7 +494,7 @@ export const SwitchModelModal = ({
     (async () => {
       try {
         const providersResponse = await acpListProviderDetails();
-        const activeProviders = providersResponse.filter((provider) => provider.is_configured);
+        const activeProviders = await filterConfiguredProviders(providersResponse);
         setActiveProvidersList(activeProviders);
         setProviderOptions([
           ...activeProviders.map(({ metadata, name }) => ({

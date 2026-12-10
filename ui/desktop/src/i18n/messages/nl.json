@@ -686,17 +686,11 @@
   "customProviderForm.alwaysUseToolshim": {
     "defaultMessage": "Altijd Toolshim gebruiken voor deze provider"
   },
-  "customProviderForm.anthropicCompatible": {
-    "defaultMessage": "Anthropic-compatibel"
-  },
   "customProviderForm.apiBasePath": {
     "defaultMessage": "API-basispad (niet verplicht)"
   },
   "customProviderForm.apiBasePathHint": {
     "defaultMessage": "Overschrijf het standaard API-pad. Laat leeg om het standaardpad van de provider te gebruiken."
-  },
-  "customProviderForm.apiBasePathPlaceholder": {
-    "defaultMessage": "bijv. v1/chat/completions of project_id/v1"
   },
   "customProviderForm.apiKey": {
     "defaultMessage": "API-sleutel"
@@ -799,15 +793,6 @@
   },
   "customProviderForm.modelsRequired": {
     "defaultMessage": "Er is minstens één model nodig"
-  },
-  "customProviderForm.ollamaCompatible": {
-    "defaultMessage": "Ollama-compatibel"
-  },
-  "customProviderForm.openaiCompatible": {
-    "defaultMessage": "OpenAI-compatibel"
-  },
-  "customProviderForm.providerType": {
-    "defaultMessage": "Soort provider"
   },
   "customProviderForm.reasoning": {
     "defaultMessage": "Redeneren"
@@ -5153,9 +5138,6 @@
   "toolConfirmation.toolWriteFile": {
     "defaultMessage": "Write file"
   },
-  "chatSettings.liveCompact.addUpstream": {
-    "defaultMessage": "Upstream toevoegen"
-  },
   "chatSettings.liveCompact.copied": {
     "defaultMessage": "Gekopieerd"
   },
@@ -5174,9 +5156,6 @@
   "chatSettings.liveCompact.enableHint": {
     "defaultMessage": "Richt de basis-URL van je provider op het proxyadres hieronder om het te activeren."
   },
-  "chatSettings.liveCompact.invalidUpstream": {
-    "defaultMessage": "ID en een http(s)-basis-URL zijn vereist."
-  },
   "chatSettings.liveCompact.keepRecentToolRounds": {
     "defaultMessage": "Recente toolrondes behouden"
   },
@@ -5189,14 +5168,8 @@
   "chatSettings.liveCompact.pointerTokens": {
     "defaultMessage": "Verwijzing boven (tokens)"
   },
-  "chatSettings.liveCompact.portLabel": {
-    "defaultMessage": "Poort"
-  },
   "chatSettings.liveCompact.refresh": {
     "defaultMessage": "Vernieuwen"
-  },
-  "chatSettings.liveCompact.removeUpstream": {
-    "defaultMessage": "Upstream verwijderen"
   },
   "chatSettings.liveCompact.running": {
     "defaultMessage": "Actief op poort {port}"
@@ -5215,15 +5188,6 @@
   },
   "chatSettings.liveCompact.title": {
     "defaultMessage": "Live Compact"
-  },
-  "chatSettings.liveCompact.upstreamBaseUrl": {
-    "defaultMessage": "Basis-URL"
-  },
-  "chatSettings.liveCompact.upstreamId": {
-    "defaultMessage": "ID"
-  },
-  "chatSettings.liveCompact.upstreamName": {
-    "defaultMessage": "Naam"
   },
   "chatSettings.liveCompact.upstreams": {
     "defaultMessage": "Upstreams"
@@ -5251,5 +5215,32 @@
   },
   "chatSettings.liveCompact.clearCards": {
     "defaultMessage": "Opgeslagen tekst wissen"
+  },
+  "chatSettings.liveCompact.keepRecentToolRoundsHint": {
+    "defaultMessage": "De laatste afgeronde toolrondes blijven ongewijzigd in de oorspronkelijke tekst."
+  },
+  "chatSettings.liveCompact.minTokensHint": {
+    "defaultMessage": "De context wordt pas ingekort zodra dit aantal tokens is bereikt."
+  },
+  "chatSettings.liveCompact.pointerTokensHint": {
+    "defaultMessage": "Een enkel toolresultaat groter dan dit behoudt alleen een verwijzing. 0 volgt de kaartgrootte."
+  },
+  "customProviderForm.apiProtocol": {
+    "defaultMessage": "API-protocol"
+  },
+  "customProviderForm.protocolAnthropicMessages": {
+    "defaultMessage": "Anthropic Messages"
+  },
+  "customProviderForm.protocolGemini": {
+    "defaultMessage": "Gemini API"
+  },
+  "customProviderForm.protocolOllama": {
+    "defaultMessage": "Ollama API"
+  },
+  "customProviderForm.protocolOpenAiCompletions": {
+    "defaultMessage": "OpenAI Chat Completions"
+  },
+  "customProviderForm.protocolOpenAiResponses": {
+    "defaultMessage": "OpenAI Responses"
   }
 }

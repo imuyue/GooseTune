@@ -70,19 +70,29 @@ export interface LiveCompactUpstreamSetting {
 export interface LiveCompactSettings {
   enabled: boolean;
   port: number;
-  upstreams: LiveCompactUpstreamSetting[];
   keepRecentToolRounds: number;
   minTokensBeforeCompact: number;
   pointerTokens: number;
+  /** Cloud stop line: stop cutting once the request falls below this. */
+  keepRoundTokens: number;
+  /** Smallest single cut, so tiny rounds never leave a fragment card. */
+  chunkMin: number;
+  /** Largest single cut / card track. */
+  chunkMax: number;
+  /** Absolute stop line: past this the host's own big compaction takes over. */
+  bigGate: number;
 }
 
 export const defaultLiveCompactSettings: LiveCompactSettings = {
   enabled: false,
   port: 8788,
-  upstreams: [],
   keepRecentToolRounds: 3,
   minTokensBeforeCompact: 20_000,
-  pointerTokens: 32_000,
+  pointerTokens: 0,
+  keepRoundTokens: 32_000,
+  chunkMin: 1_000,
+  chunkMax: 32_000,
+  bigGate: 650_000,
 };
 
 export type SettingKey = keyof Settings;

@@ -12,6 +12,20 @@ export interface LiveCompactCard {
   chars: number;
   createdAt: number;
 }
+
+export interface LiveCompactUpstreamInfo {
+  id: string;
+  name: string;
+  baseUrl: string;
+  proxyBaseUrl: string | null;
+}
+
+/** Upstream descriptor sent to the main process to start the proxy. */
+export interface LiveCompactUpstreamInput {
+  id: string;
+  name: string;
+  baseUrl: string;
+}
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 import type { OpenExternalUrlResult } from './utils/urlSecurity';
@@ -149,8 +163,13 @@ type ElectronAPI = {
     counters: LiveCompactCounters;
     mcpUrl: string | null;
     cardCount: number;
+    upstreams: LiveCompactUpstreamInfo[];
   }>;
   restartLiveCompact: () => Promise<{ ok: boolean; error?: string }>;
+  startLiveCompact: (
+    upstreams: LiveCompactUpstreamInput[]
+  ) => Promise<{ ok: boolean; running?: boolean; port?: number | null; error?: string }>;
+  stopLiveCompact: () => Promise<{ ok: boolean }>;
   getLiveCompactCards: () => Promise<LiveCompactCard[]>;
   clearLiveCompactCards: () => Promise<void>;
   getSecretKey: () => Promise<string | null>;
@@ -282,7 +301,10 @@ const electronAPI: ElectronAPI = {
     return ipcRenderer.invoke('set-setting', key, value);
   },
   getLiveCompactStatus: () => ipcRenderer.invoke('live-compact-status'),
-  restartLiveCompact: () => ipcRenderer.invoke('live-compact-restart'),
+  restartLiveCompact: () => ipcRenderer.invoke('live-compact-start', []),
+  startLiveCompact: (upstreams: LiveCompactUpstreamInput[]) =>
+    ipcRenderer.invoke('live-compact-start', upstreams),
+  stopLiveCompact: () => ipcRenderer.invoke('live-compact-stop'),
   getLiveCompactCards: () => ipcRenderer.invoke('live-compact-cards'),
   clearLiveCompactCards: () => ipcRenderer.invoke('live-compact-clear-cards'),
   getSecretKey: () => ipcRenderer.invoke('get-secret-key'),

@@ -12,6 +12,10 @@ const options: LiveCompactOptions = {
   keepRecentToolRounds: 2,
   minTokensBeforeCompact: 100,
   pointerTokens: 500,
+  keepRoundTokens: 0,
+  chunkMin: 0,
+  chunkMax: 0,
+  bigGate: 0,
 };
 
 const big = (label: string, size = 2000) => `${label}:${'x'.repeat(size)}`;

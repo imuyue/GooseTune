@@ -15,7 +15,7 @@ import type {
   UpdateCustomProviderRequest,
 } from '../types/providers';
 import { getAcpClient } from './acpConnection';
-import { acpRemoveConfig, acpUpsertConfig } from './config';
+import { acpReadAllConfig, acpRemoveConfig, acpUpsertConfig } from './config';
 import { parseTokenCount } from '../utils/tokenCount';
 
 export type { CanonicalModelInfoDto, ProviderSecretDto };
@@ -203,6 +203,39 @@ export async function acpListProviderModels(providerId: string) {
   const client = await getAcpClient();
   const { entries } = await client.goose.providersList_unstable({ providerIds: [providerId] });
   return entries.find((e) => e.providerId === providerId)?.models ?? [];
+}
+
+/**
+ * Provider ids that goose records as genuinely configured (enabled and with
+ * their required credentials present). The inventory `configured` flag also
+ * reports true for built-ins whose config keys merely have defaults —
+ * Amazon Bedrock's AWS_REGION=us-east-1 and ChatGPT Codex's token — so the
+ * pickers must consult the `providers` map instead of that flag.
+ */
+export async function acpReadConfiguredProviderIds(): Promise<Set<string>> {
+  const config = await acpReadAllConfig();
+  const providers = config.providers;
+  const configured = new Set<string>();
+  if (!providers || typeof providers !== 'object' || Array.isArray(providers)) {
+    return configured;
+  }
+  for (const [id, value] of Object.entries(providers as Record<string, unknown>)) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    const entry = value as { enabled?: unknown; configured?: unknown };
+    if (entry.configured === true && entry.enabled === true) configured.add(id);
+  }
+  return configured;
+}
+
+/** Keeps only providers goose considers configured, plus any custom providers
+ *  the user declared, whose config entry may not exist until first use. */
+export async function filterConfiguredProviders<
+  T extends { name: string; provider_type?: string },
+>(providers: T[]): Promise<T[]> {
+  const configured = await acpReadConfiguredProviderIds();
+  return providers.filter(
+    (provider) => configured.has(provider.name) || provider.provider_type === 'Custom'
+  );
 }
 
 export async function acpListProviderCatalogEntries(
